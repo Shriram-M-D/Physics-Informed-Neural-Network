@@ -11,3 +11,6 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# Local pip/tmp caches (kept on D: drive)
+.cache/

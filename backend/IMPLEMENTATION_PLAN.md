@@ -2,6 +2,23 @@
 
 **Owner:** Shriram · **Branch prefix:** `be/` · **Reference:** [PRD](../docs/PRD.md), [KB addendum](../docs/knowledge-base/kb_addendum_literature_review_and_research_gaps.md), [API contract](../docs/api/API_CONTRACT.md)
 
+## Progress log
+
+| Date | Step(s) | Status |
+|---|---|---|
+| 2026-11-26 | 0.1 env (Python 3.13.9 venv on D:, PyTorch 2.14.1+cu126, RTX 3050 6 GB) | ✅ |
+| 2026-11-26 | 0.2 tests (13 unit tests: autodiff, MLP, samplers, metrics, GRACE mascon grouping, well cleaning/split) | ✅ |
+| 2026-11-26 | 0.3 config + run tracking (`config.py`, `runs/<run_id>/`) | ✅ |
+| 2026-11-26 | 1.1–1.4 MLP/Fourier, autodiff, LHS + RAR-D, Adam→L-BFGS trainer with loss balancing | ✅ code, R0 in progress |
+| 2026-11-26 | 2.1 Karnataka boundary (geoBoundaries, 191,745 km²) | ✅ |
+| 2026-11-26 | 2.2 GRACE: JPL RL06.3 CRI v04, 2002-04 → 2026-09, 259 months (35 missing kept missing), 10 mascon groups over padded Karnataka | ✅ |
+| 2026-11-26 | 2.3–2.4 ERA5-Land monthly (P, ET, runoff, 4-layer soil water, T2m), 2002–2025 | ✅ code, ⏳ CDS download running |
+| 2026-11-26 | 2.5 wells: CGWB export (India Data Portal), 1,542 stations / 30 districts, 2013-01 → 2022-04, quarterly; split 1,034 / 257 / 251 | ✅ |
+| 2026-11-26 | DEM (added): Copernicus GLO-90, 0.05° grid + ground elevation for all 1,542 wells → hydraulic head | ✅ |
+| 2026-11-26 | 2.6 GWS separation (ΔTWS − ΔSM per mascon; ΔSW not removed, documented) + differentiable `MasconOperator` | ✅ code, ⏳ runs once ERA5 is in |
+| 2026-11-26 | 3.1–3.3 FastAPI: `/health`, `/meta`, `/benchmarks`, `/wells`, `/wells/{id}/timeseries`, `/mascons`, `/runs`, `/runs/{id}/losses` on real data; model-dependent endpoints return `not_available`; contract tests | ✅ (contract v0.1.2) |
+| — | Design change: common anomaly baseline 2013–2019 (wells start 2013) | ✅ `config.ANOMALY_BASELINE` |
+
 Each step has a **deliverable** and a **done-when** check. Steps marked 🔗 are integration points with the frontend (see PRD §10). Week numbers are targets, not deadlines.
 
 ---
