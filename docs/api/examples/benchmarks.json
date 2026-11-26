@@ -1,8 +1,8 @@
 {
   "benchmarks": [
-    { "id": "R0", "name": "Burgers (Raissi et al. 2019)", "metric": "relative_l2", "reference_value": 6.7e-4, "our_value": null, "pass_criterion": "<= 1e-3", "status": "pending" },
-    { "id": "R1", "name": "3D Richards analytic (Tracy 2006)", "metric": "relative_l2", "reference_value": null, "our_value": null, "pass_criterion": "< 1e-2", "status": "pending" },
-    { "id": "R2", "name": "1D mass balance (Mamud et al. 2024)", "metric": "e_glob", "reference_value": null, "our_value": null, "pass_criterion": "reproduce gap, then reduce", "status": "pending" },
-    { "id": "R4", "name": "Theis inversion", "metric": "param_rel_error", "reference_value": 0.0, "our_value": null, "pass_criterion": "< 0.05", "status": "pending" }
+    { "id": "R0", "name": "Burgers (Raissi et al. 2019)", "metric": "relative_l2", "reference_value": 6.7e-4, "our_value": null, "pass_criterion": "<= 1e-3", "status": "pending", "run_id": null },
+    { "id": "R1", "name": "3D Richards analytic (Tracy 2006)", "metric": "relative_l2", "reference_value": null, "our_value": null, "pass_criterion": "< 1e-2", "status": "pending", "run_id": null },
+    { "id": "R2", "name": "1D mass balance (Mamud et al. 2024)", "metric": "e_glob", "reference_value": null, "our_value": null, "pass_criterion": "reproduce gap, then reduce", "status": "pending", "run_id": null },
+    { "id": "R4", "name": "Theis inversion", "metric": "param_rel_error", "reference_value": 0.0, "our_value": null, "pass_criterion": "< 0.05", "status": "pending", "run_id": null }
   ]
 }

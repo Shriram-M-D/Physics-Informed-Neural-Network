@@ -1,0 +1,11 @@
+{
+  "runs": [
+    {
+      "run_id": "20261126-221035_r0_burgers",
+      "name": "r0_burgers",
+      "git": "47d8cd7",
+      "has_losses": true,
+      "metrics": { "relative_l2": 0.0035, "seconds": 365.0, "device": "cuda" }
+    }
+  ]
+}
