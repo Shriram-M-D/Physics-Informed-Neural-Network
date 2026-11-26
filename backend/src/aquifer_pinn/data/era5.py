@@ -84,12 +84,13 @@ def _open_raw(region: Region) -> xr.Dataset:
     files = sorted(RAW.glob(f"era5land_{region.id}_*.nc"))
     if not files:
         raise FileNotFoundError(f"No ERA5-Land files in {RAW}; run scripts/download_era5.py")
-    ds = xr.open_mfdataset(files, combine="by_coords")
-    if "valid_time" in ds.dims or "valid_time" in ds.coords:
-        ds = ds.rename({"valid_time": "time"})
-    for drop in ("number", "expver"):
-        if drop in ds.coords:
-            ds = ds.drop_vars(drop)
+    parts = []
+    for f in files:  # files are small (< 1 MB/yr): load and concatenate, no dask needed
+        d = xr.open_dataset(f).load()
+        if "valid_time" in d.dims or "valid_time" in d.coords:
+            d = d.rename({"valid_time": "time"})
+        parts.append(d.drop_vars([v for v in ("number", "expver") if v in d.coords or v in d]))
+    ds = xr.concat(parts, dim="time").sortby("time")
     return ds.rename({"latitude": "lat", "longitude": "lon"}).sortby("lat")
 
 

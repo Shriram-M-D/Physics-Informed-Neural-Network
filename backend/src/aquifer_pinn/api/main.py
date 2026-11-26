@@ -113,7 +113,7 @@ def grid(variable: str, date: str = Query(...), model: str | None = None):
     if variable not in {v["id"] for v in store.VARIABLES}:
         raise APIError(400, "bad_request", f"unknown variable {variable!r}")
     _month(date, "date")
-    _pending(f"grid/{variable}")
+    return store.grid(variable, date, model)
 
 
 @v1.get("/forecast")
@@ -130,7 +130,7 @@ def drought_alerts(issue_date: str = Query(...)):
 
 @v1.get("/metrics")
 def metrics(split: str = "test"):
-    _pending("metrics")
+    return store.metrics(split)
 
 
 @v1.get("/runs")

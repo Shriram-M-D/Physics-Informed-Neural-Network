@@ -1,0 +1,24 @@
+# R4 — Theis pumping-test inversion (verification; synthetic drawdown from the exact solution).
+# Recover transmissivity T and storativity S from observation-well drawdown.
+name: r4_theis
+seed: 0
+truth: {Q: 500.0, T: 100.0, S: 1.0e-4}     # m³/day, m²/day, -
+init: {T: 10.0, S: 1.0e-3}                 # deliberately an order of magnitude off
+obs:
+  radii_m: [10.0, 30.0, 100.0]             # observation wells
+  t_days: [0.001, 1.0]                     # log-spaced sampling window
+  n_times: 25
+  noise_levels: [0.0, 0.01, 0.05, 0.10]    # relative Gaussian noise on drawdown
+domain:
+  r_well: 0.1                              # m
+  r_outer: 10000.0                          # m (s = 0 there within the test window)
+  n_collocation: 4000
+model: {width: 40, depth: 4, activation: tanh}
+train:
+  adam_iters: 15000
+  lr: 2.0e-3
+  lr_decay_every: 5000
+  lr_decay_gamma: 0.5
+  lbfgs_iters: 3000
+  log_every: 5000
+benchmark: {id: R4, name: "Theis inversion", metric: param_rel_error, pass_threshold: 0.05}

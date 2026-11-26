@@ -26,6 +26,8 @@ GRACE_SERIES = PROCESSED_DIR / "grace" / f"mascon_series_{REGION.id}.csv"
 GWS_SERIES = PROCESSED_DIR / "gws" / f"mascon_gws_{REGION.id}.csv"
 DEM_GRID = PROCESSED_DIR / "dem" / f"dem_{REGION.id}_005deg.nc"
 BENCHMARKS = RESULTS_DIR / "benchmarks.json"
+METRICS = RESULTS_DIR / "metrics.json"
+PREDICTIONS = RESULTS_DIR / "predictions_wells.csv"
 
 VARIABLES = [
     {"id": "head_anomaly", "label": "Hydraulic head anomaly", "units": "m", "palette": "diverging"},
@@ -108,14 +110,47 @@ def well_timeseries(well_id: str, models: list[str], start: str | None, end: str
     if end:
         d = d[d["month"] <= end]
     d = d.sort_values("month")
+    predictions, per_model = [], {}
+    if PREDICTIONS.exists():
+        from aquifer_pinn.evaluation import metrics as M
+
+        p = csv(PREDICTIONS)
+        p = p[p["station_id"] == well_id]
+        if models:
+            p = p[p["model"].isin(models)]
+        if start:
+            p = p[p["month"] >= start]
+        if end:
+            p = p[p["month"] <= end]
+        obs = d.set_index("month")["dh_m"]
+        for (model, task), g in p.groupby(["model", "task"], sort=False):
+            g = g.sort_values("month")
+            predictions.append({
+                "model": model, "run_id": None, "task": task,
+                "series": [{"date": m, "value": round(float(v), 4), "uncertainty": None}
+                           for m, v in zip(g["month"], g["value"])],
+            })
+            o = obs.reindex(g["month"]).to_numpy()
+            if np.isfinite(o).sum() >= 3 and np.nanstd(o) > 0:
+                per_model[model] = {"nse": M.nse(g["value"], o), "kge": M.kge(g["value"], o),
+                                    "rmse": M.rmse(g["value"], o), "n": int(np.isfinite(o).sum())}
     return {
         "well_id": well_id,
         "units": "m",
         "quantity": "head_anomaly",
         "observed": [{"date": m, "value": round(float(v), 4)} for m, v in zip(d["month"], d["dh_m"])],
-        "predictions": [],  # filled once trained models exist (Phase 6)
-        "metrics": {},
+        "predictions": predictions,
+        "metrics": per_model,
     }
+
+
+def metrics(split: str = "test") -> dict:
+    if not METRICS.exists():
+        raise NotAvailable("results/metrics.json not produced yet (run scripts/run_baselines.py)")
+    data = json.loads(METRICS.read_text(encoding="utf-8"))
+    if data.get("split") != split:
+        raise NotAvailable(f"no metrics for split={split!r}")
+    return data
 
 
 # ---------------------------------------------------------------- GRACE mascons
@@ -161,6 +196,43 @@ def mascons(month: str) -> dict:
             },
         })
     return {"type": "FeatureCollection", "date": month, "model": None, "units": "mm", "features": feats}
+
+
+# ---------------------------------------------------------------- model grids
+@lru_cache(maxsize=4)
+def _grid_ds(path: str, mtime: float) -> xr.Dataset:
+    return xr.open_dataset(path).load()
+
+
+def grid(variable: str, month: str, model: str | None) -> dict:
+    model = model or "pinn_inverse"
+    p = RESULTS_DIR / "grids" / f"{model}.nc"
+    ds = _grid_ds(str(p), _mtime(p))
+    if variable not in ds:
+        raise NotAvailable(f"{variable!r} not produced by model {model!r}")
+    da = ds[variable]
+    if "month" in da.dims:
+        if month not in set(ds["month"].values.tolist()):
+            raise NotAvailable(f"{model} has no {variable} for {month}")
+        da = da.sel(month=month)
+    da = da.sortby("lat", ascending=False)  # contract: rows north -> south
+    res = float(ds.attrs["res_deg"])
+    lon, lat = da.lon.values, da.lat.values
+    vals = da.values.astype(float)
+    finite = vals[np.isfinite(vals)]
+    return {
+        "variable": variable,
+        "units": da.attrs.get("units", ""),
+        "date": month,
+        "model": model,
+        "run_id": ds.attrs.get("run_id"),
+        "bbox": [round(float(lon.min()) - res / 2, 4), round(float(lat.min()) - res / 2, 4),
+                 round(float(lon.max()) + res / 2, 4), round(float(lat.max()) + res / 2, 4)],
+        "dx": res, "dy": res, "nx": int(len(lon)), "ny": int(len(lat)),
+        "values": [None if not np.isfinite(v) else round(float(v), 4) for v in vals.ravel()],
+        "stats": {"min": float(finite.min()), "max": float(finite.max()), "mean": float(finite.mean())}
+        if finite.size else {"min": None, "max": None, "mean": None},
+    }
 
 
 # ---------------------------------------------------------------- training runs

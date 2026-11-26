@@ -1,0 +1,38 @@
+# Regional inverse PINN for Karnataka (research gap G1). All data real: CGWB wells, GRACE RL06.3
+# CRI ΔGWS (ERA5-Land soil moisture removed), ERA5-Land P − ET as the recharge driver.
+name: pinn_inverse
+seed: 0
+period: ["2013-01", "2022-04"]   # well coverage
+data:
+  min_mascon_cells: 12            # drop coastline slivers / edge-cut mascons
+  min_tws_std_mm: 50.0            # drop ocean-dominated coastal mascons (CRI-filtered TWS barely varies)
+  operator_res: 0.25              # degrees; model points used to average over each mascon
+  s_h: 3.0                        # m, head-anomaly scale
+  S_ref: 0.02
+physics:
+  transmissivity: 50.0            # m²/day, fixed prior (not identifiable at regional scale)
+  sy_range: [0.005, 0.05]         # hard-rock specific yield prior range
+  cr_max: 0.2                     # max fraction of P − ET surplus that recharges (hard rock: ~2–10%)
+  pde_scale_m_per_day: 1.0e-3     # reference source magnitude used to normalise the PDE residual
+  cp_scale: 2.0e-4                # m/day (≈ 73 mm/yr) pumping-intensity scale
+model:
+  width: 128
+  depth: 5
+  n_fourier: 64
+  fourier_sigma: 1.0
+train:
+  iters: 15000
+  warmup_iters: 3000              # data-only (wells + GRACE)
+  ramp_iters: 3000                # then PDE + monsoon prior weights ramp 0 -> full
+  lr: 1.0e-3
+  lr_decay_every: 3000
+  lr_decay_gamma: 0.6
+  n_collocation: 8192
+  resample_every: 500
+  grace_months_per_step: 16
+  log_every: 500
+weights:                          # fixed loss weights (dimensionless losses are all O(1))
+  wells: 1.0
+  grace: 0.1                      # ~30 mascon-months/step vs ~25k well points; σ-weighted
+  pde: 1.0
+  monsoon_prior: 0.01             # penalises pumping in Jun–Sep relative to the baseline mean

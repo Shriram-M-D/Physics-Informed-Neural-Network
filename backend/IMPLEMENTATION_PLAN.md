@@ -18,6 +18,24 @@
 | 2026-11-26 | 2.6 GWS separation (ΔTWS − ΔSM per mascon; ΔSW not removed, documented) + differentiable `MasconOperator` | ✅ code, ⏳ runs once ERA5 is in |
 | 2026-11-26 | 3.1–3.3 FastAPI: `/health`, `/meta`, `/benchmarks`, `/wells`, `/wells/{id}/timeseries`, `/mascons`, `/runs`, `/runs/{id}/losses` on real data; model-dependent endpoints return `not_available`; contract tests | ✅ (contract v0.1.2) |
 | — | Design change: common anomaly baseline 2013–2019 (wells start 2013) | ✅ `config.ANOMALY_BASELINE` |
+| 2026-11-26 | R0 Burgers: relative L2 **3.57×10⁻⁴** (paper 6.7×10⁻⁴), float64 L-BFGS; float32 stalls at 3.5×10⁻³ | ✅ pass |
+| 2026-11-26 | 2.3–2.6 ERA5-Land 2002–2025 processed (mean P ≈ 1,160 mm/yr); ΔGWS per mascon; coastal mascons 0/1/4 excluded (ocean-dominated TWS) | ✅ |
+| 2026-11-26 | **Phase 4 / R2 → G2 mass balance**: gap reproduced (PINN GMBE 8–9 orders > FV); optimiser 2–7×; hard BC 65× (hom.) but 3× worse (het.); exact conservation only by construction (div-free flux), at 2% Darcy inconsistency. Write-up: `docs/knowledge-base/results_g2.md` | ✅ pass |
+| 2026-11-26 | **Phase 5 baselines** (real wells). Task F forecast: XGBoost-AR pooled NSE 0.41 (skill +0.39 vs persistence). Task S ungauged (251 test wells): LSTM pooled NSE 0.185 / median well NSE 0.195; XGBoost 0.15; regional climatology 0.08 | ✅ (R5 Wunsch replication not yet done) |
+| 2026-11-26 | R4 Theis inversion: code + exact-solution tests | ✅ code, ⏳ not run yet (stopped) |
+| 2026-11-26 | **Phase 6 regional PINN v1** (`train_aquifer.py`, run 20261126-230604): test pooled NSE **−0.09** (worse than all baselines); GRACE RMSE/σ 2.8; sources collapsed (c_R ≈ 1e-4, pumping ≈ 0.08 mm/yr), S_y at lower bound. Head net overfits training wells during warm-up (val NSE −4.5 at iter 3,000) | ❌ needs redesign, see "Next session" |
+| 2026-11-26 | API: `/metrics` (real baselines; includes the failed PINN v1 row), well-timeseries predictions, `/grid` endpoint + `scripts/export_grids.py` (not run) | ✅ |
+
+### Next session: start here
+
+1. **Fix PINN v1 identifiability** (in priority order):
+   - Lower the head net's spatial capacity: Fourier σ for x̂, ŷ ≪ 1 or no spatial Fourier features; smaller width. Use early stopping on val wells.
+   - Shorten/replace the data-only warm-up (it overfits); try loss balancing (`Trainer` grad-norm) instead of a fixed ramp.
+   - Add a floor/prior to the sources (e.g. weak prior c_R ≈ 0.05, pumping from CGWB state draft ≈ 70 mm/yr) so the PDE cannot zero them out; or penalise ∂u/∂t̂ ≠ source explicitly via larger GRACE weight.
+   - Check GRACE term units/sign end-to-end (RMSE/σ 2.8 at the end is no better than at init).
+2. Run R4 Theis (`python scripts/run_r4_theis.py`, ~15 min CPU).
+3. After a PINN beats LSTM on Task S: `python scripts/export_grids.py`, then commit results write-up `results_g1.md`.
+4. R1 (Tracy 3D Richards), R5 (Wunsch et al. replication), R6 (GGDI).
 
 Each step has a **deliverable** and a **done-when** check. Steps marked 🔗 are integration points with the frontend (see PRD §10). Week numbers are targets, not deadlines.
 

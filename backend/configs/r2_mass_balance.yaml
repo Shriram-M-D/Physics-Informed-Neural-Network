@@ -1,0 +1,49 @@
+# R2 — replicate Mamud et al. (2024, Sci. Rep. 14:15541) PINN mass-balance errors for 1D steady
+# saturated flow, then test conservative variants (research gap G2).
+#
+# Paper (verbatim where available): tanh MLP, JAX, 81 FV cells, collocation at cell centres,
+# no training data, best homogeneous net 2 x 50, lr 1e-2, ~1e5 epochs. Optimizer not stated (we use
+# Adam). Homogeneous K not stated (we use K = 1). Heterogeneous K(x) = (x + 0.5)^2 / 2.25.
+name: r2_mass_balance
+n_cells: 81
+seeds: [0, 1, 2]
+cases: [homogeneous, heterogeneous]
+model: {width: 50, depth: 2, activation: tanh}
+paper_table7_heterogeneous:   # Mamud et al. Table 7 (from the PMC full text)
+  fv:   {mean_flux: 3.361e-2, max_lmbe: 2.43e-7, mean_lmbe: 5.73e-8, gmbe: 4.53e-6}
+  pinn: {mean_flux: 3.361e-2, max_lmbe: 7.71e-5, mean_lmbe: 2.05e-5, gmbe: 1.58e-3}
+paper_table4_homogeneous:     # Table 4 (their K value unknown -> compare relative to flux only)
+  fv:   {mean_flux: 4.896e-2, max_lmbe: 4.46e-15, mean_lmbe: 1.28e-15, gmbe: 5.02e-14}
+  pinn: {mean_flux: 4.896e-2, max_lmbe: 1.17e-6, mean_lmbe: 4.18e-7, gmbe: 1.63e-5}
+variants:
+  vanilla:              # paper setup
+    dtype: float32
+    hard_bc: false
+    residual: strong
+    train: {adam_iters: 80000, lr: 1.0e-2, lr_decay_gamma: 1.0, lbfgs_iters: 0, log_every: 20000}
+  vanilla_fp64_lbfgs:   # same loss, better optimisation
+    dtype: float64
+    hard_bc: false
+    residual: strong
+    train: {adam_iters: 20000, lr: 1.0e-2, lr_decay_every: 5000, lr_decay_gamma: 0.5, lbfgs_iters: 5000, log_every: 5000}
+  hard_bc:              # Dirichlet BCs exact by construction
+    dtype: float64
+    hard_bc: true
+    residual: strong
+    train: {adam_iters: 20000, lr: 1.0e-2, lr_decay_every: 5000, lr_decay_gamma: 0.5, lbfgs_iters: 5000, log_every: 5000}
+  fv_residual:          # conservative: control-volume flux balance from network fluxes at faces
+    dtype: float64
+    hard_bc: true
+    residual: fv
+    train: {adam_iters: 20000, lr: 1.0e-2, lr_decay_every: 5000, lr_decay_gamma: 0.5, lbfgs_iters: 5000, log_every: 5000}
+  div_free:             # conservative by construction: learned divergence-free flux q0 (1D reduction
+                        # of a stream-function flux); Darcy's law q0 = -K dh/dx enforced as soft loss
+    dtype: float64
+    hard_bc: true
+    residual: div_free
+    train: {adam_iters: 20000, lr: 1.0e-2, lr_decay_every: 5000, lr_decay_gamma: 0.5, lbfgs_iters: 5000, log_every: 5000}
+benchmark:
+  id: R2
+  name: "1D mass balance (Mamud et al. 2024)"
+  metric: gmbe_heterogeneous_vanilla_pinn
+  reference_value: 1.58e-3

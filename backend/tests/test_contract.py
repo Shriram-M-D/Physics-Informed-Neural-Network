@@ -119,3 +119,18 @@ def test_error_shape():
 
 def test_conforms_catches_mismatch():
     assert conforms({"a": "x"}, {"a": 1, "b": 2}) == ["$.a: expected number, got str", "$.b: missing"]
+
+
+def test_metrics_conform():
+    r = get_or_skip("/api/v1/metrics?split=test")
+    assert conforms(r, example("metrics.json")) == []
+    assert {m["model"] for m in r["metrics"]} >= {"persistence", "climatology"}
+
+
+def test_grid_conforms():
+    r = get_or_skip("/api/v1/grid/gws_anomaly?date=2015-11")
+    assert conforms(r, example("grid.json")) == []
+    assert len(r["values"]) == r["nx"] * r["ny"]
+    s = get_or_skip("/api/v1/grid/specific_yield?date=2015-11")
+    finite = [v for v in s["values"] if v is not None]
+    assert finite and 0.005 <= min(finite) and max(finite) <= 0.05
