@@ -1,0 +1,114 @@
+# Backend Implementation Plan (Data · ML · Evaluation · API)
+
+**Owner:** Shriram · **Branch prefix:** `be/` · **Reference:** [PRD](../docs/PRD.md), [KB addendum](../docs/knowledge-base/kb_addendum_literature_review_and_research_gaps.md), [API contract](../docs/api/API_CONTRACT.md)
+
+Each step has a **deliverable** and a **done-when** check. Steps marked 🔗 are integration points with the frontend (see PRD §10). Week numbers are targets, not deadlines.
+
+---
+
+## Phase 0: Foundations (Week 1)
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 0.1 | Create venv, install `pyproject.toml`, confirm `torch` sees the GPU (or Colab/Kaggle fallback) | Working env | `python -c "import torch; print(torch.cuda.is_available())"` runs |
+| 0.2 | Add `ruff` + `pytest` and one passing smoke test | `tests/test_smoke.py` | `pytest` is green |
+| 0.3 | Config system: YAML per experiment, loaded into a dataclass; run folder `runs/<run_id>/` stores config copy, git hash, seed, metrics | `training/config.py`, `training/run.py` | Two runs with the same config + seed give identical losses |
+| 0.4 | 🔗 Freeze **contract v0.1** with the frontend teammate (walk through `docs/api/examples/`) | Contract v0.1.0 | Both people approve |
+| 0.5 | Request well-level data from the state Groundwater Directorate / CGWB (India-WRIS) **now**, because it has the longest lead time | Email / request sent | Request logged in PRD open questions |
+| 0.6 | Create Earthdata + CDS accounts, put keys in `.env` | Credentials | A test download works |
+
+## Phase 1: Verification suite (Weeks 2–3) · PRD B3
+
+Goal: prove the PINN machinery is correct on problems with known answers, before touching real data.
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 1.1 | `models/mlp.py`: MLP with optional Fourier-feature embedding, tanh/SiLU/sine activations, Xavier init | Backbone | Unit test for output shape and gradients |
+| 1.2 | `physics/autodiff.py`: helpers for ∂u/∂t, ∇u, ∇·(K∇u) via `torch.autograd.grad(create_graph=True)` | Derivative utils | Matches analytic derivatives of sin/polynomial test functions to 1e-6 |
+| 1.3 | `training/samplers.py`: uniform, LHS, and **RAR-D** residual-adaptive sampling | Samplers | Visual check plus a test that RAR-D concentrates points where the residual is high |
+| 1.4 | `training/loop.py`: Adam → L-BFGS two-stage trainer, loss-term logging, gradient-based loss balancing (Wang et al. 2021 form, KB addendum §6.4) | Trainer | Loss curves saved to `runs/<id>/losses.json` |
+| 1.5 | **R0** Burgers forward problem | `configs/r0_burgers.yaml` | Relative L2 ≤ 1e-3 (published ≈ 6.7e-4) |
+| 1.6 | **R1** Tracy (2006) 3D transient Richards analytic solution (use `gwassess` for the reference) | `physics/richards.py`, `configs/r1_tracy.yaml` | Relative L2 < 1e-2 |
+| 1.7 | **R4** Theis pumping-test inversion: learn T and S from synthetic drawdown | `configs/r4_theis.yaml` | < 5% error noise-free; plot of error vs noise level (1%, 5%, 10%) |
+| 1.8 | Export R0/R1/R4 to `results/benchmarks.json` in contract shape | Results file | Validates against `docs/api/examples/benchmarks.json` keys |
+
+## Phase 2: Data pipeline (Weeks 4–5) · PRD B1, B2
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 2.1 | Pick the **study basin** (dense wells, ≥ 1 full 3° mascon) and store its boundary GeoJSON | `data/boundaries/` | Boundary + bbox recorded in a config |
+| 2.2 | `data/grace.py`: download JPL RL06.3Mv04 **CRI** mascons (`earthaccess`), subset, keep mascon ids + σ, compute anomalies against the baseline period | GRACE loader | Basin TWS time series plotted; no interpolation below mascon scale |
+| 2.3 | `data/era5.py`: ERA5-Land P, ET, (runoff) via `cdsapi`, monthly aggregates on the 0.05° model grid | Forcing loader | Basin-mean P − ET seasonal cycle looks right (monsoon peak) |
+| 2.4 | `data/soil_moisture.py`: SMAP L4 root-zone **or** ERA5-Land soil layers as fallback; column-integrated ΔSM in mm | SM loader | Units checked (m³/m³ × depth → mm) |
+| 2.5 | `data/wells.py`: clean well levels (rolling-Z outlier removal, min record length), convert depth-to-water → head, monthly resample, **spatial-block train/val/test split** | Well dataset | Split file saved; no test well within one block of a train well |
+| 2.6 | `physics/grace_operator.py`: ΔGWS_obs = ΔTWS − ΔSM − ΔSW; mascon-average operator for model fields (KB addendum §6.3) | Observation operator | Unit test: a constant field S_y·Δh averages back exactly |
+| 2.7 | Data-QA notebook: coverage maps, gaps, units table | `notebooks/01_data_qa.ipynb` | Reviewed; issues logged |
+
+## Phase 3: API skeleton (Week 6) · PRD B12 · 🔗 first live integration
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 3.1 | `api/main.py`: FastAPI app, CORS from `API_CORS_ORIGINS`, `/health`, `/meta`, `/benchmarks` served from `results/` | Running API | `curl localhost:8000/api/v1/health` returns contract version |
+| 3.2 | `api/schemas.py`: Pydantic models mirroring the contract | Schemas | OpenAPI docs at `/docs` |
+| 3.3 | `tests/test_contract.py`: for every endpoint, check the response has the same keys and types as `docs/api/examples/*.json` | Contract tests | CI/local test green. **This test is what prevents breaking the frontend** |
+| 3.4 | 🔗 Frontend switches `/meta` and `/benchmarks` from mocks to live | Integration | Benchmarks page shows real R0/R1/R4 |
+
+## Phase 4: Mass-balance study (Weeks 7–8) · PRD B4 · gap G2
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 4.1 | `evaluation/mass_balance.py`: e_loc (control-volume flux imbalance) and e_glob (domain water balance), KB addendum §6.5 | Metrics | Zero error on an exact analytic solution |
+| 4.2 | **R2**: replicate Mamud et al. (2024) 1D saturated groundwater setup (homogeneous + heterogeneous K) with vanilla PINN plus a finite-volume reference | `configs/r2_*.yaml` | Reproduces the qualitative result: PINN e_loc/e_glob ≫ FV |
+| 4.3 | Variants: (a) weak-form/integral residual over control volumes, (b) flux-continuity conservative formulation, (c) RAR-D + better optimiser (L-BFGS / SOAP if available) | Variant configs | Table: accuracy × e_loc × e_glob × runtime for all variants |
+| 4.4 | Write up the G2 result (figures + table) | `docs/knowledge-base/results_g2.md` | First paper-quality result |
+
+## Phase 5: Baselines (Weeks 7–8, in parallel with Phase 4) · PRD B7
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 5.1 | **R5**: run the Wunsch et al. (2021) public code/data and reproduce their NSE values | Baseline harness | Within run-to-run spread of the paper |
+| 5.2 | Port the harness to our wells: persistence, climatology, LSTM, XGBoost | `models/baselines/` | Metrics on the test split saved |
+| 5.3 | FloPy/MODFLOW model of the basin (coarse, uniform-parameter) as the physics baseline | `models/baselines/modflow.py` | Runs end-to-end; e_glob computed |
+| 5.4 | `evaluation/metrics.py`: NSE, KGE, RMSE, skill score vs persistence/climatology, violation rate | Metrics module | Unit tests against hand-computed values |
+
+## Phase 6: Forward & inverse PINN (Weeks 9–11) · PRD B5, B6 · gap G1 · 🔗 live maps & wells
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 6.1 | `physics/boussinesq.py`: 2D unconfined residual S_y ∂h/∂t = ∇·[K(h − z_b)∇h] + R − P (KB addendum §6.2) | Residual | Verified on a manufactured solution |
+| 6.2 | Non-dimensionalise x, y, t, h by physical scales (not just min-max) | Scaling utils | Residual terms O(1) at init |
+| 6.3 | Forward PINN: losses = wells + GRACE operator + PDE + BC + IC | `configs/pinn_forward.yaml` | Trains stably on the basin |
+| 6.4 | **Synthetic twin**: FloPy model with a *known* pumping field → synthetic wells + synthetic mascon ΔGWS | `scripts/make_twin.py` | Twin dataset saved |
+| 6.5 | Inverse PINN: extra heads P(x,y,t) ≥ 0 (softplus) and S_y(x,y) ∈ prior range (scaled sigmoid); seasonal / cropland priors | `models/inverse.py` | Pumping relative L2 on the twin reported, with a noise-degradation curve |
+| 6.6 | Inverse PINN on real data | `configs/pinn_inverse.yaml` | Held-out-well NSE/KGE, mascon RMSE/σ, e_loc, e_glob all reported |
+| 6.7 | Compare inferred annual draft with CGWB district/taluk groundwater-draft estimates | Validation table | Correlation + bias reported |
+| 6.8 | `scripts/export_results.py`: write `grid`, `wells`, `well_timeseries`, `mascons`, `metrics` results in contract shape | Results store | Contract tests pass for these endpoints |
+| 6.9 | 🔗 Implement `/wells`, `/wells/{id}/timeseries`, `/grid/{variable}`, `/mascons`, `/metrics` | Live endpoints | Frontend map + well pages run on live data |
+
+## Phase 7: Forecasting, uncertainty, drought (Weeks 12–13) · PRD B9–B11 · gaps G3, G4 · 🔗 live forecasts
+
+| Step | Task | Deliverable | Done when |
+|---|---|---|---|
+| 7.1 | `evaluation/ggdi.py`: GGDI with surface-water correction (R6) | GGDI | Known drought years in the basin stand out |
+| 7.2 | Forcing-conditioned physics-informed operator (DeepONet-style: branch = forcing history, trunk = x,y,lead) with PDE residual | `models/operator.py` | Skill score > 0 vs persistence at 1-month lead on the temporal hold-out |
+| 7.3 | Deep ensemble (5–10 seeds) → mean, 90% interval, exceedance probability for GGDI < −1 | Ensemble runner | CRPS + 90% coverage reported |
+| 7.4 | Event scores: POD, FAR, CSI for drought onset | `evaluation/events.py` | Table by lead time |
+| 7.5 | 🔗 Implement `/forecast`, `/drought/alerts`, `/runs`, `/runs/{id}/losses` | Live endpoints | Frontend forecast page runs on live data |
+
+## Phase 8: Hardening & write-up (Weeks 14–15)
+
+| Step | Task | Done when |
+|---|---|---|
+| 8.1 | (P2) PirateNet / SPINN backbone + SOAP ablation (G6): accuracy, wall-clock, memory | Table added, or explicitly cut |
+| 8.2 | Re-run all final configs from clean, regenerate `results/`, tag release `v1.0` | Every number in the report maps to a run id |
+| 8.3 | Final contract-test pass; freeze API | Green |
+| 8.4 | Report / paper: methods, R0–R6, G1, G2 (G3/G4 if done), limitations | Draft reviewed by mentor |
+
+---
+
+## Working agreements
+
+- One branch per step or small group of steps (`be/r1-tracy`, `be/grace-loader`). PR into `main`, squash-merge.
+- Never edit `frontend/`. Contract changes only through a `contract/*` PR (see the contract's change process).
+- If an endpoint's real data isn't ready, keep serving the example JSON from `docs/api/examples/` so the frontend is never blocked.
+- Log every experiment: config + seed + git hash in `runs/<run_id>/`.

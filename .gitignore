@@ -1,0 +1,13 @@
+# Root ignore file — OS/editor noise only.
+# Each subfolder (backend/, frontend/) has its OWN .gitignore; add project-specific rules there, not here.
+
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.env
+.env.*
+!.env.example

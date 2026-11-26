@@ -1,0 +1,8 @@
+{
+  "issue_date": "2025-10",
+  "threshold": { "variable": "ggdi", "value": -1.0 },
+  "alerts": [
+    { "region_id": "T01", "region_name": "Example taluk A", "prob_by_lead": { "1": 0.64, "2": 0.58, "3": 0.51 }, "level": "high" },
+    { "region_id": "T02", "region_name": "Example taluk B", "prob_by_lead": { "1": 0.31, "2": 0.35, "3": 0.40 }, "level": "medium" }
+  ]
+}

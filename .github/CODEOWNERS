@@ -1,0 +1,15 @@
+# Ownership map — GitHub auto-requests the owner's review on any PR touching their area.
+# Rule of thumb: you only edit files in the folder you own. Anything else goes through a PR reviewed by its owner.
+
+# Backend, ML, data pipeline, docs, API contract — Shriram
+*                @Shriram-M-D
+/backend/        @Shriram-M-D
+/docs/           @Shriram-M-D
+
+# API contract is the shared interface: changes need both people's approval.
+# TODO: append the frontend teammate's GitHub username to the line below, and to /frontend/.
+/docs/api/       @Shriram-M-D
+
+# Frontend — teammate
+# TODO: replace the owner below with the frontend teammate's GitHub username (e.g. "/frontend/  <their-username-with-@>")
+/frontend/       @Shriram-M-D

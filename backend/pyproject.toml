@@ -1,0 +1,43 @@
+[project]
+name = "aquifer-pinn"
+version = "0.1.0"
+description = "Physics-informed neural networks for regional aquifer and drought forecasting"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.3",
+  "numpy",
+  "scipy",
+  "pandas",
+  "xarray",
+  "netCDF4",
+  "rioxarray",
+  "geopandas",
+  "shapely",
+  "pyyaml",
+  "python-dotenv",
+  "earthaccess",
+  "cdsapi",
+  "flopy",
+  "scikit-learn",
+  "xgboost",
+  "matplotlib",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "jupyterlab", "httpx"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

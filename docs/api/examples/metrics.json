@@ -1,0 +1,9 @@
+{
+  "split": "test",
+  "metrics": [
+    { "model": "pinn_inverse", "nse": 0.78, "kge": 0.74, "rmse_head_m": 0.34, "rmse_gws_mm": 21.0, "rmse_over_sigma": 0.95, "skill_vs_persistence": { "1": 0.18, "2": 0.12, "3": 0.06 }, "e_loc": 0.012, "e_glob": 0.004, "violation_rate": 0.0, "crps": 14.2, "coverage_90": 0.87 },
+    { "model": "lstm", "nse": 0.70, "kge": 0.69, "rmse_head_m": 0.41, "rmse_gws_mm": 26.5, "rmse_over_sigma": 1.10, "skill_vs_persistence": { "1": 0.09, "2": 0.03, "3": -0.02 }, "e_loc": 0.210, "e_glob": 0.090, "violation_rate": 0.03, "crps": null, "coverage_90": null },
+    { "model": "persistence", "nse": 0.55, "kge": 0.58, "rmse_head_m": 0.52, "rmse_gws_mm": 31.0, "rmse_over_sigma": 1.29, "skill_vs_persistence": { "1": 0.0, "2": 0.0, "3": 0.0 }, "e_loc": null, "e_glob": null, "violation_rate": 0.0, "crps": null, "coverage_90": null }
+  ],
+  "note": "Example values only — not results."
+}

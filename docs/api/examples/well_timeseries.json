@@ -1,0 +1,29 @@
+{
+  "well_id": "W0002",
+  "units": "m",
+  "quantity": "head_anomaly",
+  "observed": [
+    { "date": "2025-08", "value": -1.42 },
+    { "date": "2025-09", "value": -0.88 },
+    { "date": "2025-10", "value": -0.35 }
+  ],
+  "predictions": [
+    {
+      "model": "pinn_inverse", "run_id": "run_0001",
+      "series": [
+        { "date": "2025-08", "value": -1.30, "uncertainty": { "lower": -1.75, "upper": -0.86, "level": 0.9 } },
+        { "date": "2025-09", "value": -0.95, "uncertainty": { "lower": -1.38, "upper": -0.51, "level": 0.9 } },
+        { "date": "2025-10", "value": -0.41, "uncertainty": { "lower": -0.86, "upper": 0.03, "level": 0.9 } }
+      ]
+    },
+    {
+      "model": "lstm", "run_id": "run_0002",
+      "series": [
+        { "date": "2025-08", "value": -1.10, "uncertainty": null },
+        { "date": "2025-09", "value": -1.02, "uncertainty": null },
+        { "date": "2025-10", "value": -0.70, "uncertainty": null }
+      ]
+    }
+  ],
+  "metrics": { "pinn_inverse": { "nse": 0.81, "kge": 0.77, "rmse": 0.29 }, "lstm": { "nse": 0.72, "kge": 0.70, "rmse": 0.37 } }
+}

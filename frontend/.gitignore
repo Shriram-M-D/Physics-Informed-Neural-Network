@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local

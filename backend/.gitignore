@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data, results and model artefacts — never commit (see README "Data & artefacts")
+/data/
+/results/
+/runs/
+/checkpoints/
+*.nc
+*.nc4
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.parquet
+wandb/
+mlruns/
+
+# Secrets
+.env

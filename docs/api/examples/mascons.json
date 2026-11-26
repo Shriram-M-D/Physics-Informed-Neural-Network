@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "date": "2025-10",
+  "model": "pinn_inverse",
+  "units": "mm",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Polygon", "coordinates": [[[75.0, 12.0], [78.0, 12.0], [78.0, 15.0], [75.0, 15.0], [75.0, 12.0]]] },
+      "properties": { "mascon_id": "M1234", "gws_obs": -31.5, "gws_pred": -29.0, "sigma": 24.0 }
+    }
+  ]
+}

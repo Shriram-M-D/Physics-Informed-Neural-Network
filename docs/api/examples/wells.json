@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [76.52, 13.31] },
+      "properties": {
+        "well_id": "W0001", "name": "Example well 1", "aquifer_type": "weathered_granite",
+        "n_obs": 214, "first_obs": "2004-01", "last_obs": "2025-12", "split": "train"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.10, 13.88] },
+      "properties": {
+        "well_id": "W0002", "name": "Example well 2", "aquifer_type": "fractured_gneiss",
+        "n_obs": 180, "first_obs": "2006-06", "last_obs": "2025-11", "split": "test"
+      }
+    }
+  ]
+}

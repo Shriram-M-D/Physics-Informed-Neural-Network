@@ -1,0 +1,23 @@
+# Normalise line endings so Windows/macOS/Linux edits don't produce whole-file diffs (a common source of merge conflicts)
+* text=auto eol=lf
+
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary / large data — never diff or merge
+*.nc    binary
+*.nc4   binary
+*.h5    binary
+*.pt    binary
+*.pth   binary
+*.ckpt  binary
+*.tif   binary
+*.tiff  binary
+*.png   binary
+*.jpg   binary
+*.parquet binary
+
+# Lockfiles: always take one side, never hand-merge
+frontend/package-lock.json merge=binary linguist-generated
+frontend/pnpm-lock.yaml    merge=binary linguist-generated
+backend/uv.lock            merge=binary linguist-generated

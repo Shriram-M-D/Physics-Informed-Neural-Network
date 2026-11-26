@@ -1,0 +1,25 @@
+{
+  "contract_version": "0.1.0",
+  "region": {
+    "id": "study_basin",
+    "name": "Study basin (TBD)",
+    "bbox": [75.0, 12.0, 78.0, 15.0],
+    "crs": "EPSG:4326"
+  },
+  "time_range": { "start": "2004-01", "end": "2025-12" },
+  "grid": { "dx": 0.05, "dy": 0.05, "nx": 60, "ny": 60 },
+  "variables": [
+    { "id": "head_anomaly", "label": "Hydraulic head anomaly", "units": "m", "palette": "diverging" },
+    { "id": "gws_anomaly", "label": "Groundwater storage anomaly", "units": "mm", "palette": "diverging" },
+    { "id": "pumping", "label": "Inferred pumping", "units": "mm/month", "palette": "sequential" },
+    { "id": "specific_yield", "label": "Specific yield", "units": "-", "palette": "sequential" },
+    { "id": "ggdi", "label": "GRACE groundwater drought index", "units": "-", "palette": "diverging" },
+    { "id": "mass_balance_error", "label": "Local mass-balance error", "units": "-", "palette": "sequential" }
+  ],
+  "models": [
+    { "id": "pinn_inverse", "label": "PINN (inverse, pumping)", "kind": "pinn", "run_id": "run_0001" },
+    { "id": "lstm", "label": "LSTM baseline", "kind": "baseline", "run_id": "run_0002" },
+    { "id": "persistence", "label": "Persistence", "kind": "baseline", "run_id": null }
+  ],
+  "forecast": { "latest_issue_date": "2025-10", "leads": [1, 2, 3] }
+}
