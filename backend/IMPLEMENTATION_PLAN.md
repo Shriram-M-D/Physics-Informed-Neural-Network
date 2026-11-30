@@ -33,7 +33,7 @@
 | 2026-11-30 | GGDI damped-persistence forecast (fit ≤ 2019, scored 2020+): skill vs persistence +0.11/+0.18/+0.20 (lead 1/2/3), CRPS 0.34, 90% coverage 0.90 (lead 1) | ✅ reference forecast |
 | 2026-11-30 | API: `/grid` (`grace_obs` + `pinn_inverse`), `/forecast`, `/drought/alerts` live; `meta.models` from results; contract **0.1.3** (additive); `examples/live/` snapshots; `pack_api_bundle.py`; frontend handoff `docs/FRONTEND_HANDOFF.md` | ✅ |
 | 2026-11-30 | R4 Theis: first run failed (noise-free T err 80%, S err ~200×). Cause: log-coordinate residual coefficient κ = D·t/r² spans ~13 decades. Residual now normalised by (1+κ) | ✅ fixed |
-| 2026-11-30 | **R4 Theis** with normalised residual (Adam 4k + L-BFGS 1k), noise-free: T err **0.06%**, S err **0.85%** (run 20261130-*_r4_theis_quick). Full noise sweep (1/5/10%) launched with the same budget → `results/r4_theis.json` | ✅ pass |
+| 2026-11-30 | **R4 Theis** with normalised residual (Adam 4k + L-BFGS 1k), noise-free: T err **0.06%**, S err **0.85%** (run 20261130-202436_r4_theis). Noise sweep: 1% → T 0.21% / S 1.6%; 5% → T 0.33% / S 5.2%; 10% → T 4.8% / S **45%** (S depends on early-time drawdown, the first signal lost in noise) | ✅ pass |
 
 ### Next session: start here
 
