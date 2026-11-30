@@ -18,6 +18,7 @@ physics:
   window_months: 1
   lateral: true
   pumping_profile: learned        # learned g(t); "twin_truth" = diagnostic oracle (twin only)
+  recharge_coef: learned          # learned c_R(x); "twin_truth" = diagnostic oracle (twin only)
   transmissivity: 50.0
   sy_range: [0.005, 0.05]
   cr_max: 0.2
@@ -48,3 +49,4 @@ weights:
   pde: 1.0
   monsoon_prior: 0.0             # v4: off (test identifiability without priors first)
   source_prior: 0.0              # v4: off
+  well_balance: 0.0              # observation-anchored balance on train-well increments (twin study C)

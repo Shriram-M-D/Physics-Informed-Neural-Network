@@ -15,6 +15,8 @@ evaluated at the window midpoint × window length.
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import numpy as np
 import pandas as pd
 import torch
@@ -76,3 +78,52 @@ def integral_residual(model, xy: torch.Tensor, k0: torch.Tensor, window: int, mg
         lap = partial(g[:, 0:1], xyt, 0) / Lx**2 + partial(g[:, 1:2], xyt, 1) / Ly**2        # 1/m
         storage_in = storage_in + T * lap * days.sum(1, keepdim=True)
     return sy * dh - storage_in
+
+
+class ObservedIncrements:
+    """Water balance anchored on OBSERVED head changes between consecutive readings of each well.
+
+    For readings at mid-month a < b:   S_y(x) [h_obs(b) − h_obs(a)] = c_R(x) F − c_P(x) P
+        F = ∫ f_R' dt  (exact for monthly-constant forcing: half of month a, all months between, half of b)
+        P = ∫ (g/ḡ − 1) dt with the same month weights applied to MonthGrid.profile_integrals
+    Lateral flow is ignored (≈2.5% at 0.1°). Unlike the collocation residual, this cannot be satisfied by
+    bending the network's heads between readings: Δh is data. (Twin study, 30 Nov 2026: the pooled
+    least-squares estimator on these increments recovers source/S_y; the collocation-only PINN does not.)
+    """
+
+    def __init__(self, frame, D, mg: MonthGrid, device="cpu"):
+        rows, w_rows = [], []
+        month_index = {m: k for k, m in enumerate(mg.months)}
+        for _, g in frame.sort_values(["station_id", "month"]).groupby("station_id", sort=False):
+            ks = [month_index[m] for m in g.month]
+            h = g.dh_m.to_numpy()
+            for (ka, kb), (ha, hb) in zip(pairwise(ks), pairwise(h), strict=True):
+                if kb <= ka:
+                    continue
+                wv = np.zeros(mg.n, np.float32)
+                wv[ka] += 0.5
+                wv[kb] += 0.5
+                wv[ka + 1:kb] = 1.0
+                rows.append((g.lon.iloc[0], g.lat.iloc[0], hb - ha))
+                w_rows.append(wv)
+        r = np.array(rows, float)
+        self.n = len(r)
+        self.xy = torch.tensor(D.geo.to_hat(r[:, 0], r[:, 1], np.zeros(self.n))[:, :2], device=device)
+        self.dh = torch.tensor(r[:, 2:3], dtype=torch.float32, device=device)
+        self.weights = torch.tensor(np.stack(w_rows), device=device)                  # (n_inc, n_months)
+        days = mg.days.to(device)
+        self.span_days = (self.weights * days[None]).sum(1, keepdim=True)
+        # forcing integral: f_R' at each well for every month with nonzero weight
+        inc, k = torch.nonzero(self.weights, as_tuple=True)
+        pts = torch.cat([self.xy[inc], mg.t_mid.to(device)[k][:, None]], 1)
+        fr = D.lookup_fr(pts)[:, 0]
+        F = torch.zeros(self.n, device=device)
+        F.index_add_(0, inc, self.weights[inc, k] * days[k] * fr)
+        self.F = F[:, None]
+        self.mg = mg
+
+    def residual(self, model, baseline_t: torch.Tensor) -> torch.Tensor:
+        """S_y Δh_obs − (c_R F − c_P P) [m of water], (n_inc, 1)."""
+        P = self.weights @ self.mg.profile_integrals(model, baseline_t)[:, None]
+        return (model.specific_yield(self.xy) * self.dh
+                - (model.recharge_coef(self.xy) * self.F - model.pumping_intensity(self.xy) * P))

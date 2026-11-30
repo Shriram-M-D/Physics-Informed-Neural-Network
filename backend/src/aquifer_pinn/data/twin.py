@@ -227,3 +227,36 @@ def score_recovery(model, D: RegionalData, prior_cp_mm_yr: float, prior_cr: floa
         "specific_yield": field(sy, t_sy, 0.0275),
         "recharge_coef": field(cr, t_cr, prior_cr),
     }
+
+
+# ---------------------------------------------------------------- diagnostic oracles (twin only)
+def apply_oracles(model, D: RegionalData, physics: dict) -> list[str]:
+    """Replace learned parts of the PINN by the twin's truth, for ablations. Config keys (physics.*):
+      pumping_profile: twin_truth  -> g/ḡ is the true profile (only spatial fields are learned)
+      recharge_coef:   twin_truth  -> c_R(x) is the true field (recharge split given; tests pumping alone)
+    Returns the list of applied oracles. Never meaningful on real data."""
+    import torch
+
+    g = D.geo
+    applied = []
+
+    def lonlat(xy):
+        x, y = xy[:, 0].detach().cpu().numpy(), xy[:, 1].detach().cpu().numpy()
+        return x * g.Lx / g.m_per_deg_lon + g.lon_c, y * g.Ly / M_PER_DEG_LAT + g.lat_c
+
+    if physics.get("pumping_profile", "learned") == "twin_truth":
+        base = month_mid_days(pd.period_range("2013-01", "2019-12", freq="M").strftime("%Y-%m").tolist())
+
+        def _profile(t_hat, baseline_t):
+            d = t_hat[:, 0].detach().cpu().numpy() * g.tau + g.t_c
+            return torch.tensor(relative_profile_true(d, base), dtype=t_hat.dtype, device=t_hat.device)[:, None]
+
+        model.relative_profile = _profile
+        applied.append("pumping_profile")
+    if physics.get("recharge_coef", "learned") == "twin_truth":
+        def _cr(xy):
+            return torch.tensor(cr_true(*lonlat(xy)), dtype=xy.dtype, device=xy.device)[:, None]
+
+        model.recharge_coef = _cr
+        applied.append("recharge_coef")
+    return applied

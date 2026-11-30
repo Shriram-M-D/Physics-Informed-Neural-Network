@@ -8,12 +8,11 @@ from __future__ import annotations
 
 import json
 
-import pandas as pd
 import torch
 
 from aquifer_pinn.config import RUNS_DIR
 from aquifer_pinn.data import twin as TW
-from aquifer_pinn.data.assemble import build, month_mid_days
+from aquifer_pinn.data.assemble import build
 from aquifer_pinn.models.aquifer import AquiferPINN
 
 
@@ -33,13 +32,7 @@ def main() -> None:
                             tuple(ph["sy_range"]), ph["cr_max"], ph["cp_scale"], seed=cfg["seed"])
         model.load_state_dict(torch.load(d / "model.pt", map_location=dev))
         model.eval()
-        if ph.get("pumping_profile", "learned") == "twin_truth":
-            base = month_mid_days(pd.period_range("2013-01", "2019-12", freq="M").strftime("%Y-%m").tolist())
-            def _true_profile(t, b, geo=D.geo, base=base):
-                return torch.tensor(TW.relative_profile_true(t[:, 0].numpy() * geo.tau + geo.t_c, base),
-                                    dtype=t.dtype)[:, None]
-
-            model.relative_profile = _true_profile
+        TW.apply_oracles(model, D, ph)
         m = json.loads((d / "metrics.json").read_text(encoding="utf-8"))
         m["twin"] = TW.score_recovery(model, D, ph["cp_ref_mm_per_yr"], ph["cr_ref"])
         (d / "metrics.json").write_text(json.dumps(m, indent=2))

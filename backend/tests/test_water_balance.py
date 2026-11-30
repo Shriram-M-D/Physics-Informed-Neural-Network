@@ -132,3 +132,34 @@ def test_integral_residual_vanishes_on_twin_truth():
                           lateral=False)
     ref = 1e-3 * float(mg.days.mean())
     assert float(r.pow(2).mean().sqrt()) / ref < 0.01
+
+
+def test_observed_increments_weights_and_forcing():
+    """Mid-month to mid-month: half of each end month + all months between; F integrates monthly forcing."""
+    import pandas as pd
+
+    from aquifer_pinn.physics.water_balance import ObservedIncrements
+
+    mg = MonthGrid(("2013-01", "2013-12"), t_hat)
+
+    class FakeD:
+        class geo:
+            @staticmethod
+            def to_hat(lon, lat, t):
+                return np.stack([np.asarray(lon) * 0, np.asarray(lat) * 0, np.asarray(t)], -1).astype(np.float32)
+
+        @staticmethod
+        def lookup_fr(pts):
+            return torch.full((len(pts), 1), 1e-3)  # 1 mm/day every month
+
+    frame = pd.DataFrame({"station_id": "w", "month": ["2013-01", "2013-04", "2013-05"],
+                          "lon": 76.0, "lat": 14.0, "dh_m": [0.0, 0.3, 0.1]})
+    inc = ObservedIncrements(frame, FakeD, mg)
+    assert inc.n == 2
+    assert inc.weights[0].tolist()[:5] == [0.5, 1.0, 1.0, 0.5, 0.0]
+    assert torch.allclose(inc.dh[:, 0], torch.tensor([0.3, -0.2]))
+    span = 0.5 * 31 + 28 + 31 + 0.5 * 30
+    assert abs(float(inc.span_days[0]) - span) < 1e-4 and abs(float(inc.F[0]) - 1e-3 * span) < 1e-7
+    # pure recharge, S_y·Δh = c_R·F exactly -> zero residual
+    r = inc.residual(Stub(sy=1.0, cr=0.3 / float(inc.F[0]), cp=0.0), torch.zeros(1))
+    assert abs(float(r[0])) < 1e-6

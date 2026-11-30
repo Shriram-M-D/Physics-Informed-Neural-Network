@@ -20,7 +20,7 @@ import pandas as pd
 import torch
 
 from aquifer_pinn.config import BACKEND_DIR, PROCESSED_DIR, RESULTS_DIR, Run, load_yaml
-from aquifer_pinn.data.assemble import build, month_mid_days
+from aquifer_pinn.data.assemble import build
 from aquifer_pinn.evaluation import metrics as M
 from aquifer_pinn.models.aquifer import AquiferPINN
 from aquifer_pinn.physics.boussinesq import residual
@@ -104,20 +104,14 @@ def main() -> None:
                         tuple(ph["sy_range"]), ph["cr_max"], ph["cp_scale"], seed=cfg["seed"]).to(dev)
     s_h = D.scales.s_h
     T_const = ph["transmissivity"]
-    if ph.get("pumping_profile", "learned") == "twin_truth":
-        # DIAGNOSTIC ONLY (twin): replace the learned pumping time profile g/ḡ by the true one, so only the
-        # spatial fields are learned. Tests whether the profile is the remaining non-identifiable part.
-        if not a.twin:
-            raise ValueError("physics.pumping_profile=twin_truth is only meaningful with --twin")
-        from aquifer_pinn.data.twin import relative_profile_true
+    if a.twin:
+        from aquifer_pinn.data.twin import apply_oracles
 
-        base_days = month_mid_days(pd.period_range("2013-01", "2019-12", freq="M").strftime("%Y-%m").tolist())
-
-        def _true_profile(t_hat, baseline_t):
-            d = t_hat[:, 0].detach().cpu().numpy() * D.geo.tau + D.geo.t_c
-            return torch.tensor(relative_profile_true(d, base_days), dtype=t_hat.dtype, device=t_hat.device)[:, None]
-
-        model.relative_profile = _true_profile
+        oracles = apply_oracles(model, D, ph)  # diagnostic ablations only; empty for normal twin runs
+        if oracles:
+            print(f"ORACLE (twin diagnostic): true {', '.join(oracles)} supplied", flush=True)
+    elif ph.get("pumping_profile", "learned") != "learned" or ph.get("recharge_coef", "learned") != "learned":
+        raise ValueError("twin_truth oracles are only meaningful with --twin")
 
     # JJAS months within the period, for the monsoon pumping prior
     t_all = torch.linspace(-1, 1, 400, device=dev)[:, None]
@@ -153,6 +147,16 @@ def main() -> None:
 
         resample_integral()
 
+    well_balance = wts.get("well_balance", 0.0) > 0
+    if well_balance:  # observation-anchored water balance on consecutive TRAIN-well readings
+        if not integral:
+            raise ValueError("weights.well_balance needs physics.residual: integral (uses the month grid)")
+        from aquifer_pinn.physics.water_balance import ObservedIncrements
+
+        incs = ObservedIncrements(D.well_frames["train"], D, mg, device=dev)
+        inc_ref = ph["pde_scale_m_per_day"] * incs.span_days  # 1 mm/day over each interval, m
+        print(f"well balance: {incs.n} increments from train wells", flush=True)
+
     def losses():
         out = {}
         out["wells"] = ((model.u(wtr["xyt"]) * s_h - wtr["dh"]) ** 2).mean() / s_h**2
@@ -181,6 +185,8 @@ def main() -> None:
             r_scale = D.scales.source * ph["pde_scale_m_per_day"]
             out["pde"] = (residual(u, col, Sy, T, N, D.scales) / r_scale).pow(2).mean()
 
+        if well_balance:
+            out["well_balance"] = (incs.residual(model, D.baseline_t) / inc_ref).pow(2).mean()
         out["monsoon_prior"] = model.relative_profile(t_jjas, D.baseline_t).pow(2).mean()
         if "source_prior" in wts:
             # weak log-space prior on recharge coefficient and pumping intensity, so the PDE cannot
@@ -209,7 +215,8 @@ def main() -> None:
         # curriculum: data-only warm-up, then ramp the physics + prior terms in linearly (avoids the
         # trivial flat-field / zero-source solution that a full-strength PDE term drives to)
         ramp = min(max((it - tr["warmup_iters"]) / max(tr["ramp_iters"], 1), 0.0), 1.0)
-        eff = {k: wts[k] * (ramp if k in ("pde", "monsoon_prior", "source_prior") else 1.0) for k in wts}
+        eff = {k: wts[k] * (ramp if k in ("pde", "monsoon_prior", "source_prior", "well_balance") else 1.0)
+               for k in wts}
         total = sum(eff[k] * v for k, v in L.items())
         total.backward()
         opt.step()
