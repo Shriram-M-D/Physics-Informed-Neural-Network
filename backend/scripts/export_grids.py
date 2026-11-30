@@ -1,6 +1,6 @@
 """Export a trained regional PINN's fields on the 0.05° grid (masked to Karnataka) for /grid.
 
-Usage:  python scripts/export_grids.py [--run RUN_ID]     (default: latest pinn_inverse run)
+Usage:  python scripts/export_grids.py [--run RUN_ID]     (default: latest pinn_inverse* run)
 Writes results/grids/pinn_inverse.nc with
   head_anomaly   (time, lat, lon) m
   gws_anomaly    (time, lat, lon) mm   = 1000 · S_y · Δh
@@ -13,22 +13,19 @@ from __future__ import annotations
 import argparse
 import json
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
 import torch
 import xarray as xr
-from shapely import contains_xy
 
-from aquifer_pinn.config import RAW_DIR, RESULTS_DIR, RUNS_DIR
+from aquifer_pinn.config import RESULTS_DIR, RUNS_DIR
 from aquifer_pinn.data.assemble import build, month_mid_days
+from aquifer_pinn.data.grid import RES, karnataka_grid
 from aquifer_pinn.models.aquifer import AquiferPINN
-
-RES = 0.05
 
 
 def latest_run(name: str = "pinn_inverse") -> str:
-    runs = sorted(p.name for p in RUNS_DIR.iterdir() if p.name.endswith("_" + name) and (p / "model.pt").exists())
+    runs = sorted(p.name for p in RUNS_DIR.iterdir() if ("_" + name) in p.name and (p / "model.pt").exists())
     if not runs:
         raise FileNotFoundError(f"no trained {name} run in {RUNS_DIR}")
     return runs[-1]
@@ -47,14 +44,9 @@ def main() -> None:
     model.load_state_dict(torch.load(RUNS_DIR / run_id / "model.pt", map_location=dev))
     model.eval()
 
-    poly = gpd.read_file(RAW_DIR / "boundaries" / "karnataka.geojson").geometry.iloc[0]
-    w, s, e, n = poly.bounds
-    w, s = np.floor(w / RES) * RES, np.floor(s / RES) * RES
-    e, n = np.ceil(e / RES) * RES, np.ceil(n / RES) * RES
-    lon = np.round(np.arange(w + RES / 2, e, RES), 4)
-    lat = np.round(np.arange(s + RES / 2, n, RES), 4)
-    LON, LAT = np.meshgrid(lon, lat)
-    inside = contains_xy(poly, LON, LAT)
+    G = karnataka_grid()
+    lon, lat, inside = G.lon, G.lat, G.inside
+    LON, LAT = G.mesh
     plon, plat = LON[inside], LAT[inside]
 
     months = pd.period_range(cfg["period"][0], cfg["period"][1], freq="M").strftime("%Y-%m").tolist()

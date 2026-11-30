@@ -26,16 +26,25 @@
 | 2026-11-26 | **Phase 6 regional PINN v1** (`train_aquifer.py`, run 20261126-230604): test pooled NSE **−0.09** (worse than all baselines); GRACE RMSE/σ 2.8; sources collapsed (c_R ≈ 1e-4, pumping ≈ 0.08 mm/yr), S_y at lower bound. Head net overfits training wells during warm-up (val NSE −4.5 at iter 3,000) | ❌ needs redesign, see "Next session" |
 | 2026-11-26 | API: `/metrics` (real baselines; includes the failed PINN v1 row), well-timeseries predictions, `/grid` endpoint + `scripts/export_grids.py` (not run) | ✅ |
 
+| 2026-11-30 | GRACE/wells consistency check: mascon-mean well Δh vs GRACE ΔGWS, corr +0.2…+0.85 and implied S_y 0.016–0.042 on the 5 well-dense inland mascons (M5 −0.27) → GRACE term was fine, v1 failure was training dynamics | ✅ |
+| 2026-11-30 | **PINN v2** (`pinn_inverse_v2.yaml`: no Fourier, width 64, no warm-up, log-space source priors, GRACE w=1, early stopping): GRACE NSE 0.87 (v1 −0.06), sources no longer collapse; but head net underfits (train pooled NSE 0.07), test pooled NSE −0.04 | ⚠️ |
+| 2026-11-30 | **PINN v3** (v2 + width 128, 32 Fourier features σ=0.5), run 20261130-195523: GRACE NSE **0.95**, RMSE/σ 0.43; pumping median 93 mm/yr, c_R 0.051; test pooled NSE **−0.02**, median well NSE −0.18 (LSTM 0.19). S_y at upper bound 0.05. Grids exported (`results/grids/pinn_inverse.nc`) | ⚠️ G1 not met |
+| 2026-11-30 | **R6 GGDI** (`evaluation/ggdi.py`, `scripts/export_drought.py`): 6 inland mascons, mean GGDI 2016–19 = −1.19 (Karnataka drought) | ✅ pass |
+| 2026-11-30 | GGDI damped-persistence forecast (fit ≤ 2019, scored 2020+): skill vs persistence +0.11/+0.18/+0.20 (lead 1/2/3), CRPS 0.34, 90% coverage 0.90 (lead 1) | ✅ reference forecast |
+| 2026-11-30 | API: `/grid` (`grace_obs` + `pinn_inverse`), `/forecast`, `/drought/alerts` live; `meta.models` from results; contract **0.1.3** (additive); `examples/live/` snapshots; `pack_api_bundle.py`; frontend handoff `docs/FRONTEND_HANDOFF.md` | ✅ |
+| 2026-11-30 | R4 Theis: first run failed (noise-free T err 80%, S err ~200×). Cause: log-coordinate residual coefficient κ = D·t/r² spans ~13 decades. Residual now normalised by (1+κ) | ✅ fixed |
+| 2026-11-30 | **R4 Theis** with normalised residual (Adam 4k + L-BFGS 1k), noise-free: T err **0.06%**, S err **0.85%** (run 20261130-*_r4_theis_quick). Full noise sweep (1/5/10%) launched with the same budget → `results/r4_theis.json` | ✅ pass |
+
 ### Next session: start here
 
-1. **Fix PINN v1 identifiability** (in priority order):
-   - Lower the head net's spatial capacity: Fourier σ for x̂, ŷ ≪ 1 or no spatial Fourier features; smaller width. Use early stopping on val wells.
-   - Shorten/replace the data-only warm-up (it overfits); try loss balancing (`Trainer` grad-norm) instead of a fixed ramp.
-   - Add a floor/prior to the sources (e.g. weak prior c_R ≈ 0.05, pumping from CGWB state draft ≈ 70 mm/yr) so the PDE cannot zero them out; or penalise ∂u/∂t̂ ≠ source explicitly via larger GRACE weight.
-   - Check GRACE term units/sign end-to-end (RMSE/σ 2.8 at the end is no better than at init).
-2. Run R4 Theis (`python scripts/run_r4_theis.py`, ~15 min CPU).
-3. After a PINN beats LSTM on Task S: `python scripts/export_grids.py`, then commit results write-up `results_g1.md`.
-4. R1 (Tracy 3D Richards), R5 (Wunsch et al. replication), R6 (GGDI).
+1. **PINN vs wells (G1).** v3 fits GRACE but not individual wells. Likely structural: a smooth regional head field can't follow per-well variance (local pumping, perched levels). Options, in order:
+   - Score the PINN on what it can represent: mascon- or district-averaged well anomalies, next to per-well scores.
+   - Widen `sy_range` (S_y is pinned at 0.05) or let S_y vary with the CGWB aquifer type when available.
+   - Hybrid: PINN regional field + per-well residual model (LSTM on residuals), compared with LSTM alone.
+   - Gradient-based loss balancing (`Trainer`) instead of fixed weights.
+2. R1 (Tracy 3D Richards), R5 (Wunsch et al. replication), surface-water correction for GGDI (Akl et al. 2025).
+3. A forecast model that beats `damped_persistence` (Phase 7.2), with ensembles for `uncertainty` in well time series.
+4. Re-run `python scripts/snapshot_api.py` after any new results so `docs/api/examples/live/` stays current.
 
 Each step has a **deliverable** and a **done-when** check. Steps marked 🔗 are integration points with the frontend (see PRD §10). Week numbers are targets, not deadlines.
 

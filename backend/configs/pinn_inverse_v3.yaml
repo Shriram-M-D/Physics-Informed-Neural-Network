@@ -1,0 +1,45 @@
+# Regional inverse PINN v3 = v2 with more head-net capacity (v2 underfit wells; S_y hit its upper bound).
+# Changes vs v1: no spatial Fourier features + smaller head net, no data-only warm-up (short physics
+# ramp instead), weak log-space source priors, GRACE weight 1.0, early stopping on validation wells.
+# Diagnostic behind the GRACE weight: mascon-mean well anomalies vs GRACE ΔGWS give implied
+# S_y 0.016–0.042 on the five well-dense inland mascons, i.e. the two data sets are consistent.
+name: pinn_inverse_v3
+seed: 0
+period: ["2013-01", "2022-04"]
+data:
+  min_mascon_cells: 12
+  min_tws_std_mm: 50.0
+  operator_res: 0.25
+  s_h: 3.0
+  S_ref: 0.02
+physics:
+  transmissivity: 50.0
+  sy_range: [0.005, 0.05]
+  cr_max: 0.2
+  pde_scale_m_per_day: 1.0e-3
+  cp_scale: 2.0e-4
+  cr_ref: 0.05                    # prior centre: ~5% of P − ET surplus recharges (hard rock)
+  cp_ref_mm_per_yr: 70.0          # prior centre: CGWB Karnataka annual draft ≈ 70 mm/yr over land
+model:
+  width: 128
+  depth: 4
+  n_fourier: 32                   # v3: mild Fourier features (v2 with none underfit the wells)
+  fourier_sigma: 0.5
+train:
+  iters: 8000
+  warmup_iters: 0
+  ramp_iters: 1000
+  lr: 1.0e-3
+  lr_decay_every: 2500
+  lr_decay_gamma: 0.6
+  n_collocation: 8192
+  resample_every: 500
+  grace_months_per_step: 16
+  log_every: 250
+  early_stopping: true
+weights:
+  wells: 1.0
+  grace: 1.0
+  pde: 1.0
+  monsoon_prior: 0.01
+  source_prior: 0.05

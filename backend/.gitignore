@@ -26,3 +26,4 @@ mlruns/
 
 # Secrets
 .env
+api_bundle.zip

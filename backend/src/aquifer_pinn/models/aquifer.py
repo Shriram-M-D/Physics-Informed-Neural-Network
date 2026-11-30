@@ -32,7 +32,8 @@ class AquiferPINN(nn.Module):
         self.cr_max, self.cp_scale = cr_max, cp_scale
         h_in = 3 + 4  # x̂, ŷ, t̂ + annual/semi-annual harmonics
         self.head = MLP(h_in, 1, width, depth, "tanh", lb=[-1.0] * h_in, ub=[1.0] * h_in,
-                        fourier={"n_features": n_fourier, "sigma": fourier_sigma}, seed=seed)
+                        fourier={"n_features": n_fourier, "sigma": fourier_sigma} if n_fourier else None,
+                        seed=seed)
         self.sy = MLP(2, 1, 32, 2, "tanh", seed=seed + 1)
         self.cr = MLP(2, 1, 32, 2, "tanh", seed=seed + 2)
         self.cp = MLP(2, 1, 32, 2, "tanh", seed=seed + 3)

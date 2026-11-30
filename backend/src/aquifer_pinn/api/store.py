@@ -16,7 +16,7 @@ import xarray as xr
 
 from aquifer_pinn.config import KARNATAKA, PROCESSED_DIR, RESULTS_DIR
 
-CONTRACT_VERSION = "0.1.2"
+CONTRACT_VERSION = "0.1.3"
 REGION = KARNATAKA
 
 WELLS_STATIONS = PROCESSED_DIR / "wells" / "stations.csv"
@@ -24,10 +24,18 @@ WELLS_MONTHLY = PROCESSED_DIR / "wells" / "wells_monthly.csv"
 GRACE_GRID = PROCESSED_DIR / "grace" / f"grace_{REGION.id}.nc"
 GRACE_SERIES = PROCESSED_DIR / "grace" / f"mascon_series_{REGION.id}.csv"
 GWS_SERIES = PROCESSED_DIR / "gws" / f"mascon_gws_{REGION.id}.csv"
-DEM_GRID = PROCESSED_DIR / "dem" / f"dem_{REGION.id}_005deg.nc"
 BENCHMARKS = RESULTS_DIR / "benchmarks.json"
 METRICS = RESULTS_DIR / "metrics.json"
 PREDICTIONS = RESULTS_DIR / "predictions_wells.csv"
+GGDI = RESULTS_DIR / "grace_ggdi.csv"
+FORECAST = RESULTS_DIR / "forecast_grace.csv"
+FORECAST_EVAL = RESULTS_DIR / "forecast_eval.json"
+REGIONS = RESULTS_DIR / "mascon_regions.json"
+GRACE_OBS_MODEL = "grace_obs"           # GRACE-derived layers, painted per mascon (no model)
+FORECAST_MODEL = "damped_persistence"   # GGDI reference forecast (scripts/export_drought.py)
+GRID_MODELS = ("pinn_inverse", GRACE_OBS_MODEL)  # /grid default search order
+DROUGHT_THRESHOLD = -1.0
+Z90 = 1.6449
 
 VARIABLES = [
     {"id": "head_anomaly", "label": "Hydraulic head anomaly", "units": "m", "palette": "diverging"},
@@ -204,8 +212,71 @@ def _grid_ds(path: str, mtime: float) -> xr.Dataset:
     return xr.open_dataset(path).load()
 
 
-def grid(variable: str, month: str, model: str | None) -> dict:
-    model = model or "pinn_inverse"
+def _grid_payload(variable, units, month, model, run_id, vals_2d, lon, lat, res) -> dict:
+    vals = np.asarray(vals_2d, float)
+    finite = vals[np.isfinite(vals)]
+    return {
+        "variable": variable,
+        "units": units,
+        "date": month,
+        "model": model,
+        "run_id": run_id,
+        "bbox": [round(float(lon.min()) - res / 2, 4), round(float(lat.min()) - res / 2, 4),
+                 round(float(lon.max()) + res / 2, 4), round(float(lat.max()) + res / 2, 4)],
+        "dx": res, "dy": res, "nx": int(len(lon)), "ny": int(len(lat)),
+        "values": _list(vals),
+        "stats": {"min": float(finite.min()), "max": float(finite.max()), "mean": float(finite.mean())}
+        if finite.size else {"min": None, "max": None, "mean": None},
+    }
+
+
+def _list(vals) -> list:
+    return [None if not np.isfinite(v) else round(float(v), 4) for v in np.asarray(vals, float).ravel()]
+
+
+@lru_cache(maxsize=1)
+def _cell_mascon() -> tuple:
+    """Mascon id of every 0.05 deg Karnataka display-grid cell (-1 outside the state), rows north -> south."""
+    from aquifer_pinn.data.grid import RES, karnataka_grid
+    from aquifer_pinn.data.gws import cell_to_mascon
+
+    g = karnataka_grid()
+    LON, LAT = g.mesh
+    lab = xr.open_dataset(GRACE_GRID)["mascon"].load()
+    ids = np.where(g.inside, cell_to_mascon(LAT, LON, lab), -1)
+    return ids[::-1], g.lon, g.lat[::-1], RES
+
+
+def _paint(values_by_mascon: dict) -> np.ndarray:
+    ids = _cell_mascon()[0]
+    out = np.full(ids.shape, np.nan)
+    for mid, v in values_by_mascon.items():
+        out[ids == int(mid)] = v
+    return out
+
+
+def _run_id_of(path: Path) -> str | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("run_id")
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def _grace_obs_grid(variable: str, month: str) -> dict:
+    col = {"gws_anomaly": "gws_mm", "ggdi": "ggdi"}.get(variable)
+    if col is None:
+        raise NotAvailable(f"{variable!r} is not observed by GRACE (model {GRACE_OBS_MODEL!r} has gws_anomaly, ggdi)")
+    d = csv(GGDI)
+    d = d[d["month"] == month]
+    if d.empty:
+        raise NotAvailable(f"no GRACE solution for {month}")
+    _, lon, lat, res = _cell_mascon()
+    vals = _paint(dict(zip(d["mascon_id"], d[col])))
+    units = "mm" if variable == "gws_anomaly" else "-"
+    return _grid_payload(variable, units, month, GRACE_OBS_MODEL, _run_id_of(FORECAST_EVAL), vals, lon, lat, res)
+
+
+def _model_grid(variable: str, month: str, model: str) -> dict:
     p = RESULTS_DIR / "grids" / f"{model}.nc"
     ds = _grid_ds(str(p), _mtime(p))
     if variable not in ds:
@@ -216,23 +287,66 @@ def grid(variable: str, month: str, model: str | None) -> dict:
             raise NotAvailable(f"{model} has no {variable} for {month}")
         da = da.sel(month=month)
     da = da.sortby("lat", ascending=False)  # contract: rows north -> south
-    res = float(ds.attrs["res_deg"])
-    lon, lat = da.lon.values, da.lat.values
-    vals = da.values.astype(float)
-    finite = vals[np.isfinite(vals)]
+    return _grid_payload(variable, da.attrs.get("units", ""), month, model, ds.attrs.get("run_id"),
+                         da.values, da.lon.values, da.lat.values, float(ds.attrs["res_deg"]))
+
+
+def grid(variable: str, month: str, model: str | None) -> dict:
+    """model=None: the first of GRID_MODELS that has this variable for this month."""
+    last = None
+    for m in ([model] if model else GRID_MODELS):
+        try:
+            return _grace_obs_grid(variable, month) if m == GRACE_OBS_MODEL else _model_grid(variable, month, m)
+        except NotAvailable as e:
+            last = e
+    raise last
+
+
+# ---------------------------------------------------------------- forecast & drought (GGDI)
+def forecast(issue_date: str, lead: int, variable: str) -> dict:
+    if variable not in ("gws_anomaly", "ggdi"):
+        raise NotAvailable(f"forecasts exist for gws_anomaly and ggdi, not {variable!r}")
+    f = csv(FORECAST)
+    f = f[(f["issue_date"] == issue_date) & (f["lead"] == lead)]
+    if f.empty:
+        raise NotAvailable(f"no forecast issued {issue_date} (needs a GRACE solution that month)")
+    ids = f["mascon_id"]
+    if variable == "ggdi":
+        mean, lo, hi, units = f["ggdi_mean"], f["ggdi_mean"] - Z90 * f["ggdi_sd"], f["ggdi_mean"] + Z90 * f["ggdi_sd"], "-"
+    else:
+        mean, lo, hi, units = f["gws_mean"], f["gws_lower"], f["gws_upper"], "mm"
+    _, lon, lat, res = _cell_mascon()
+    g = _grid_payload(variable, units, None, FORECAST_MODEL, _run_id_of(FORECAST_EVAL),
+                      _paint(dict(zip(ids, mean))), lon, lat, res)
     return {
-        "variable": variable,
-        "units": da.attrs.get("units", ""),
-        "date": month,
-        "model": model,
-        "run_id": ds.attrs.get("run_id"),
-        "bbox": [round(float(lon.min()) - res / 2, 4), round(float(lat.min()) - res / 2, 4),
-                 round(float(lon.max()) + res / 2, 4), round(float(lat.max()) + res / 2, 4)],
-        "dx": res, "dy": res, "nx": int(len(lon)), "ny": int(len(lat)),
-        "values": [None if not np.isfinite(v) else round(float(v), 4) for v in vals.ravel()],
-        "stats": {"min": float(finite.min()), "max": float(finite.max()), "mean": float(finite.mean())}
-        if finite.size else {"min": None, "max": None, "mean": None},
+        "variable": variable, "units": units, "issue_date": issue_date, "lead": lead,
+        "valid_date": str(f["valid_date"].iloc[0]),
+        **{k: g[k] for k in ("model", "run_id", "bbox", "dx", "dy", "nx", "ny", "values")},
+        "lower": _list(_paint(dict(zip(ids, lo)))),
+        "upper": _list(_paint(dict(zip(ids, hi)))),
+        "level": 0.9,
+        "exceedance_prob": _list(_paint(dict(zip(ids, f["p_exceed"])))),
+        "exceedance_threshold": {"variable": "ggdi", "value": DROUGHT_THRESHOLD,
+                                 "description": "P(GGDI < -1, moderate drought)"},
     }
+
+
+def drought_alerts(issue_date: str) -> dict:
+    f = csv(FORECAST)
+    f = f[f["issue_date"] == issue_date]
+    if f.empty:
+        raise NotAvailable(f"no forecast issued {issue_date} (needs a GRACE solution that month)")
+    names = json.loads(REGIONS.read_text(encoding="utf-8")) if REGIONS.exists() else {}
+    alerts = []
+    for mid, g in f.groupby("mascon_id"):
+        prob = {str(int(r.lead)): round(float(r.p_exceed), 3) for r in g.itertuples()}
+        p1 = prob.get("1", 0.0)
+        rid = f"M{int(mid)}"
+        alerts.append({"region_id": rid, "region_name": names.get(rid, f"Mascon {rid}"), "prob_by_lead": prob,
+                       "level": "high" if p1 >= 0.5 else "medium" if p1 >= 0.25 else "low"})
+    alerts.sort(key=lambda x: -x["prob_by_lead"].get("1", 0.0))
+    return {"issue_date": issue_date, "model": FORECAST_MODEL,
+            "threshold": {"variable": "ggdi", "value": DROUGHT_THRESHOLD}, "alerts": alerts}
 
 
 # ---------------------------------------------------------------- training runs
@@ -266,18 +380,54 @@ def run_losses(run_id: str) -> dict:
 
 
 # ---------------------------------------------------------------- meta
+MODEL_INFO = {
+    "pinn_inverse": ("PINN (inverse: head, S_y, recharge, pumping)", "pinn"),
+    "lstm": ("LSTM baseline", "baseline"),
+    "xgboost": ("XGBoost baseline (forecast)", "baseline"),
+    "xgboost_sim": ("XGBoost baseline (ungauged)", "baseline"),
+    "persistence": ("Persistence", "baseline"),
+    "climatology": ("Climatology (per well)", "baseline"),
+    "climatology_regional": ("Climatology (regional)", "baseline"),
+    FORECAST_MODEL: ("Damped persistence (GGDI forecast)", "baseline"),
+    GRACE_OBS_MODEL: ("GRACE observed (per mascon)", "observation"),
+}
+
+
+def _models() -> list[dict]:
+    """Models with results on disk (rows of results/metrics.json) plus the GRACE-observed layers."""
+    out = []
+    if METRICS.exists():
+        for r in json.loads(METRICS.read_text(encoding="utf-8"))["metrics"]:
+            label, kind = MODEL_INFO.get(r["model"], (r["model"], "baseline"))
+            out.append({"id": r["model"], "label": label, "kind": kind, "run_id": r.get("run_id"),
+                        "task": r.get("task")})
+    if GGDI.exists():
+        label, kind = MODEL_INFO[GRACE_OBS_MODEL]
+        out.append({"id": GRACE_OBS_MODEL, "label": label, "kind": kind,
+                    "run_id": _run_id_of(FORECAST_EVAL), "task": "observation"})
+    return out
+
+
+def _latest_issue() -> str | None:
+    try:
+        return str(csv(FORECAST)["issue_date"].max())
+    except NotAvailable:
+        return None
+
+
 def meta() -> dict:
-    def _range(p: Path, col: str = "month"):
+    def _range(p: Path, col: str = "month", value: str | None = None):
         try:
-            s = csv(p)[col]
+            d = csv(p)
+            s = (d[d[value].notna()] if value else d)[col]
             return {"start": str(s.min()), "end": str(s.max())}
         except NotAvailable:
             return None
 
-    grid = None
-    if DEM_GRID.exists():
-        da = xr.open_dataset(DEM_GRID)["elevation"]
-        grid = {"dx": 0.05, "dy": 0.05, "nx": int(da.sizes["lon"]), "ny": int(da.sizes["lat"])}
+    from aquifer_pinn.data.grid import RES, karnataka_grid
+
+    g = karnataka_grid()  # the grid every /grid and /forecast response uses
+    grid = {"dx": RES, "dy": RES, "nx": int(len(g.lon)), "ny": int(len(g.lat))}
     wells_r, grace_r = _range(WELLS_MONTHLY), _range(GRACE_SERIES)
     spans = [r for r in (wells_r, grace_r) if r]
     return {
@@ -286,7 +436,7 @@ def meta() -> dict:
         "time_range": {"start": min(r["start"] for r in spans), "end": max(r["end"] for r in spans)} if spans else None,
         "grid": grid,
         "variables": VARIABLES,
-        "models": [],  # no hydrological model trained yet
-        "forecast": {"latest_issue_date": None, "leads": [1, 2, 3]},
-        "datasets": {"wells": wells_r, "grace": grace_r, "gws": _range(GWS_SERIES)},
+        "models": _models(),
+        "forecast": {"latest_issue_date": _latest_issue(), "leads": [1, 2, 3]},
+        "datasets": {"wells": wells_r, "grace": grace_r, "gws": _range(GWS_SERIES, value="gws_mm")},
     }

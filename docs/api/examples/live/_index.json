@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "url": "/api/v1/meta",
+    "status": 200
+  },
+  "benchmarks": {
+    "url": "/api/v1/benchmarks",
+    "status": 200
+  },
+  "metrics": {
+    "url": "/api/v1/metrics?split=test",
+    "status": 200
+  },
+  "wells": {
+    "url": "/api/v1/wells",
+    "status": 200
+  },
+  "well_timeseries": {
+    "url": "/api/v1/wells/Adugodi%7C12.94444%7C77.7/timeseries",
+    "status": 200
+  },
+  "mascons": {
+    "url": "/api/v1/mascons?date=2017-05",
+    "status": 200
+  },
+  "grid_gws_anomaly_grace_obs": {
+    "url": "/api/v1/grid/gws_anomaly?date=2017-05&model=grace_obs",
+    "status": 200
+  },
+  "grid_ggdi_grace_obs": {
+    "url": "/api/v1/grid/ggdi?date=2017-05&model=grace_obs",
+    "status": 200
+  },
+  "grid_head_anomaly_pinn": {
+    "url": "/api/v1/grid/head_anomaly?date=2017-05&model=pinn_inverse",
+    "status": 200
+  },
+  "grid_specific_yield_pinn": {
+    "url": "/api/v1/grid/specific_yield?date=2017-05&model=pinn_inverse",
+    "status": 200
+  },
+  "forecast": {
+    "url": "/api/v1/forecast?issue_date=2025-12&lead=1&variable=gws_anomaly",
+    "status": 200
+  },
+  "forecast_ggdi": {
+    "url": "/api/v1/forecast?issue_date=2025-12&lead=1&variable=ggdi",
+    "status": 200
+  },
+  "drought_alerts_2017-05": {
+    "url": "/api/v1/drought/alerts?issue_date=2017-05",
+    "status": 200
+  },
+  "drought_alerts": {
+    "url": "/api/v1/drought/alerts?issue_date=2025-12",
+    "status": 200
+  },
+  "runs": {
+    "url": "/api/v1/runs",
+    "status": 200
+  },
+  "run_losses": {
+    "url": "/api/v1/runs/20261130-195523_pinn_inverse_v3/losses",
+    "status": 200
+  },
+  "error_not_available": {
+    "url": "/api/v1/grid/mass_balance_error?date=2017-05",
+    "status": 404
+  }
+}

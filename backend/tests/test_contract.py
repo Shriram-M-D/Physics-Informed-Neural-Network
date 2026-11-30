@@ -109,7 +109,7 @@ def test_error_shape():
         ("/api/v1/wells/NOPE/timeseries", 404),
         ("/api/v1/mascons?date=2015-13", 400),
         ("/api/v1/grid/not_a_var?date=2015-01", 400),
-        ("/api/v1/forecast?issue_date=2015-01", 404),
+        ("/api/v1/forecast?issue_date=1990-01", 404),
         ("/api/v1/runs/..%2F..%2Fetc/losses", 404),
     ]:
         r = client.get(url)
@@ -134,3 +134,31 @@ def test_grid_conforms():
     s = get_or_skip("/api/v1/grid/specific_yield?date=2015-11")
     finite = [v for v in s["values"] if v is not None]
     assert finite and 0.005 <= min(finite) and max(finite) <= 0.05
+
+
+def test_grace_obs_grid_conforms():
+    r = get_or_skip("/api/v1/grid/ggdi?date=2017-05&model=grace_obs")
+    assert conforms(r, example("grid.json")) == []
+    assert len(r["values"]) == r["nx"] * r["ny"] and r["model"] == "grace_obs"
+    assert any(v is not None for v in r["values"]) and any(v is None for v in r["values"])
+    # contract orientation: first row is the northernmost
+    assert r["bbox"][3] > r["bbox"][1]
+
+
+def test_forecast_and_alerts_conform():
+    m = get_or_skip("/api/v1/meta")
+    issue = m["forecast"]["latest_issue_date"]
+    if issue is None:
+        pytest.skip("no forecasts on this machine")
+    for var in ("gws_anomaly", "ggdi"):
+        r = get_or_skip(f"/api/v1/forecast?issue_date={issue}&lead=2&variable={var}")
+        assert conforms(r, example("forecast.json")) == []
+        n = r["nx"] * r["ny"]
+        assert len(r["values"]) == len(r["lower"]) == len(r["upper"]) == len(r["exceedance_prob"]) == n
+        for v, lo, hi, p in zip(r["values"], r["lower"], r["upper"], r["exceedance_prob"]):
+            if v is not None:
+                assert lo <= v <= hi and 0.0 <= p <= 1.0
+    a = get_or_skip(f"/api/v1/drought/alerts?issue_date={issue}")
+    assert conforms(a, example("drought_alerts.json")) == []
+    p1 = [x["prob_by_lead"]["1"] for x in a["alerts"]]
+    assert p1 == sorted(p1, reverse=True)

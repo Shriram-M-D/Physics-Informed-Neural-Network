@@ -15,10 +15,10 @@ domain:
   n_collocation: 4000
 model: {width: 40, depth: 4, activation: tanh}
 train:
-  adam_iters: 15000
+  adam_iters: 4000
   lr: 2.0e-3
-  lr_decay_every: 5000
+  lr_decay_every: 1500
   lr_decay_gamma: 0.5
-  lbfgs_iters: 3000
+  lbfgs_iters: 1000
   log_every: 5000
 benchmark: {id: R4, name: "Theis inversion", metric: param_rel_error, pass_threshold: 0.05}

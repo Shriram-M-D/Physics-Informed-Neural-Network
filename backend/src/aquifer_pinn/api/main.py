@@ -102,12 +102,6 @@ def mascons(date: str = Query(..., description="YYYY-MM"), model: str | None = N
     return store.mascons(_month(date, "date"))
 
 
-# Endpoints whose data comes from trained models (Phases 6–7): defined now so the frontend gets
-# the contract's error shape instead of a bare 404.
-def _pending(what: str):
-    raise APIError(404, "not_available", f"{what} not produced yet (needs trained models)")
-
-
 @v1.get("/grid/{variable}")
 def grid(variable: str, date: str = Query(...), model: str | None = None):
     if variable not in {v["id"] for v in store.VARIABLES}:
@@ -118,14 +112,14 @@ def grid(variable: str, date: str = Query(...), model: str | None = None):
 
 @v1.get("/forecast")
 def forecast(issue_date: str = Query(...), lead: int = Query(1, ge=1, le=3), variable: str = "gws_anomaly"):
-    _month(issue_date, "issue_date")
-    _pending("forecast")
+    if variable not in {v["id"] for v in store.VARIABLES}:
+        raise APIError(400, "bad_request", f"unknown variable {variable!r}")
+    return store.forecast(_month(issue_date, "issue_date"), lead, variable)
 
 
 @v1.get("/drought/alerts")
 def drought_alerts(issue_date: str = Query(...)):
-    _month(issue_date, "issue_date")
-    _pending("drought alerts")
+    return store.drought_alerts(_month(issue_date, "issue_date"))
 
 
 @v1.get("/metrics")

@@ -24,13 +24,19 @@ def drawdown(r, t, Q: float, T: float, S: float) -> np.ndarray:
     return Q / (4 * np.pi * T) * exp1(u)
 
 
-def residual(s: torch.Tensor, rt: torch.Tensor, log_D: torch.Tensor) -> torch.Tensor:
-    """rt columns = (ρ, τ) = (ln r, ln t), requires grad; returns ∂_τ s − D (t/r²) ∂²_ρ s."""
+def residual(s: torch.Tensor, rt: torch.Tensor, log_D: torch.Tensor, normalise: bool = True) -> torch.Tensor:
+    """rt columns = (ρ, τ) = (ln r, ln t), requires grad; returns (∂_τ s − κ ∂²_ρ s) / (1 + κ), κ = D t/r².
+
+    κ spans ~13 orders of magnitude over a pumping-test domain (1e-5 far/early … 1e8 near/late), so the raw
+    residual is dominated by a few near-well points and carries no usable gradient for log D. Dividing by
+    (1 + κ) has the same zero set and makes every point O(1). `normalise=False` gives the raw residual.
+    """
     g = grad(s, rt)
     s_rho, s_tau = g[:, 0:1], g[:, 1:2]
     s_rhorho = partial(s_rho, rt, 0)
-    ratio = torch.exp(rt[:, 1:2] - 2 * rt[:, 0:1])  # t / r²
-    return s_tau - torch.exp(log_D) * ratio * s_rhorho
+    kappa = torch.exp(log_D + rt[:, 1:2] - 2 * rt[:, 0:1])  # D t / r²
+    r = s_tau - kappa * s_rhorho
+    return r / (1 + kappa) if normalise else r
 
 
 def well_flux_residual(s: torch.Tensor, rt: torch.Tensor, log_T: torch.Tensor, Q: float) -> torch.Tensor:

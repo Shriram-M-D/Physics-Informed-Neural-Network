@@ -103,6 +103,13 @@ def main() -> None:
         out["pde"] = (residual(u, col, Sy, T, N, D.scales) / r_scale).pow(2).mean()
 
         out["monsoon_prior"] = model.relative_profile(t_jjas, D.baseline_t).pow(2).mean()
+        if "source_prior" in wts:
+            # weak log-space prior on recharge coefficient and pumping intensity, so the PDE cannot
+            # explain the seasonal cycle by collapsing both sources to zero (v1 failure mode)
+            xy = col[:, :2].detach()
+            cp_ref = ph["cp_ref_mm_per_yr"] / 1000.0 / 365.25
+            out["source_prior"] = (torch.log(model.recharge_coef(xy) / ph["cr_ref"]).pow(2).mean()
+                                   + torch.log(model.pumping_intensity(xy) / cp_ref).pow(2).mean())
         return out
 
     params = list(model.parameters())
@@ -111,6 +118,7 @@ def main() -> None:
     hist = {"iterations": [], "terms": list(wts), "losses": {k: [] for k in wts}, "weights": {k: [] for k in wts},
             "val_nse_pooled": []}
     wva = D.wells["val"]
+    best = {"nse": -np.inf, "it": None, "state": None}
     t0 = time.time()
     for it in range(tr["iters"] + 1):
         if it and it % tr["resample_every"] == 0:
@@ -120,7 +128,7 @@ def main() -> None:
         # curriculum: data-only warm-up, then ramp the physics + prior terms in linearly (avoids the
         # trivial flat-field / zero-source solution that a full-strength PDE term drives to)
         ramp = min(max((it - tr["warmup_iters"]) / max(tr["ramp_iters"], 1), 0.0), 1.0)
-        eff = {k: wts[k] * (ramp if k in ("pde", "monsoon_prior") else 1.0) for k in wts}
+        eff = {k: wts[k] * (ramp if k in ("pde", "monsoon_prior", "source_prior") else 1.0) for k in wts}
         total = sum(eff[k] * v for k, v in L.items())
         total.backward()
         opt.step()
@@ -131,6 +139,9 @@ def main() -> None:
             vn = M.nse(pv, wva["dh"].cpu().numpy().ravel())
             hist["iterations"].append(it)
             hist["val_nse_pooled"].append(vn)
+            # early stopping on validation wells, only once the physics is fully on
+            if tr.get("early_stopping") and ramp >= 1.0 and vn > best["nse"]:
+                best.update(nse=vn, it=it, state={k: v.detach().clone() for k, v in model.state_dict().items()})
             for k, v in L.items():
                 hist["losses"][k].append(float(v.detach()))
                 hist["weights"][k].append(eff[k])
@@ -138,6 +149,10 @@ def main() -> None:
                   " ".join(f"{k}={float(v.detach()):.3e}" for k, v in L.items()) +
                   f" | val pooled NSE={vn:.3f} | {time.time()-t0:.0f}s", flush=True)
     hist["seconds"] = time.time() - t0
+    if best["state"] is not None:
+        model.load_state_dict(best["state"])
+        print(f"early stopping: restored iter {best['it']} (val pooled NSE {best['nse']:.3f})", flush=True)
+    hist["best_iter"] = best["it"]
 
     # ---------------- evaluation
     model.eval()
@@ -177,7 +192,7 @@ def main() -> None:
         }
     print("\n" + json.dumps(res, indent=2))
 
-    run.save_json("losses.json", hist | {"run_id": run.run_id, "model": MODEL_ID, "config": "configs/pinn_inverse.yaml"})
+    run.save_json("losses.json", hist | {"run_id": run.run_id, "model": MODEL_ID, "config": f"configs/{cfg['name']}.yaml"})
     run.save_json("metrics.json", res)
     torch.save(model.state_dict(), run.dir / "model.pt")
 
