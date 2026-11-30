@@ -20,7 +20,8 @@ def test_pumping_profile_normalised_and_low_in_monsoon():
     rel = TW.relative_profile_true(base, base)
     assert abs(rel.mean() - 1) < 1e-9
     jjas = np.isin([int(m[5:]) for m in months], [6, 7, 8, 9])
-    assert rel[jjas].mean() < 0.5 < 1.5 < rel[~jjas].max()
+    assert rel[jjas].mean() < 0.5
+    assert rel[~jjas].max() > 1.5
 
 
 def test_score_baselines_are_consistent():

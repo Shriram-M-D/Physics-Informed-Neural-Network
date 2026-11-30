@@ -157,6 +157,14 @@ def _corr(a, b) -> float:
     return float(np.corrcoef(a, b)[0, 1]) if np.std(a) > 0 and np.std(b) > 0 else float("nan")
 
 
+def _labels(D: RegionalData):
+    import xarray as xr
+
+    from aquifer_pinn.config import KARNATAKA, PROCESSED_DIR
+
+    return xr.open_dataset(PROCESSED_DIR / "grace" / f"grace_{KARNATAKA.id}.nc")["mascon"].load()
+
+
 def score_recovery(model, D: RegionalData, prior_cp_mm_yr: float, prior_cr: float) -> dict:
     """Recovered vs true fields on all ERA5 land cells. Baselines for context:
     `prior`: the PINN's prior centre everywhere; `mean`: the true spatial mean everywhere (perfect level,
@@ -186,7 +194,31 @@ def score_recovery(model, D: RegionalData, prior_cp_mm_yr: float, prior_cr: floa
                 "rel_l2_mean_only": _rel_l2(np.full_like(true, true.mean()), true)}
 
     P, P_true = cp[None] * rel[:, None], t_cp[None] * t_rel[:, None]   # (months, cells) mm/yr
+
+    # What the data can identify (S_y Δh = ∫N is invariant to scaling S_y, c_R, c_P by the same λ(x)):
+    # ratios source/S_y at every point (wells), and absolute pumping only as a mascon mean (GRACE).
+    from aquifer_pinn.data.gws import cell_to_mascon
+
+    kept = D.operator.mascon_ids  # the mascons GRACE constrains (coastal ones excluded)
+    mid = cell_to_mascon(lat, lon, _labels(D))
+    w = np.cos(np.deg2rad(lat))
+    masc = [m for m in kept if (mid == m).sum() >= 10]
+    cp_m = np.array([np.average(cp[mid == m], weights=w[mid == m]) for m in masc])
+    tcp_m = np.array([np.average(t_cp[mid == m], weights=w[mid == m]) for m in masc])
+
+    def ratio(pred, true):
+        return {"rel_l2": _rel_l2(pred, true), "corr": _corr(pred, true),
+                "median_ratio": float(np.median(pred / true))}
+
+    identifiable = {
+        "pumping_over_sy": ratio(cp / sy, t_cp / t_sy),
+        "recharge_over_sy": ratio(cr / sy, t_cr / t_sy),
+        "pumping_mascon_mean_mm_yr": {"mascons": [int(m) for m in masc], "pred": cp_m.round(1).tolist(),
+                                      "true": tcp_m.round(1).tolist(), "rel_l2": _rel_l2(cp_m, tcp_m),
+                                      "mean_bias_pct": float(100 * (cp_m.mean() - tcp_m.mean()) / tcp_m.mean())},
+    }
     return {
+        "identifiable": identifiable,
         "pumping_intensity_mm_yr": field(cp, t_cp, prior_cp_mm_yr),
         "pumping_profile": {"rel_l2": _rel_l2(rel, t_rel), "corr": _corr(rel, t_rel),
                             "jjas_mean_pred": float(rel[np.isin([int(m[5:]) for m in months], [6, 7, 8, 9])].mean()),

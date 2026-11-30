@@ -39,24 +39,33 @@ def main() -> None:
             "pde_loss_final": json.loads((RUNS_DIR / run_id / "losses.json").read_text(encoding="utf-8"))
             ["losses"]["pde"][-1],
             "grace_rmse_over_sigma": r["grace"]["rmse_over_sigma"],
+            **({} if "identifiable" not in t else {
+                "pumping_over_sy_rel_l2": t["identifiable"]["pumping_over_sy"]["rel_l2"],
+                "pumping_over_sy_corr": t["identifiable"]["pumping_over_sy"]["corr"],
+                "recharge_over_sy_rel_l2": t["identifiable"]["recharge_over_sy"]["rel_l2"],
+                "recharge_over_sy_corr": t["identifiable"]["recharge_over_sy"]["corr"],
+                "pumping_mascon_rel_l2": t["identifiable"]["pumping_mascon_mean_mm_yr"]["rel_l2"],
+                "pumping_mascon_bias_pct": t["identifiable"]["pumping_mascon_mean_mm_yr"]["mean_bias_pct"],
+            }),
         })
     out = {"description": "Synthetic twin (scripts/make_twin.py) recovery by the v3 PINN config; "
                           "test wells scored against noise-free truth", "rows": rows}
     (RESULTS_DIR / "twin_g1.json").write_text(json.dumps(out, indent=2))
 
-    cols = [("variant", "variant", "{:22s}"), ("noise m", "well_noise_m", "{:.1f}"), ("P relL2", "pumping_rel_l2", "{:.2f}"),
-            ("P corr", "pumping_corr", "{:+.2f}"), ("P bias%", "pumping_mean_bias_pct", "{:+.0f}"),
-            ("P(x,t) relL2", "pumping_xt_rel_l2", "{:.2f}"), ("g corr", "profile_corr", "{:+.2f}"),
-            ("Sy relL2", "sy_rel_l2", "{:.2f}"), ("Sy corr", "sy_corr", "{:+.2f}"),
-            ("cR relL2", "cr_rel_l2", "{:.2f}"), ("cR corr", "cr_corr", "{:+.2f}"),
-            ("head NSE", "test_head_nse_pooled", "{:.2f}"), ("PDE loss", "pde_loss_final", "{:.3f}"), ("GRACE rmse/s", "grace_rmse_over_sigma", "{:.2f}")]
+    # identifiable quantities first (point ratios from wells, mascon-mean pumping from GRACE), then fit
+    cols = [("variant", "variant", "{:30s}"), ("noise", "well_noise_m", "{:.1f}"),
+            ("cP/Sy relL2", "pumping_over_sy_rel_l2", "{:.2f}"), ("cP/Sy corr", "pumping_over_sy_corr", "{:+.2f}"),
+            ("cR/Sy relL2", "recharge_over_sy_rel_l2", "{:.2f}"), ("cR/Sy corr", "recharge_over_sy_corr", "{:+.2f}"),
+            ("mascon P relL2", "pumping_mascon_rel_l2", "{:.2f}"), ("mascon P bias%", "pumping_mascon_bias_pct", "{:+.0f}"),
+            ("g corr", "profile_corr", "{:+.2f}"), ("head NSE", "test_head_nse_pooled", "{:.2f}"),
+            ("PDE loss", "pde_loss_final", "{:.3f}"), ("GRACE rmse/s", "grace_rmse_over_sigma", "{:.2f}")]
     print(" | ".join(c[0] for c in cols))
     for r in rows:
-        print(" | ".join(f.format(r[k]) for _, k, f in cols))
+        print(" | ".join(f.format(r[k]) if k in r else "-" for _, k, f in cols))
     if rows:
         r = rows[0]
-        print(f"baselines: pumping relL2 prior-only {r['pumping_rel_l2_prior']:.2f}, true-mean-only "
-              f"{r['pumping_rel_l2_mean_only']:.2f}; S_y true-mean-only {r['sy_rel_l2_mean_only']:.2f}")
+        print("reference: per-well integral regression with known timing, noise-free: cP/Sy relL2 0.02, "
+              "cR/Sy relL2 0.01 (scripts/twin_integral_check.py)")
 
 
 if __name__ == "__main__":

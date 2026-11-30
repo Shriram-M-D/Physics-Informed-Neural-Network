@@ -20,7 +20,7 @@ import pandas as pd
 import torch
 
 from aquifer_pinn.config import BACKEND_DIR, PROCESSED_DIR, RESULTS_DIR, Run, load_yaml
-from aquifer_pinn.data.assemble import build
+from aquifer_pinn.data.assemble import build, month_mid_days
 from aquifer_pinn.evaluation import metrics as M
 from aquifer_pinn.models.aquifer import AquiferPINN
 from aquifer_pinn.physics.boussinesq import residual
@@ -104,6 +104,20 @@ def main() -> None:
                         tuple(ph["sy_range"]), ph["cr_max"], ph["cp_scale"], seed=cfg["seed"]).to(dev)
     s_h = D.scales.s_h
     T_const = ph["transmissivity"]
+    if ph.get("pumping_profile", "learned") == "twin_truth":
+        # DIAGNOSTIC ONLY (twin): replace the learned pumping time profile g/ḡ by the true one, so only the
+        # spatial fields are learned. Tests whether the profile is the remaining non-identifiable part.
+        if not a.twin:
+            raise ValueError("physics.pumping_profile=twin_truth is only meaningful with --twin")
+        from aquifer_pinn.data.twin import relative_profile_true
+
+        base_days = month_mid_days(pd.period_range("2013-01", "2019-12", freq="M").strftime("%Y-%m").tolist())
+
+        def _true_profile(t_hat, baseline_t):
+            d = t_hat[:, 0].detach().cpu().numpy() * D.geo.tau + D.geo.t_c
+            return torch.tensor(relative_profile_true(d, base_days), dtype=t_hat.dtype, device=t_hat.device)[:, None]
+
+        model.relative_profile = _true_profile
 
     # JJAS months within the period, for the monsoon pumping prior
     t_all = torch.linspace(-1, 1, 400, device=dev)[:, None]
@@ -121,6 +135,24 @@ def main() -> None:
 
     resample()
 
+    integral = ph.get("residual", "pointwise") == "integral"
+    if integral:  # G1 redesign: monthly integral water balance (physics/water_balance.py)
+        from aquifer_pinn.physics.water_balance import MonthGrid, integral_residual
+
+        mg = MonthGrid(tuple(cfg["period"]), D.geo.t_hat, device=dev)
+        W = int(ph["window_months"])
+        r_ref = ph["pde_scale_m_per_day"] * float(mg.days.mean()) * W  # 1 mm/day over the window, m
+
+        def resample_integral():
+            xyt = D.sample_collocation(tr["n_collocation"], rng, dev).detach()
+            k0 = torch.tensor(rng.integers(0, mg.n - W + 1, len(xyt)), device=dev)
+            idx = k0[:, None] + torch.arange(W, device=dev)[None]
+            pts = torch.cat([xyt[:, :2].repeat_interleave(W, 0), mg.t_mid[idx].reshape(-1, 1)], 1)
+            state["ixy"], state["k0"] = xyt[:, :2], k0
+            state["ifr"] = D.lookup_fr(pts).reshape(len(xyt), W)
+
+        resample_integral()
+
     def losses():
         out = {}
         out["wells"] = ((model.u(wtr["xyt"]) * s_h - wtr["dh"]) ** 2).mean() / s_h**2
@@ -135,20 +167,25 @@ def main() -> None:
         pred = D.operator(field).T                                     # (k, M)
         out["grace"] = grace_loss(pred, D.grace_obs[idx], D.grace_sigma[idx])
 
-        col = state["col"]
-        u = model.u(col)
-        Sy = model.specific_yield(col[:, :2])
-        N = model.net_source(col, state["fr"], D.baseline_t)
-        T = torch.full_like(u, T_const)
-        # normalise by the residual produced by a 1 mm/day source, so all losses start O(1)
-        r_scale = D.scales.source * ph["pde_scale_m_per_day"]
-        out["pde"] = (residual(u, col, Sy, T, N, D.scales) / r_scale).pow(2).mean()
+        if integral:
+            r = integral_residual(model, state["ixy"], state["k0"], W, mg, state["ifr"], D.baseline_t, s_h,
+                                  T_const, D.geo.Lx, D.geo.Ly, lateral=ph.get("lateral", True))
+            out["pde"] = (r / r_ref).pow(2).mean()
+        else:
+            col = state["col"]
+            u = model.u(col)
+            Sy = model.specific_yield(col[:, :2])
+            N = model.net_source(col, state["fr"], D.baseline_t)
+            T = torch.full_like(u, T_const)
+            # normalise by the residual produced by a 1 mm/day source, so all losses start O(1)
+            r_scale = D.scales.source * ph["pde_scale_m_per_day"]
+            out["pde"] = (residual(u, col, Sy, T, N, D.scales) / r_scale).pow(2).mean()
 
         out["monsoon_prior"] = model.relative_profile(t_jjas, D.baseline_t).pow(2).mean()
         if "source_prior" in wts:
             # weak log-space prior on recharge coefficient and pumping intensity, so the PDE cannot
             # explain the seasonal cycle by collapsing both sources to zero (v1 failure mode)
-            xy = col[:, :2].detach()
+            xy = state["col"][:, :2].detach()
             cp_ref = ph["cp_ref_mm_per_yr"] / 1000.0 / 365.25
             out["source_prior"] = (torch.log(model.recharge_coef(xy) / ph["cr_ref"]).pow(2).mean()
                                    + torch.log(model.pumping_intensity(xy) / cp_ref).pow(2).mean())
@@ -165,6 +202,8 @@ def main() -> None:
     for it in range(tr["iters"] + 1):
         if it and it % tr["resample_every"] == 0:
             resample()
+            if integral:
+                resample_integral()
         opt.zero_grad(set_to_none=True)
         L = losses()
         # curriculum: data-only warm-up, then ramp the physics + prior terms in linearly (avoids the
