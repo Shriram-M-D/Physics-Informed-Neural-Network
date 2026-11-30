@@ -293,13 +293,15 @@ def _model_grid(variable: str, month: str, model: str) -> dict:
 
 def grid(variable: str, month: str, model: str | None) -> dict:
     """model=None: the first of GRID_MODELS that has this variable for this month."""
-    last = None
+    reasons = []
     for m in ([model] if model else GRID_MODELS):
         try:
             return _grace_obs_grid(variable, month) if m == GRACE_OBS_MODEL else _model_grid(variable, month, m)
         except NotAvailable as e:
-            last = e
-    raise last
+            reasons.append(f"{m}: {e}")
+    if model:
+        raise NotAvailable(reasons[0].split(": ", 1)[1])
+    raise NotAvailable(f"no model provides {variable!r} for {month} ({'; '.join(reasons)})")
 
 
 # ---------------------------------------------------------------- forecast & drought (GGDI)

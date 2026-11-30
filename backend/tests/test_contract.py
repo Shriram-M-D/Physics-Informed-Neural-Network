@@ -162,3 +162,9 @@ def test_forecast_and_alerts_conform():
     assert conforms(a, example("drought_alerts.json")) == []
     p1 = [x["prob_by_lead"]["1"] for x in a["alerts"]]
     assert p1 == sorted(p1, reverse=True)
+
+
+def test_grid_unavailable_message_names_all_models():
+    r = client.get("/api/v1/grid/mass_balance_error?date=2017-05")
+    assert r.status_code == 404 and r.json()["error"]["code"] == "not_available"
+    assert r.json()["error"]["message"].startswith("no model provides 'mass_balance_error'")
