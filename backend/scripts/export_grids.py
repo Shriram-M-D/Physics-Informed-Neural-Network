@@ -25,7 +25,7 @@ from aquifer_pinn.models.aquifer import AquiferPINN
 
 
 def latest_run(name: str = "pinn_inverse") -> str:
-    runs = sorted(p.name for p in RUNS_DIR.iterdir() if ("_" + name) in p.name and (p / "model.pt").exists())
+    runs = sorted(p.name for p in RUNS_DIR.iterdir() if ("_" + name) in p.name and "_twin" not in p.name and (p / "model.pt").exists())
     if not runs:
         raise FileNotFoundError(f"no trained {name} run in {RUNS_DIR}")
     return runs[-1]

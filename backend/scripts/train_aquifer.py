@@ -13,12 +13,13 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 
-from aquifer_pinn.config import BACKEND_DIR, RESULTS_DIR, Run, load_yaml
+from aquifer_pinn.config import BACKEND_DIR, PROCESSED_DIR, RESULTS_DIR, Run, load_yaml
 from aquifer_pinn.data.assemble import build
 from aquifer_pinn.evaluation import metrics as M
 from aquifer_pinn.models.aquifer import AquiferPINN
@@ -40,12 +41,49 @@ def per_well_scores(frame: pd.DataFrame, pred: np.ndarray, min_obs: int = 8) -> 
     return pd.DataFrame(rows)
 
 
+def inject_twin(D, well_noise: float, rng: np.random.Generator) -> None:
+    """Replace D's well and GRACE observations by the synthetic twin's. Train/val wells get noise
+    (val drives early stopping, so it must be as noisy as train); test wells stay noise-free so test
+    scores measure recovery of the true head field. GRACE gets N(0, real σ) noise when well_noise > 0."""
+    z = np.load(PROCESSED_DIR / "twin" / "twin_truth.npz")
+    for split in ("train", "val", "test"):
+        v = z[f"wells_{split}"].astype(np.float64)
+        if split != "test" and well_noise > 0:
+            v = v + well_noise * rng.standard_normal(v.shape)
+        D.well_frames[split] = D.well_frames[split].assign(dh_m=v)
+        D.wells[split]["dh"] = torch.tensor(v[:, None], dtype=torch.float32, device=D.wells[split]["dh"].device)
+    g = z["grace"].astype(np.float64)
+    if well_noise > 0:
+        g = g + D.grace_sigma.cpu().numpy() * rng.standard_normal(g.shape)
+    D.grace_obs = torch.tensor(g, dtype=torch.float32, device=D.grace_obs.device)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(BACKEND_DIR / "configs" / "pinn_inverse.yaml"))
     ap.add_argument("--iters", type=int, default=None)
+    ap.add_argument("--twin", action="store_true", help="train on the synthetic twin (scripts/make_twin.py)")
+    ap.add_argument("--well-noise", type=float, default=0.0, help="twin: Gaussian well noise std [m]")
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                    help="override a config value, e.g. --set weights.pde=10 (value parsed as YAML)")
+    ap.add_argument("--tag", default="", help="suffix for the run name")
     a = ap.parse_args()
     cfg = load_yaml(a.config)
+    for kv in a.set:
+        import yaml
+
+        key, val = kv.split("=", 1)
+        *path, leaf = key.split(".")
+        node = cfg
+        for k in path:
+            node = node[k]
+        if leaf not in node:
+            raise KeyError(f"--set {key}: no such config key")
+        node[leaf] = yaml.safe_load(val)
+    if a.set:
+        cfg["overrides"] = a.set
+    if a.tag:
+        cfg["name"] = f"{cfg['name']}_{a.tag}"
     if a.iters:
         cfg["train"]["iters"] = a.iters
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -55,6 +93,10 @@ def main() -> None:
     D = build(period=tuple(cfg["period"]), device=dev, **cfg["data"])
     print(f"device {dev} | wells {D.meta['n_wells']} | GRACE months {D.meta['n_grace_months']} "
           f"| mascons {D.meta['mascons']} | operator points {D.meta['n_operator_points']}", flush=True)
+    if a.twin:
+        cfg["name"] = f"{cfg['name']}_twin_n{a.well_noise:g}"
+        cfg["twin"] = {"well_noise_m": a.well_noise, "grace_noise": "real sigma" if a.well_noise > 0 else "none"}
+        inject_twin(D, a.well_noise, np.random.default_rng(cfg["seed"] + 1000))
     run = Run(cfg["name"], cfg | {"data_meta": D.meta})
 
     ph, mc, tr, wts = cfg["physics"], cfg["model"], cfg["train"], cfg["weights"]
@@ -190,11 +232,18 @@ def main() -> None:
             "recharge_coef_median": float(model.recharge_coef(land).median()),
             "pumping_mm_per_yr_median": float(model.pumping_intensity(land).median() * 365.25 * 1000),
         }
+    if a.twin:
+        from aquifer_pinn.data.twin import score_recovery
+
+        res["twin"] = score_recovery(model, D, ph["cp_ref_mm_per_yr"], ph["cr_ref"])
     print("\n" + json.dumps(res, indent=2))
 
-    run.save_json("losses.json", hist | {"run_id": run.run_id, "model": MODEL_ID, "config": f"configs/{cfg['name']}.yaml"})
+    run.save_json("losses.json", hist | {"run_id": run.run_id, "model": MODEL_ID, "config": Path(a.config).resolve().relative_to(BACKEND_DIR).as_posix()})
     run.save_json("metrics.json", res)
     torch.save(model.state_dict(), run.dir / "model.pt")
+    if a.twin:  # synthetic data: never touch the shared real-data results
+        print(f"saved run {run.run_id}")
+        return
 
     # merge into shared results (replace previous rows for this model)
     pp = RESULTS_DIR / "predictions_wells.csv"

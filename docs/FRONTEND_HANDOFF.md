@@ -56,13 +56,13 @@ Then set `VITE_USE_MOCKS=false` in `frontend/.env.local`. CORS allows `http://lo
 | Result | Value | Honest reading |
 |---|---|---|
 | Regional PINN (`pinn_inverse`, v3), GRACE fit | NSE **0.95**, RMSE/σ **0.43** | Fits the satellite signal within its error bars |
-| PINN inferred pumping / recharge coefficient | median **93 mm/yr** / **0.05** | Plausible (CGWB state estimate ≈ 70 mm/yr) |
+| PINN inferred pumping / recharge coefficient | median **93 mm/yr** / **0.05** | **Not a result yet.** The synthetic-twin test (30 Nov) showed this configuration returns its prior values instead of recovering known pumping. Label the `pumping` layer "experimental" |
 | PINN on unseen test wells (`simulation_ungauged`) | pooled NSE **−0.02**, median well NSE −0.18 | **Not yet better than the LSTM baseline (0.19)**. Research in progress |
 | Best ungauged baseline (LSTM) | median well NSE 0.19 | |
 | Drought forecast (`damped_persistence`) | skill vs persistence +0.11 / +0.18 / +0.20 at lead 1/2/3, 90% coverage 0.90 at lead 1 | Reference forecast; a learned model has to beat this |
 | GGDI (R6) | mean −1.19 over 2016–2019 | The 2016–19 Karnataka drought stands out clearly; recovery in 2021–22 |
 
-Suggested UI framing: the PINN is a physically consistent *regional* field (storage, pumping, specific yield) that matches GRACE. At individual wells it doesn't yet beat data-driven baselines. Present it that way, not as "the best model".
+Suggested UI framing: the PINN is a *regional* storage field that matches GRACE; its `pumping` and `specific_yield` layers are experimental until the redesigned model passes the synthetic-twin test. At individual wells it doesn't yet beat data-driven baselines. Present it that way, not as "the best model".
 
 PINN `specific_yield` currently sits at its prior upper bound (0.05) almost everywhere, so that layer will look nearly uniform. That's expected for now.
 
