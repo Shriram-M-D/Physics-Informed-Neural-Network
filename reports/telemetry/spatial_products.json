@@ -1,0 +1,47 @@
+{
+ "static_potential_map": {
+  "spatially_blocked_5fold": {
+   "pooled_nse": -0.5777971089129819,
+   "rmse": 7.38396038485685,
+   "n_stations": 1542
+  },
+  "random_5fold": {
+   "pooled_nse": 0.011543547242799712,
+   "rmse": 5.84443523662891,
+   "n_stations": 1542
+  },
+  "lat_lon_only_blocked": {
+   "pooled_nse": -0.48032088531934325,
+   "rmse": 7.152233974321876
+  },
+  "target": "mean dtw_mbgl per station (metres)",
+  "features": [
+   "lat",
+   "lon",
+   "ground_elev_m",
+   "rain",
+   "gwetroot",
+   "gwettop",
+   "evland",
+   "t2m",
+   "rh2m"
+  ]
+ },
+ "grid_reconstruction": {
+  "leave_one_station_out": {
+   "pooled_nse": 0.2882879619254791,
+   "rmse_m": 2.2504906259683852,
+   "median_station_nse": 0.31602295532945196,
+   "n_station_months": 39045,
+   "n_stations": 1542
+  },
+  "spatially_blocked": {
+   "pooled_nse": 0.15021386838280626,
+   "rmse_m": 2.4591208501077366,
+   "median_station_nse": 0.14158903617333218,
+   "n_station_months": 39045,
+   "n_stations": 1542
+  }
+ },
+ "note": "Both products are reconstructions/maps, not ungauged time-series prediction; NSE is therefore not comparable to the 0.225 ungauged score."
+}

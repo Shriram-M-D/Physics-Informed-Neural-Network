@@ -1,0 +1,83 @@
+{
+ "base": {
+  "all": {
+   "n": 6351,
+   "stations": 251,
+   "pooled_nse": 0.17724205186894337,
+   "rmse": 2.3262854509620348
+  },
+  "covered_lt5km": {
+   "n": 402,
+   "stations": 51,
+   "pooled_nse": -0.30884002346166683,
+   "rmse": 2.1073838812105605
+  },
+  "uncovered_ge5km": {
+   "n": 1445,
+   "stations": 187,
+   "pooled_nse": 0.02753720733500087,
+   "rmse": 2.8133213731370255
+  },
+  "no_telemetry": {
+   "n": 4504,
+   "stations": 251,
+   "pooled_nse": 0.1670068679675214,
+   "rmse": 2.16682843373859
+  },
+  "n_train": 26144
+ },
+ "plus_telemetry": {
+  "all": {
+   "n": 6351,
+   "stations": 251,
+   "pooled_nse": 0.17463592760824498,
+   "rmse": 2.3299668469727566
+  },
+  "covered_lt5km": {
+   "n": 402,
+   "stations": 51,
+   "pooled_nse": -0.37588186100214127,
+   "rmse": 2.1606824430542066
+  },
+  "uncovered_ge5km": {
+   "n": 1445,
+   "stations": 187,
+   "pooled_nse": 0.03439957142864902,
+   "rmse": 2.803377437193586
+  },
+  "no_telemetry": {
+   "n": 4504,
+   "stations": 251,
+   "pooled_nse": 0.1631416799995381,
+   "rmse": 2.1718497873743012
+  },
+  "n_train": 26144
+ },
+ "plus_telemetry_interaction": {
+  "all": {
+   "n": 6351,
+   "stations": 251,
+   "pooled_nse": 0.17677394300667248,
+   "rmse": 2.3269471279423866
+  },
+  "covered_lt5km": {
+   "n": 402,
+   "stations": 51,
+   "pooled_nse": -0.36082755791120125,
+   "rmse": 2.148829305417254
+  },
+  "uncovered_ge5km": {
+   "n": 1445,
+   "stations": 187,
+   "pooled_nse": 0.028948854582009798,
+   "rmse": 2.8112786936142844
+  },
+  "no_telemetry": {
+   "n": 4504,
+   "stations": 251,
+   "pooled_nse": 0.16837596054044168,
+   "rmse": 2.1650470212862785
+  },
+  "n_train": 26144
+ }
+}

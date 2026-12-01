@@ -1,0 +1,93 @@
+{
+ "F0 baseline: location, month, calendar time, GRACE": {
+  "val_pooled": 0.30432589929731757,
+  "test_pooled": 0.21449684474689423,
+  "test_median": 0.22492016989933605,
+  "cfg": {
+   "learning_rate": 0.04,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 160,
+   "l2_regularization": 1.0,
+   "max_iter": 400,
+   "max_features": 0.4
+  }
+ },
+ "F1 + rainfall (CHIRPS)": {
+  "val_pooled": 0.3022961937872747,
+  "test_pooled": 0.2031280067649902,
+  "test_median": 0.2058828553000014,
+  "cfg": {
+   "learning_rate": 0.04,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 160,
+   "l2_regularization": 1.0,
+   "max_iter": 400,
+   "max_features": 0.4
+  }
+ },
+ "F2 + wetness/temperature/ET/humidity (POWER)": {
+  "val_pooled": 0.30059915166484363,
+  "test_pooled": 0.20587906725265304,
+  "test_median": 0.24460908483115773,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 160,
+   "l2_regularization": 1.0,
+   "max_iter": 400,
+   "max_features": 1.0
+  }
+ },
+ "F3 + rainfall + POWER": {
+  "val_pooled": 0.30257459691954436,
+  "test_pooled": 0.21614903470688174,
+  "test_median": 0.25136986021200414,
+  "cfg": {
+   "learning_rate": 0.04,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 80,
+   "l2_regularization": 10.0,
+   "max_iter": 200,
+   "max_features": 1.0
+  }
+ },
+ "F4 rainfall + POWER, no GRACE": {
+  "val_pooled": 0.30391877363449893,
+  "test_pooled": 0.20570622886304535,
+  "test_median": 0.2250382011259353,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 160,
+   "l2_regularization": 1.0,
+   "max_iter": 400,
+   "max_features": 1.0
+  }
+ },
+ "F5 rainfall + POWER + GRACE, no calendar time": {
+  "val_pooled": 0.3025124630839837,
+  "test_pooled": 0.21383688849765636,
+  "test_median": 0.23625997573825552,
+  "cfg": {
+   "learning_rate": 0.04,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 80,
+   "l2_regularization": 1.0,
+   "max_iter": 200,
+   "max_features": 0.4
+  }
+ },
+ "F6 rainfall only, no GRACE, no calendar time": {
+  "val_pooled": 0.2946527359754493,
+  "test_pooled": 0.19954653043154613,
+  "test_median": 0.21230681645324267,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 160,
+   "l2_regularization": 1.0,
+   "max_iter": 400,
+   "max_features": 1.0
+  }
+ }
+}

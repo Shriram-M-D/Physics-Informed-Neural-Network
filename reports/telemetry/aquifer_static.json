@@ -1,0 +1,18 @@
+{
+ "n_wells": 1542,
+ "baseline_features": {
+  "pooled_nse": -0.644,
+  "rmse_m": 7.54,
+  "n": 1542
+ },
+ "plus_aquifer_material": {
+  "pooled_nse": -0.481,
+  "rmse_m": 7.15,
+  "n": 1542
+ },
+ "plus_aquifer_onehot": {
+  "pooled_nse": -0.56,
+  "rmse_m": 7.34,
+  "n": 1542
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "cgwb_only": {
+  "all_years": {
+   "n": 6351,
+   "pooled_nse": 0.17724205186894337,
+   "median_station_nse": 0.18511791323679738,
+   "rmse": 2.3262854509620348
+  },
+  "2018_2022": {
+   "n": 2428,
+   "pooled_nse": 0.023047191245134657,
+   "median_station_nse": -0.004169924652969614,
+   "rmse": 2.759732429899555
+  },
+  "n_train": 26144,
+  "n_train_stations": 1034
+ },
+ "cgwb_plus_tel_all": {
+  "all_years": {
+   "n": 6351,
+   "pooled_nse": 0.1334809193729245,
+   "median_station_nse": 0.158622140160824,
+   "rmse": 2.3873496293252323
+  },
+  "2018_2022": {
+   "n": 2428,
+   "pooled_nse": -0.046303397931722445,
+   "median_station_nse": -0.10550562507213046,
+   "rmse": 2.856005253613501
+  },
+  "n_train": 35021,
+  "n_train_stations": 1293
+ },
+ "cgwb_plus_tel_ge2km": {
+  "all_years": {
+   "n": 6351,
+   "pooled_nse": 0.12525530035232313,
+   "median_station_nse": 0.15925730239696678,
+   "rmse": 2.398654080501911
+  },
+  "2018_2022": {
+   "n": 2428,
+   "pooled_nse": -0.03767698858926294,
+   "median_station_nse": 0.05213506385999456,
+   "rmse": 2.844207498822201
+  },
+  "n_train": 34419,
+  "n_train_stations": 1275
+ },
+ "cgwb_plus_tel_ge5km": {
+  "all_years": {
+   "n": 6351,
+   "pooled_nse": 0.18047103661099106,
+   "median_station_nse": 0.18510258776158584,
+   "rmse": 2.321716109113828
+  },
+  "2018_2022": {
+   "n": 2428,
+   "pooled_nse": 0.017063190816351104,
+   "median_station_nse": 0.005414080787132458,
+   "rmse": 2.768171439912497
+  },
+  "n_train": 33798,
+  "n_train_stations": 1260
+ },
+ "cgwb_plus_tel_ge10km": {
+  "all_years": {
+   "n": 6351,
+   "pooled_nse": 0.1659348419913692,
+   "median_station_nse": 0.13911704186337037,
+   "rmse": 2.34221604145854
+  },
+  "2018_2022": {
+   "n": 2428,
+   "pooled_nse": -0.0017730132686564204,
+   "median_station_nse": -0.08079311676614886,
+   "rmse": 2.7945690709232136
+  },
+  "n_train": 33116,
+  "n_train_stations": 1240
+ },
+ "tel_only": {
+  "all_years": {
+   "n": 6351,
+   "pooled_nse": -0.23551723097697708,
+   "median_station_nse": -0.24364774210841267,
+   "rmse": 2.850699008152576
+  },
+  "2018_2022": {
+   "n": 2428,
+   "pooled_nse": -0.3406200852138068,
+   "median_station_nse": -0.3371900893153488,
+   "rmse": 3.2328313203356527
+  },
+  "n_train": 8877,
+  "n_train_stations": 259
+ },
+ "feature_importance_note": "HistGBDT internal; see reports/telemetry"
+}

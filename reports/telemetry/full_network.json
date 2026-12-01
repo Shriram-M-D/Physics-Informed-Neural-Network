@@ -1,0 +1,38 @@
+{
+ "panel": {
+  "n_station_months": 123417,
+  "n_stations": 2831,
+  "first": "1996-01",
+  "last": "2024-08"
+ },
+ "density": {
+  "n_stations": 2831,
+  "nn_median_km": 2.3491182494927942,
+  "nn_p90_km": 6.621936152244413
+ },
+ "spatially_blocked_idw": {
+  "pooled_nse": 0.023439512952438624,
+  "rmse_m": 5.247042360307226,
+  "median_station_nse": -0.15801905126178473,
+  "n_station_months": 123409,
+  "n_stations": 2831
+ },
+ "coverage_cap": {
+  "perfect_within_2km": {
+   "covered_frac": 0.1866436552500871,
+   "pooled_nse_cap": 0.1612584121832188
+  },
+  "perfect_within_5km": {
+   "covered_frac": 0.48732346435256085,
+   "pooled_nse_cap": 0.37919572811316027
+  },
+  "perfect_within_10km": {
+   "covered_frac": 0.855765413192672,
+   "pooled_nse_cap": 0.7975843341991999
+  },
+  "perfect_within_25km": {
+   "covered_frac": 0.9992302519101907,
+   "pooled_nse_cap": 0.9970500525337082
+  }
+ }
+}

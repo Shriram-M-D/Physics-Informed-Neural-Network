@@ -1,0 +1,80 @@
+{
+ "N0 baseline F0": {
+  "val_pooled": 0.29999172151512454,
+  "test_pooled": 0.2071651574621899,
+  "test_median": 0.23721531511887084,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 400,
+   "max_features": 0.7
+  }
+ },
+ "N1 F0 + neighbour same-month (leave-one-out)": {
+  "val_pooled": 0.30057605625279493,
+  "test_pooled": 0.20839142642902664,
+  "test_median": 0.2195869863068326,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 200,
+   "max_features": 1.0
+  }
+ },
+ "N2 F0 + neighbour seasonal climatology": {
+  "val_pooled": 0.29552587336081637,
+  "test_pooled": 0.21601163420890668,
+  "test_median": 0.2559346383795039,
+  "cfg": {
+   "learning_rate": 0.04,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 160,
+   "l2_regularization": 10.0,
+   "max_iter": 200,
+   "max_features": 0.4
+  }
+ },
+ "N3 F0 + all neighbour features": {
+  "val_pooled": 0.3027441491502446,
+  "test_pooled": 0.20811533750169342,
+  "test_median": 0.22578017347223556,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 200,
+   "max_features": 1.0
+  }
+ },
+ "N4 F3 (climate) + all neighbour features": {
+  "val_pooled": 0.3060303033676449,
+  "test_pooled": 0.2106764816370187,
+  "test_median": 0.22244375640566405,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 200,
+   "max_features": 1.0
+  }
+ },
+ "N5 neighbours + month + location only": {
+  "val_pooled": 0.2981923484769362,
+  "test_pooled": 0.20810795231711898,
+  "test_median": 0.212285408467629,
+  "cfg": {
+   "learning_rate": 0.02,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 200,
+   "max_features": 1.0
+  }
+ }
+}

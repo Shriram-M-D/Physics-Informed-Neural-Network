@@ -1,0 +1,107 @@
+{
+ "per_year_base": {
+  "2013": {
+   "n": 647,
+   "stations": 211,
+   "pooled_nse": 0.19275015065523438
+  },
+  "2014": {
+   "n": 799,
+   "stations": 237,
+   "pooled_nse": 0.21929422332465132
+  },
+  "2015": {
+   "n": 870,
+   "stations": 250,
+   "pooled_nse": 0.16033355616201217
+  },
+  "2016": {
+   "n": 748,
+   "stations": 247,
+   "pooled_nse": 0.2474401169133933
+  },
+  "2017": {
+   "n": 859,
+   "stations": 250,
+   "pooled_nse": 0.25268217203606014
+  },
+  "2018": {
+   "n": 916,
+   "stations": 250,
+   "pooled_nse": 0.07293665103776048
+  },
+  "2019": {
+   "n": 828,
+   "stations": 245,
+   "pooled_nse": 0.25324040510332335
+  },
+  "2020": {
+   "n": 458,
+   "stations": 237,
+   "pooled_nse": 0.0721369061003736
+  },
+  "2021": {
+   "n": 226,
+   "stations": 226,
+   "pooled_nse": 0.11462746582229788
+  }
+ },
+ "covered_corr": {
+  "n": 402,
+  "raw_corr": 0.2391644862584197,
+  "within_station_corr": 0.4163011362154379,
+  "within_implied_r2": 0.17330663601426458
+ },
+ "warmup_calibrated": [
+  {
+   "warmup_rows": 3,
+   "wells": 40,
+   "rows": 247,
+   "pooled_nse": -16.256496762715294,
+   "rmse": 9.260218964166198
+  },
+  {
+   "warmup_rows": 4,
+   "wells": 34,
+   "rows": 189,
+   "pooled_nse": -3.483586017659052,
+   "rmse": 4.7715550007047
+  },
+  {
+   "warmup_rows": 6,
+   "wells": 19,
+   "rows": 83,
+   "pooled_nse": -1.2475253409067926,
+   "rmse": 3.329457820704039
+  }
+ ],
+ "global_slope_warmup": [
+  {
+   "warmup_rows": 3,
+   "wells": 40,
+   "rows": 247,
+   "pooled_nse": -0.05835916866408497,
+   "median_well_nse": -0.44049458507730843,
+   "rmse": 2.293303200158816
+  },
+  {
+   "warmup_rows": 4,
+   "wells": 34,
+   "rows": 189,
+   "pooled_nse": 0.035790886869838334,
+   "median_well_nse": -0.23859296550525555,
+   "rmse": 2.212752280856232
+  },
+  {
+   "warmup_rows": 6,
+   "wells": 19,
+   "rows": 83,
+   "pooled_nse": -0.11975481580736846,
+   "median_well_nse": -1.1862399147701277,
+   "rmse": 2.3500802261163765
+  }
+ ],
+ "train_within_slope": 0.4189784663357772,
+ "baseline_test_pooled": 0.17724205186894337,
+ "baseline_on_covered": -0.0018253659851765747
+}

@@ -1,0 +1,36 @@
+{
+ "project_1542": {
+  "stations": 1542,
+  "rows": 57396,
+  "blocked_idw_pooled_nse": 0.149,
+  "blocked_idw_median_station_nse": 0.144,
+  "blocked_idw_rmse_m": 3.155,
+  "coverage_cap": {
+   "cap_5km": {
+    "covered": 0.608,
+    "pooled_nse_cap": 0.458
+   },
+   "cap_10km": {
+    "covered": 0.909,
+    "pooled_nse_cap": 0.834
+   }
+  }
+ },
+ "full_2831": {
+  "stations": 1843,
+  "rows": 62710,
+  "blocked_idw_pooled_nse": 0.153,
+  "blocked_idw_median_station_nse": 0.105,
+  "blocked_idw_rmse_m": 3.404,
+  "coverage_cap": {
+   "cap_5km": {
+    "covered": 0.617,
+    "pooled_nse_cap": 0.474
+   },
+   "cap_10km": {
+    "covered": 0.92,
+    "pooled_nse_cap": 0.859
+   }
+  }
+ }
+}

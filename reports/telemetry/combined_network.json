@@ -1,0 +1,16 @@
+{
+ "quarterly_only": {
+  "stations": 1843,
+  "rows": 62710,
+  "blocked_idw_pooled_nse": 0.153,
+  "blocked_idw_median_station_nse": 0.109,
+  "blocked_idw_rmse_m": 3.404
+ },
+ "combined": {
+  "stations": 2853,
+  "rows": 188224,
+  "blocked_idw_pooled_nse": 0.07,
+  "blocked_idw_median_station_nse": -0.032,
+  "blocked_idw_rmse_m": 10.338
+ }
+}
