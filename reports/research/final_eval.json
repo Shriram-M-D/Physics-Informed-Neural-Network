@@ -1,0 +1,104 @@
+{
+ "A_histgbt": {
+  "pooled_nse": 0.2252,
+  "per_well_median_nse": 0.2741,
+  "rmse": 2.2698,
+  "mae": 1.3732,
+  "kge": 0.2093
+ },
+ "A_catboost": {
+  "pooled_nse": 0.2259,
+  "per_well_median_nse": 0.2569,
+  "rmse": 2.2688,
+  "mae": 1.3839
+ },
+ "A_lgbm": {
+  "pooled_nse": 0.1987,
+  "per_well_median_nse": 0.2225,
+  "rmse": 2.3084,
+  "mae": 1.4353
+ },
+ "trackA_equal": {
+  "pooled_nse": 0.2302,
+  "per_well_median_nse": 0.263,
+  "rmse": 2.2625,
+  "mae": 1.3729,
+  "kge": 0.1878
+ },
+ "trackA_weight": {
+  "pooled_nse": 0.2302,
+  "per_well_median_nse": 0.2659,
+  "rmse": 2.2625,
+  "mae": 1.3732,
+  "weights": [
+   0.4692,
+   0.5308
+  ]
+ },
+ "B_nb20": {
+  "pooled_nse": 0.2342,
+  "per_well_median_nse": 0.2579,
+  "rmse": 2.2567,
+  "mae": 1.3585
+ },
+ "trackB_equal": {
+  "pooled_nse": 0.2469,
+  "per_well_median_nse": 0.2789,
+  "rmse": 2.2378,
+  "mae": 1.3429,
+  "kge": 0.247
+ },
+ "trackB_weight": {
+  "pooled_nse": 0.2331,
+  "per_well_median_nse": 0.2655,
+  "rmse": 2.2582,
+  "mae": 1.3685,
+  "weights": [
+   0.4283,
+   0.531,
+   0.0407
+  ]
+ },
+ "significance_vs_baseline": {
+  "trackA_equal": {
+   "mean_diff": 0.0049,
+   "ci95": [
+    -0.0017,
+    0.0109
+   ],
+   "p_new_better": 0.929
+  },
+  "trackA_weight": {
+   "mean_diff": 0.0049,
+   "ci95": [
+    -0.0022,
+    0.0114
+   ],
+   "p_new_better": 0.917
+  },
+  "nb20": {
+   "mean_diff": 0.009,
+   "ci95": [
+    -0.0129,
+    0.0317
+   ],
+   "p_new_better": 0.786
+  },
+  "trackB_equal": {
+   "mean_diff": 0.0222,
+   "ci95": [
+    0.0129,
+    0.033
+   ],
+   "p_new_better": 1.0
+  },
+  "trackB_weight": {
+   "mean_diff": 0.0078,
+   "ci95": [
+    0.0011,
+    0.0147
+   ],
+   "p_new_better": 0.988
+  }
+ }
+}

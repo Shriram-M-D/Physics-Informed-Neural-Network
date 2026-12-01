@@ -1,0 +1,32 @@
+{
+ "beta_kriging_k3": {
+  "pooled_nse": 0.1114,
+  "per_well_median_nse": 0.1195,
+  "rmse": 2.4308
+ },
+ "beta_kriging_k8": {
+  "pooled_nse": 0.1385,
+  "per_well_median_nse": 0.1552,
+  "rmse": 2.3935
+ },
+ "beta_kriging_k20": {
+  "pooled_nse": 0.1493,
+  "per_well_median_nse": 0.149,
+  "rmse": 2.3784
+ },
+ "ensemble_val_weighted": {
+  "weights": {
+   "histgbt": 0.402,
+   "catboost": 0.5596,
+   "nb20": 0.0331
+  },
+  "pooled_nse": 0.2352,
+  "per_well_median_nse": 0.2682,
+  "rmse": 2.2551
+ },
+ "ensemble_equal": {
+  "pooled_nse": 0.2492,
+  "per_well_median_nse": 0.2771,
+  "rmse": 2.2344
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "baseline_13": {
+  "pooled_nse": 0.225,
+  "per_well_median_nse": 0.262,
+  "rmse": 2.2702,
+  "seed_std": 0.0053,
+  "n_feats": 13
+ },
+ "base+power": {
+  "pooled_nse": 0.2168,
+  "per_well_median_nse": 0.2335,
+  "rmse": 2.2822,
+  "seed_std": 0.0109,
+  "n_feats": 26
+ },
+ "base+gauge": {
+  "pooled_nse": 0.1808,
+  "per_well_median_nse": 0.2219,
+  "rmse": 2.3339,
+  "seed_std": 0.0094,
+  "n_feats": 23
+ },
+ "base+static": {
+  "pooled_nse": 0.2165,
+  "per_well_median_nse": 0.259,
+  "rmse": 2.2825,
+  "seed_std": 0.0081,
+  "n_feats": 18
+ },
+ "base+harm": {
+  "pooled_nse": 0.225,
+  "per_well_median_nse": 0.2575,
+  "rmse": 2.2701,
+  "seed_std": 0.0105,
+  "n_feats": 17
+ },
+ "all": {
+  "pooled_nse": 0.2037,
+  "per_well_median_nse": 0.2563,
+  "rmse": 2.3011,
+  "seed_std": 0.0128,
+  "n_feats": 45
+ }
+}

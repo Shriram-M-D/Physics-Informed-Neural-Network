@@ -1,0 +1,16 @@
+{
+ "model": "trees (HistGBDT) 5-seed ensemble \u2014 reproduction",
+ "n_test_rows": 6351,
+ "n_test_wells": 251,
+ "pooled_nse": 0.2254,
+ "per_well_median_nse": 0.2755,
+ "rmse": 2.2696,
+ "seed_pooled_nse": [
+  0.2114,
+  0.2257,
+  0.2196,
+  0.2144,
+  0.2077
+ ],
+ "target_reference": 0.225
+}

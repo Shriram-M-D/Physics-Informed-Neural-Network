@@ -1,0 +1,98 @@
+{
+ "pcaNone_base_latlon_elev": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1402,
+  "test_per_well_median_rt": 0.1384,
+  "val_nse_rt": 0.2154
+ },
+ "pcaNone_base+terrain": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1397,
+  "test_per_well_median_rt": 0.1422,
+  "val_nse_rt": 0.2157
+ },
+ "pcaNone_base+terrain+aquifer": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1403,
+  "test_per_well_median_rt": 0.1487,
+  "val_nse_rt": 0.2148
+ },
+ "pcaNone_base+terrain+aquifer+climate": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.147,
+  "test_per_well_median_rt": 0.1626,
+  "val_nse_rt": 0.2189
+ },
+ "pca8_base_latlon_elev": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1367,
+  "test_per_well_median_rt": 0.1382,
+  "val_nse_rt": 0.2111
+ },
+ "pca8_base+terrain": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1366,
+  "test_per_well_median_rt": 0.136,
+  "val_nse_rt": 0.2112
+ },
+ "pca8_base+terrain+aquifer": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1371,
+  "test_per_well_median_rt": 0.1452,
+  "val_nse_rt": 0.2098
+ },
+ "pca8_base+terrain+aquifer+climate": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1435,
+  "test_per_well_median_rt": 0.1575,
+  "val_nse_rt": 0.2142
+ },
+ "pca6_base_latlon_elev": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.132,
+  "test_per_well_median_rt": 0.1237,
+  "val_nse_rt": 0.2055
+ },
+ "pca6_base+terrain": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1312,
+  "test_per_well_median_rt": 0.1289,
+  "val_nse_rt": 0.2054
+ },
+ "pca6_base+terrain+aquifer": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1315,
+  "test_per_well_median_rt": 0.134,
+  "val_nse_rt": 0.2039
+ },
+ "pca6_base+terrain+aquifer+climate": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1376,
+  "test_per_well_median_rt": 0.1485,
+  "val_nse_rt": 0.206
+ },
+ "pca4_base_latlon_elev": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1333,
+  "test_per_well_median_rt": 0.1208,
+  "val_nse_rt": 0.2039
+ },
+ "pca4_base+terrain": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1328,
+  "test_per_well_median_rt": 0.1299,
+  "val_nse_rt": 0.2045
+ },
+ "pca4_base+terrain+aquifer": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1336,
+  "test_per_well_median_rt": 0.1428,
+  "val_nse_rt": 0.2033
+ },
+ "pca4_base+terrain+aquifer+climate": {
+  "n_test_wells_with_beta": 6351,
+  "test_nse_rt": 0.1411,
+  "test_per_well_median_rt": 0.1516,
+  "val_nse_rt": 0.209
+ }
+}

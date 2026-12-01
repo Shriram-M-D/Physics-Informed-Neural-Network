@@ -1,0 +1,79 @@
+{
+ "trackA_baseline": {
+  "pooled_nse": 0.2252,
+  "per_well_median_nse": 0.2741,
+  "rmse": 2.2698,
+  "coverage_rows": 0.0,
+  "nse_covered_only": null
+ },
+ "strict_2km": {
+  "pooled_nse": 0.218,
+  "per_well_median_nse": 0.2612,
+  "rmse": 2.2804,
+  "coverage_rows": 0.0,
+  "nse_covered_only": null
+ },
+ "strict_5km": {
+  "pooled_nse": 0.2087,
+  "per_well_median_nse": 0.249,
+  "rmse": 2.2939,
+  "coverage_rows": 0.056,
+  "nse_covered_only": 0.3219
+ },
+ "strict_10km": {
+  "pooled_nse": 0.1967,
+  "per_well_median_nse": 0.2435,
+  "rmse": 2.3112,
+  "coverage_rows": 0.18,
+  "nse_covered_only": 0.1874
+ },
+ "strict_20km": {
+  "pooled_nse": 0.1624,
+  "per_well_median_nse": 0.1566,
+  "rmse": 2.3601,
+  "coverage_rows": 0.538,
+  "nse_covered_only": 0.1969
+ },
+ "strict_50km": {
+  "pooled_nse": 0.1781,
+  "per_well_median_nse": 0.1408,
+  "rmse": 2.3379,
+  "coverage_rows": 0.992,
+  "nse_covered_only": 0.1859
+ },
+ "inregion_2km": {
+  "pooled_nse": 0.2232,
+  "per_well_median_nse": 0.2655,
+  "rmse": 2.2728,
+  "coverage_rows": 0.25,
+  "nse_covered_only": 0.2298
+ },
+ "inregion_5km": {
+  "pooled_nse": 0.2167,
+  "per_well_median_nse": 0.249,
+  "rmse": 2.2823,
+  "coverage_rows": 0.556,
+  "nse_covered_only": 0.262
+ },
+ "inregion_10km": {
+  "pooled_nse": 0.2255,
+  "per_well_median_nse": 0.2651,
+  "rmse": 2.2695,
+  "coverage_rows": 0.894,
+  "nse_covered_only": 0.2558
+ },
+ "inregion_20km": {
+  "pooled_nse": 0.2342,
+  "per_well_median_nse": 0.2579,
+  "rmse": 2.2567,
+  "coverage_rows": 0.997,
+  "nse_covered_only": 0.2342
+ },
+ "inregion_50km": {
+  "pooled_nse": 0.2302,
+  "per_well_median_nse": 0.2621,
+  "rmse": 2.2625,
+  "coverage_rows": 1.0,
+  "nse_covered_only": 0.2302
+ }
+}

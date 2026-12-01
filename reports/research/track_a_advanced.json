@@ -1,0 +1,42 @@
+{
+ "A1_lgbm_base": {
+  "pooled_nse": 0.1987,
+  "per_well_median_nse": 0.2225,
+  "rmse": 2.3084,
+  "seed_std": 0.0018
+ },
+ "A2_lgbm_agnostic": {
+  "pooled_nse": 0.1659,
+  "per_well_median_nse": 0.1471,
+  "rmse": 2.3551,
+  "seed_std": 0.0005
+ },
+ "A3_lgbm_agnostic_climate": {
+  "pooled_nse": 0.1875,
+  "per_well_median_nse": 0.2178,
+  "rmse": 2.3244,
+  "seed_std": 0.0009
+ },
+ "A4_cat_base": {
+  "pooled_nse": 0.2258,
+  "per_well_median_nse": 0.2565,
+  "rmse": 2.2689,
+  "seed_std": 0.0013
+ },
+ "A5_cat_agnostic": {
+  "pooled_nse": 0.2068,
+  "per_well_median_nse": 0.2368,
+  "rmse": 2.2967,
+  "seed_std": 0.0016
+ },
+ "A6_shared_ridge": {
+  "pooled_nse": 0.1488,
+  "per_well_median_nse": 0.1578,
+  "rmse": 2.3791
+ },
+ "A7_blend_a1_a2": {
+  "pooled_nse": 0.2089,
+  "per_well_median_nse": 0.2195,
+  "rmse": 2.2937
+ }
+}
