@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GW-PINN Training Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07070f;color:#e0e0f0;font-family:'SF Mono',ui-monospace,monospace;min-height:100vh;padding:28px 32px}
+h1{font-size:1.4rem;font-weight:700;color:#7ec8f7;letter-spacing:-0.5px;margin-bottom:2px}
+.subtitle{color:#3d5066;font-size:0.78rem;margin-bottom:28px;letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:#0d0d1a;border:1px solid #151528;border-radius:10px;padding:20px}
+.card.wide{grid-column:1/-1}
+.card-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:2px;color:#2a3f55;margin-bottom:14px}
+.run-name{font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-id{font-size:0.68rem;color:#2a3f55;font-family:monospace;margin-bottom:18px}
+.bar-wrap{background:#0a0a18;border-radius:6px;height:20px;overflow:hidden;margin-bottom:4px;position:relative}
+.bar-fill{height:100%;background:linear-gradient(90deg,#0d47a1 0%,#1976d2 50%,#4fc3f7 100%);border-radius:6px;transition:width 0.6s ease;position:relative;overflow:hidden}
+.bar-fill::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);animation:shimmer 2s infinite}
+@keyframes shimmer{to{left:200%}}
+.bar-pct{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:0.68rem;font-weight:700;color:#fff;z-index:1}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stat{text-align:center;background:#090916;border-radius:7px;padding:12px 8px}
+.stat-val{font-size:1.5rem;font-weight:700;color:#4fc3f7;line-height:1}
+.stat-label{font-size:0.6rem;text-transform:uppercase;color:#2a3f55;margin-top:4px;letter-spacing:1px}
+.loss-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#090916;border:1px solid #151528;border-radius:5px;padding:4px 10px;font-size:0.7rem;color:#8899aa}
+.chip b{color:#4fc3f7}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1a2a3a;margin-right:7px;transition:background 0.3s}
+.dot.live{background:#4caf50;animation:pulse 1.5s ease infinite}
+.dot.idle{background:#555}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(76,175,80,0.4)}50%{opacity:0.7;box-shadow:0 0 0 4px rgba(76,175,80,0)}}
+#idle-msg{color:#2a3f55;font-size:0.9rem;padding:28px 0;text-align:center}
+canvas{width:100%;height:200px;display:block}
+.legend{display:flex;gap:16px;margin-top:8px;justify-content:center}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:0.65rem;color:#556}
+.legend-dot{width:10px;height:3px;border-radius:2px}
+.ts{font-size:0.62rem;color:#1e2e3e;margin-top:8px;text-align:right}
+.metric-highlight{font-size:0.75rem;color:#81c784;margin-top:6px;padding:6px 10px;background:#0a160a;border-radius:5px;border-left:2px solid #4caf50}
+
+table.res{width:100%;border-collapse:collapse;font-size:0.72rem}
+table.res th{color:#3d5066;text-align:right;font-weight:600;padding:5px 8px;border-bottom:1px solid #151528;text-transform:uppercase;font-size:0.6rem;letter-spacing:1px}
+table.res td{padding:5px 8px;text-align:right;border-bottom:1px solid #0f0f1f;color:#aab}
+table.res th:first-child,table.res td:first-child{text-align:left}
+table.res tr.base td:first-child{color:#ffb74d}
+table.res tr.r6 td:first-child{color:#81c784}
+table.res tr.legacy td{color:#445}
+td.best{color:#81c784;font-weight:700}
+td.bad{color:#e57373}
+.tag{font-size:0.58rem;padding:1px 6px;border-radius:4px;background:#151528;color:#8899aa;margin-left:6px}
+.tag.ok{background:#0a160a;color:#81c784}.tag.no{background:#1a0a0a;color:#e57373}
+.note{font-size:0.66rem;color:#3d5066;margin-top:8px;line-height:1.5}
+.scroll{max-height:280px;overflow:auto}
+select{background:#090916;color:#aab;border:1px solid #151528;border-radius:5px;padding:4px 8px;font-size:0.7rem}
+</style>
+</head>
+<body>
+<h1>🌊 GW-PINN Training Dashboard</h1>
+<p class="subtitle">Karnataka Groundwater · Physics-Informed Neural Network · live run + verified results</p>
+
+<div class="grid">
+  <div class="card wide" id="run-card">
+    <div class="card-label"><span class="dot" id="dot"></span>Active Training Run</div>
+    <div id="run-content"><div id="idle-msg">⏳ Connecting to training monitor…</div></div>
+  </div>
+</div>
+
+<div class="grid" id="chart-grid" style="display:none">
+  <div class="card wide">
+    <div class="card-label">Live Loss Curves (last 150 checkpoints)</div>
+    <canvas id="chart"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#4fc3f7"></div>Total</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#81c784"></div>Wells</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ffb74d"></div>GRACE</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e57373"></div>PDE</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <div class="card-label">Val NSE Progress (pooled, in-loop)</div>
+    <canvas id="nse-chart"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#ce93d8"></div>Val NSE (pooled)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff7043;border:1px dashed #ff7043"></div>LSTM baseline (0.195)</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="grid">
+  <div class="card wide">
+    <div class="card-label">Verified results vs baselines — simulation_ungauged (251 held-out test stations, target dh_m)</div>
+    <div id="res-sim"></div>
+    <div class="note">Baseline rows are read from backend/results/metrics.json. R6 rows are read from each run's metrics.json (test split, best-validation checkpoint). Green = best in column. Legacy R5a rows scored absolute head (head_m) and are not comparable.</div>
+  </div>
+  <div class="card wide">
+    <div class="card-label">Forecast (forecast_gauged) — baselines</div>
+    <div id="res-fc"></div>
+    <div class="note" id="fc-note"></div>
+  </div>
+  <div class="card wide">
+    <div class="card-label">Experiments on the shared protocol (test wells; seed mean &plusmn; std; aggregates use the every-cell rule) <select id="exp-pick"></select></div>
+    <div id="exp"></div>
+    <div class="note" id="exp-note"></div>
+  </div>
+  <div class="card wide">
+    <div class="card-label">Aggregate scores (test stations averaged by region) <select id="agg-pick"><option value="state">state (monthly mean)</option><option value="mascon_region">mascon region</option><option value="basin">basin</option><option value="district">district</option></select></div>
+    <div id="agg"></div>
+    <div class="note" id="agg-note"></div>
+  </div>
+  <div class="card">
+    <div class="card-label">Validation suite (pytest + physics checks)</div>
+    <div id="tests"></div>
+  </div>
+  <div class="card">
+    <div class="card-label">Multi-seed statistics</div>
+    <div id="multiseed"></div>
+  </div>
+  <div class="card wide">
+    <div class="card-label">Run history <select id="run-pick"></select></div>
+    <div class="scroll"><div id="history"></div></div>
+    <canvas id="hist-chart" style="margin-top:12px"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#ce93d8"></div>Val NSE (pooled)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#81c784"></div>Wells loss</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e57373"></div>PDE loss</div>
+    </div>
+  </div>
+</div>
+<script>
+const ws = new WebSocket(`ws://${location.host}/ws`);
+
+ws.onmessage = e => {
+  const d = JSON.parse(e.data);
+  if(d.type === 'idle'){
+    document.getElementById('dot').className='dot idle';
+    document.getElementById('run-content').innerHTML='<div id="idle-msg">⏳ No active training. Start a training script to see progress.</div>';
+    document.getElementById('chart-grid').style.display='none';
+    return;
+  }
+  if(d.type !== 'progress') return;
+
+  document.getElementById('dot').className='dot live';
+  document.getElementById('chart-grid').style.display='grid';
+
+  const pct = d.pct;
+  const last = d.loss_history && d.loss_history.length ? d.loss_history[d.loss_history.length-1] : {};
+  const valNSE = last.val_nse != null ? last.val_nse.toFixed(4) : '—';
+  const valRMSE = last.val_rmse != null ? (last.val_rmse/1000).toFixed(3)+'km' : '—';
+
+  // Improvement highlight
+  const nseNum = parseFloat(valNSE);
+  let highlight = '';
+  if(!isNaN(nseNum)){
+    if(nseNum > 0.195) highlight = `<div class="metric-highlight">🏆 Val NSE ${valNSE} — BEATS LSTM baseline (0.195)</div>`;
+    else if(nseNum > 0) highlight = `<div class="metric-highlight" style="border-color:#ffb74d;background:#16100a;color:#ffb74d">📈 Val NSE ${valNSE} — approaching LSTM (0.195)</div>`;
+  }
+
+  document.getElementById('run-content').innerHTML = `
+    <div class="run-name">${d.config_name || d.run_id}</div>
+    <div class="run-id">${d.run_id}</div>
+    <div class="run-id">${d.architecture ? 'Architecture: ' + d.architecture : ''}${d.n_params ? ' · ' + Number(d.n_params).toLocaleString() + ' params' : ''}${d.seed !== null && d.seed !== undefined ? ' · seed ' + d.seed : ''}${d.stage ? ' · ' + d.stage : ''}</div>
+    <div class="bar-wrap">
+      <div class="bar-fill" style="width:${pct}%"></div>
+      <span class="bar-pct">${pct}%</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-val">${pct}%</div><div class="stat-label">Complete</div></div>
+      <div class="stat"><div class="stat-val">${d.current_iter.toLocaleString()}</div><div class="stat-label">/ ${d.total_iters.toLocaleString()} iters</div></div>
+      <div class="stat"><div class="stat-val" style="font-size:1rem">${d.eta_human}</div><div class="stat-label">ETA remaining</div></div>
+    </div>
+    ${highlight}
+    <div class="loss-row">
+      <div class="chip">Total <b>${(last.loss||last.total||0).toExponential(3)}</b></div>
+      <div class="chip">Wells <b>${(last.wells||0).toExponential(3)}</b></div>
+      <div class="chip">GRACE <b>${(last.grace||0).toExponential(3)}</b></div>
+      <div class="chip">PDE <b>${(last.pde||0).toExponential(3)}</b></div>
+      <div class="chip">pde_w <b>${(last.pde_weight||0).toFixed(2)}</b></div>
+      <div class="chip">LR <b>${(last.lr||0).toExponential(2)}</b></div>
+    </div>
+    <div class="ts">Updated: ${new Date().toLocaleTimeString()}</div>
+  `;
+
+  drawLoss(d.loss_history);
+  drawNSE(d.loss_history);
+};
+
+ws.onerror = () => {
+  document.getElementById('run-content').innerHTML='<div id="idle-msg" style="color:#e57373">WebSocket error — is the dashboard server running?</div>';
+};
+
+function drawLoss(hist){
+  if(!hist||!hist.length) return;
+  const h = hist.slice(-150);
+  drawChart('chart', [
+    {key:'loss', fallback:'total', color:'#4fc3f7'},
+    {key:'wells', color:'#81c784'},
+    {key:'grace', color:'#ffb74d'},
+    {key:'pde',   color:'#e57373'},
+  ], h, 0);
+}
+
+function drawNSE(hist){
+  if(!hist||!hist.length) return;
+  const h = hist.filter(x => x.val_nse != null);
+  if(!h.length) return;
+  const canvas = document.getElementById('nse-chart');
+  const W = canvas.offsetWidth; canvas.width=W; canvas.height=200;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,W,200);
+
+  const vals = h.map(x=>x.val_nse);
+  const minV = Math.min(-0.3, ...vals);
+  const maxV = Math.max(1.0, ...vals);
+  const pad = {l:50,r:20,t:16,b:36};
+  const cW = W-pad.l-pad.r, cH = 200-pad.t-pad.b;
+  const range = maxV-minV||1;
+
+  // Grid + y-axis labels
+  ctx.strokeStyle='#111122'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+(cH/4)*i;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    const v = maxV-(range/4)*i;
+    ctx.fillStyle='#334'; ctx.font='9px monospace'; ctx.textAlign='right';
+    ctx.fillText(v.toFixed(2), pad.l-4, y+4);
+  }
+
+  // Baseline at 0
+  const y0 = pad.t + cH*(maxV/(maxV-minV));
+  ctx.strokeStyle='#223344'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(pad.l,y0); ctx.lineTo(W-pad.r,y0); ctx.stroke();
+
+  // LSTM baseline dashed
+  const yLSTM = pad.t + cH*((maxV-0.195)/range);
+  ctx.strokeStyle='#ff704399'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(pad.l,yLSTM); ctx.lineTo(W-pad.r,yLSTM); ctx.stroke();
+  ctx.fillStyle='#ff7043aa'; ctx.font='9px monospace'; ctx.textAlign='left';
+  ctx.fillText('LSTM 0.195', pad.l+4, yLSTM-4);
+  ctx.setLineDash([]);
+
+  // NSE line
+  ctx.strokeStyle='#ce93d8'; ctx.lineWidth=2; ctx.beginPath();
+  h.forEach((pt,i)=>{
+    const x = pad.l+(i/(h.length-1||1))*cW;
+    const y = pad.t+cH*((maxV-pt.val_nse)/range);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // x-axis labels (iter numbers)
+  ctx.fillStyle='#334'; ctx.font='9px monospace'; ctx.textAlign='center';
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    const idx = Math.floor(f*(h.length-1));
+    if(idx<h.length){
+      ctx.fillText(h[idx].iter, pad.l+f*cW, 200-pad.b+14);
+    }
+  });
+}
+
+function drawChart(id, series, hist, minFloor){
+  const canvas = document.getElementById(id);
+  const W = canvas.offsetWidth; canvas.width=W; canvas.height=200;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,W,200);
+
+  const allVals = series.flatMap(s=>hist.map(h=>h[s.key]||h[s.fallback]||0)).filter(v=>v>0&&isFinite(v));
+  if(!allVals.length) return;
+  const maxV = Math.max(...allVals);
+  const minV = Math.max(minFloor, Math.min(...allVals)*0.9);
+  const pad={l:60,r:20,t:16,b:36};
+  const cW=W-pad.l-pad.r, cH=200-pad.t-pad.b;
+  const range=maxV-minV||1;
+
+  ctx.strokeStyle='#111122'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+(cH/4)*i;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    const v=maxV-(range/4)*i;
+    ctx.fillStyle='#334'; ctx.font='9px monospace'; ctx.textAlign='right';
+    ctx.fillText(v.toExponential(1), pad.l-4, y+4);
+  }
+  series.forEach(s=>{
+    ctx.strokeStyle=s.color; ctx.lineWidth=2; ctx.beginPath();
+    hist.forEach((h,i)=>{
+      const v=h[s.key]||h[s.fallback]||0;
+      const x=pad.l+(i/(hist.length-1||1))*cW;
+      const y=pad.t+cH*((maxV-Math.max(v,minV))/range);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+  });
+  ctx.fillStyle='#334'; ctx.font='9px monospace'; ctx.textAlign='center';
+  [0,0.5,1].forEach(f=>{
+    const idx=Math.floor(f*(hist.length-1));
+    if(idx<hist.length) ctx.fillText(hist[idx].iter||idx, pad.l+f*cW, 200-pad.b+14);
+  });
+}
+
+// Auto-reconnect
+ws.onclose = () => setTimeout(()=>location.reload(), 3000);
+
+// ───────── results panels (all values come from /api/* which reads real artifacts) ─────────
+const fmt=(v,d=3)=>(v===null||v===undefined||Number.isNaN(v))?'—':Number(v).toFixed(d);
+function bestIdx(vals,higher){let b=null,bi=-1;vals.forEach((v,i)=>{if(v==null||Number.isNaN(v))return;if(b===null||(higher?v>b:v<b)){b=v;bi=i}});return bi}
+async function j(u){try{const r=await fetch(u);return await r.json()}catch(e){return null}}
+async function refreshResults(){
+  const [base,hist,tests,ms]=await Promise.all([j('/api/baselines'),j('/api/history'),j('/api/tests'),j('/api/multiseed')]);
+  // simulation table
+  const rows=[];
+  (base||[]).filter(r=>r.task==='simulation_ungauged').forEach(r=>rows.push({label:r.model,cls:'base',nse:r.nse,pooled:r.nse_pooled,kge:r.kge,rmse:r.rmse_head_m,anom:null,note:'baseline'}));
+  (hist||[]).filter(r=>r.mode!=='forecast').forEach(r=>{const t=r.test||{};rows.push({label:r.name+(r.seed!=null?' s'+r.seed:''),cls:r.comparable?'r6':'legacy',nse:t.nse,pooled:t.nse_pooled,kge:t.kge,rmse:t.rmse_head_m,anom:t.temporal_anomaly_nse_pooled,note:r.comparable?'dh_m':'head_m (not comparable)',comparable:r.comparable})});
+  const comp=rows.filter(r=>r.cls!=='legacy');
+  const bi={nse:bestIdx(comp.map(r=>r.nse),1),pooled:bestIdx(comp.map(r=>r.pooled),1),kge:bestIdx(comp.map(r=>r.kge),1),rmse:bestIdx(comp.map(r=>r.rmse),0)};
+  let html='<table class="res"><tr><th>Model</th><th>NSE (median/well)</th><th>NSE pooled</th><th>KGE (median/well)</th><th>RMSE (m)</th><th>anomaly NSE pooled</th><th>target</th></tr>';
+  rows.forEach(r=>{const ci=comp.indexOf(r);const c=(k,v,d)=>`<td class="${ci>=0&&bi[k]===ci?'best':''}">${fmt(v,d)}</td>`;
+    html+=`<tr class="${r.cls}"><td>${r.label}</td>${c('nse',r.nse,3)}${c('pooled',r.pooled,3)}${c('kge',r.kge,3)}${c('rmse',r.rmse,3)}<td>${fmt(r.anom,3)}</td><td>${r.note}</td></tr>`});
+  document.getElementById('res-sim').innerHTML=html+'</table>';
+  // forecast
+  const fc=(base||[]).filter(r=>r.task==='forecast_gauged');
+  let fh='<table class="res"><tr><th>Model</th><th>NSE (median/well)</th><th>NSE pooled</th><th>KGE</th><th>RMSE (m)</th></tr>';
+  fc.forEach(r=>fh+=`<tr class="base"><td>${r.model}</td><td>${fmt(r.nse)}</td><td>${fmt(r.nse_pooled)}</td><td>${fmt(r.kge)}</td><td>${fmt(r.rmse_head_m)}</td></tr>`);
+  (hist||[]).filter(r=>r.mode==='forecast').forEach(r=>{const t=r.test||{};fh+=`<tr class="r6"><td>${r.name}</td><td>${fmt(t.nse)}</td><td>${fmt(t.nse_pooled)}</td><td>${fmt(t.kge)}</td><td>${fmt(t.rmse_head_m)}</td></tr>`});
+  document.getElementById('res-fc').innerHTML=fh+'</table>';
+  document.getElementById('fc-note').textContent=(hist||[]).some(r=>r.mode==='forecast')?'':'No R6 forecast run has finished yet.';
+  // tests
+  const T=tests||{};let th='';
+  if(!T.available){th='<div class="note">No reports/test_results.json yet.</div>'}
+  else{const c=T.counts||{};th=`<div class="loss-row"><div class="chip">passed <b>${c.passed??'—'}</b></div><div class="chip">failed <b style="color:${(c.failed||0)?'#e57373':'#81c784'}">${c.failed??0}</b></div><div class="chip">skipped <b>${c.skipped??'—'}</b></div><div class="chip">exit code <b>${T.returncode}</b></div></div><div class="note">run: ${(T.run_dir||'').split('/').pop()}<br>generated: ${T.generated_at||'—'}</div>`;
+    if(T.cases){const bad=T.cases.filter(x=>x.status==='failed');th+='<div class="scroll" style="max-height:160px">'+(bad.length?bad.map(x=>`<div class="note" style="color:#e57373">✗ ${x.name}</div>`).join(''):'<div class="note" style="color:#81c784">no failing tests in last junit report</div>')+'</div>'}}
+  document.getElementById('tests').innerHTML=th;
+  // multiseed
+  const M=ms||{};let mh='<div class="note">No multi-seed report yet (reports/r6_multiseed.json).</div>';
+  if(M.per_seed_summary){const s=M.per_seed_summary;const row=(k,l)=>`<tr><td>${l}</td><td>${fmt(s[k].mean)}</td><td>±${fmt(s[k].std)}</td><td>${fmt(s[k].min)} … ${fmt(s[k].max)}</td></tr>`;
+    mh=`<table class="res"><tr><th>${M.n_seeds} seeds</th><th>mean</th><th>std</th><th>range</th></tr>${row('nse_median','NSE median/well')}${row('pooled_nse','NSE pooled')}${row('pooled_temporal_anomaly_nse','anomaly NSE pooled')}${row('rmse','RMSE m')}</table>`+(M.ensemble?`<div class="note">ensemble of seeds: NSE pooled ${fmt(M.ensemble.pooled_nse)}, median ${fmt(M.ensemble.nse_median)}, RMSE ${fmt(M.ensemble.rmse)}</div>`:'')}
+  document.getElementById('multiseed').innerHTML=mh;
+  // history
+  let hh='<table class="res"><tr><th>Run</th><th>target</th><th>val NSE pooled</th><th>test NSE med</th><th>test NSE pooled</th><th>test RMSE</th><th>PDE rmse (nd)</th><th>GRACE rmse mm</th></tr>';
+  (hist||[]).forEach(r=>{hh+=`<tr class="${r.comparable?'r6':'legacy'}"><td>${r.run_id}${(r.ablate||[]).length?'<span class="tag">abl:'+r.ablate.join(',')+'</span>':''}</td><td>${r.target}</td><td>${fmt((r.val||{}).nse_pooled)}</td><td>${fmt((r.test||{}).nse)}</td><td>${fmt((r.test||{}).nse_pooled)}</td><td>${fmt((r.test||{}).rmse_head_m)}</td><td>${r.physics?fmt(r.physics.pde_rmse_nd,2):'—'}</td><td>${r.grace?fmt(r.grace.rmse_gws_mm,1):'—'}</td></tr>`});
+  document.getElementById('history').innerHTML=hh+'</table>';
+  const sel=document.getElementById('run-pick');const cur=sel.value;sel.innerHTML=(hist||[]).map(r=>`<option value="${r.run_id}">${r.run_id}</option>`).join('');if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;
+  drawHist();
+}
+async function drawHist(){
+  const id=document.getElementById('run-pick').value;if(!id)return;
+  const L=await j('/api/run/'+id+'/losses');const c=document.getElementById('hist-chart');
+  const W=c.offsetWidth;c.width=W;c.height=200;const x=c.getContext('2d');x.clearRect(0,0,W,200);if(!L||!L.length)return;
+  const pad={l:46,r:12,t:10,b:24};const n=L.length;
+  const series=[['val_nse','#ce93d8',null],['wells','#81c784',null],['pde','#e57373',null]];
+  series.forEach(([k,col])=>{const pts=L.map((e,i)=>[i,e[k]]).filter(p=>p[1]!=null&&isFinite(p[1]));if(pts.length<2)return;
+    let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));if(k!=='val_nse'){lo=0;hi=Math.min(hi,2)}else{lo=Math.min(lo,0);hi=Math.max(hi,0.4)}
+    x.strokeStyle=col;x.lineWidth=1.4;x.beginPath();pts.forEach((p,i)=>{const px=pad.l+(W-pad.l-pad.r)*p[0]/(n-1);const py=pad.t+(200-pad.t-pad.b)*(1-(Math.min(p[1],hi)-lo)/(hi-lo||1));i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+    if(k==='val_nse'){x.fillStyle='#556';x.font='10px monospace';x.fillText('val NSE '+lo.toFixed(2)+'…'+hi.toFixed(2),pad.l,pad.t+8)}});
+  x.fillStyle='#3d5066';x.font='10px monospace';x.fillText('iter 0',pad.l,196);x.fillText('iter '+L[n-1].iter,W-pad.r-70,196);
+}
+document.getElementById('run-pick').addEventListener('change',drawHist);
+async function drawAgg(){
+  const A=await j('/api/aggregates');const lv=document.getElementById('agg-pick').value;if(!A||!A.levels){document.getElementById('agg').innerHTML='<div class="note">No reports/aggregate_scores.json yet.</div>';return}
+  const L=A.levels[lv],S=L.scores,names=Object.keys(S);
+  const bi={nse:bestIdx(names.map(n=>S[n].nse),1),kge_abs:bestIdx(names.map(n=>S[n].kge_abs),1),rmse:bestIdx(names.map(n=>S[n].rmse),0),med:bestIdx(names.map(n=>S[n].nse_median_over_groups),1)};
+  let t='<table class="res"><tr><th>Model</th><th>NSE</th><th>KGE (abs-bias)</th><th>KGE (standard)</th><th>RMSE (m)</th><th>median group NSE</th></tr>';
+  names.forEach((n,i)=>{const s=S[n];const c=(k,v)=>`<td class="${bi[k]===i?'best':''}">${fmt(v,3)}</td>`;t+=`<tr class="${n.startsWith('R6')?'r6':'base'}"><td>${n}</td>${c('nse',s.nse)}${c('kge_abs',s.kge_abs)}<td>${fmt(s.kge,2)}</td>${c('rmse',s.rmse)}${c('med',s.nse_median_over_groups)}</tr>`});
+  document.getElementById('agg').innerHTML=t+'</table>';
+  document.getElementById('agg-note').textContent=`cells (group x month) = ${L.info.n_cells}, groups = ${L.info.n_groups}, median stations per cell = ${L.info.median_stations_per_cell}. Cells need >= ${A.min_stations_per_cell} test stations. Few groups => small sample. Standard KGE is unstable when the aggregated mean is near 0; KGE(abs-bias) normalises bias by the observed std.`;
+}
+document.getElementById('agg-pick').addEventListener('change',drawAgg);drawAgg();
+let EXPS=null;
+async function drawExp(){
+  if(!EXPS||document.activeElement!==document.getElementById('exp-pick'))EXPS=await j('/api/experiments');const sel=document.getElementById('exp-pick');
+  if(!EXPS||!Object.keys(EXPS).length){document.getElementById('exp').innerHTML='<div class="note">No reports/protocol_*.json yet.</div>';return}
+  if(!sel.options.length){sel.innerHTML=Object.keys(EXPS).map(k=>`<option>${k}</option>`).join('')}
+  const E=EXPS[sel.value||Object.keys(EXPS)[0]];const cols=[['pooled_nse','pooled NSE'],['pooled_kge_abs','KGE(abs)'],['per_well_median_nse','per-well median'],['agg_state_min1','state'],['agg_basin_min1','basin'],['agg_mascon_min1','mascon'],['agg_district_min1','district'],['rmse','RMSE']];
+  let t='<table class="res"><tr><th>Family (seeds)</th>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>';
+  Object.entries(E.families).forEach(([n,v])=>{t+=`<tr class="${n.startsWith('trees')||n.includes('stored')?'base':'r6'}"><td>${n} (${v.n_seeds})</td>`+cols.map(c=>`<td>${v[c[0]]?fmt(v[c[0]].mean,3)+' &plusmn;'+fmt(v[c[0]].std,3):'—'}</td>`).join('')+'</tr>'});
+  Object.entries(E.ensembles).forEach(([n,v])=>{t+=`<tr class="${n.includes('stored')?'base':'r6'}"><td>${n}</td>`+cols.map(c=>`<td>${fmt(v[c[0]],3)}</td>`).join('')+'</tr>'});
+  document.getElementById('exp').innerHTML=t+'</table>';
+  const b=E.bootstrap_vs_baseline||{};document.getElementById('exp-note').innerHTML='Paired bootstrap over test wells (1,000 resamples), pooled NSE difference to <b>'+(E.baseline||'baseline')+'</b>: '+Object.entries(b).filter(([n])=>n.endsWith('_ens')).map(([n,v])=>`${n} ${fmt(v.diff_mean,4)} [${fmt(v.ci95[0],3)}, ${fmt(v.ci95[1],3)}]`).join(' &middot; ');
+}
+document.getElementById('exp-pick').addEventListener('change',()=>{EXPS=null;drawExp()});drawExp();setInterval(drawExp,30000);
+refreshResults();setInterval(refreshResults,15000);
+</script>
+</body>
+</html>
