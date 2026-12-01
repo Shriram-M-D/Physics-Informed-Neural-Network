@@ -1,5 +1,5 @@
-# Root ignore file — OS/editor noise only.
-# Each subfolder (backend/, frontend/) has its OWN .gitignore; add project-specific rules there, not here.
+# Root ignore file — OS/editor noise, caches, raw data, build outputs, and scratch artifacts.
+# Each subfolder (backend/, frontend/) also has its own .gitignore.
 
 .DS_Store
 Thumbs.db
@@ -12,5 +12,45 @@ desktop.ini
 .env.*
 !.env.example
 
-# Local pip/tmp caches (kept on D: drive)
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .cache/
+
+# Logs & training scratch
+*.log
+catboost_info/
+src/dashboard/active_runs/
+
+# External raw downloads & bundles
+api_bundle.zip
+data_external/
+image.png
+
+# Dashboard frontend dependencies & build outputs
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+*.tsbuildinfo
+
+# Regenerable intermediate prediction dumps & feature caches
+climate_test/climate_features.csv.gz
+climate_test/test_preds.npy
+climate_test/test_preds_neighbors.npy
+climate_test/test_rows.csv
+reports/research/baseline_repro_test.csv
+reports/research/pred_ensemble_test.csv
+reports/research/pred_lgbm_base_test.csv
+reports/research/final_val_predictions.csv
+reports/tree_ensemble_test_predictions.csv
+
+# Superseded report build drafts
+documents/report.pdf
+documents/report.docx
+documents/report.html
+documents/report_rvce.html
+documents/overview.jpg
+documents/spatial.jpg
+documents/models.jpg
+documents/forecast.jpg
+documents/risk.jpg
