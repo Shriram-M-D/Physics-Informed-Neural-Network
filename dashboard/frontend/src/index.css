@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #070b11;
+  --panel: #0e1621;
+  --panel2: #131f2e;
+  --line: #1c2b3d;
+  --ink: #e6edf3;
+  --muted: #8395ab;
+  --accent: #2dd4bf;
+  --accent2: #38bdf8;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --ok: #22c55e;
+}
+
+html.light {
+  --bg: #f4f7fa;
+  --panel: #ffffff;
+  --panel2: #f8fafc;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #0d9488;
+  --accent2: #0284c7;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --ok: #16a34a;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.panel-2 { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; }
+
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.grid-lines {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}
+
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { transform: translateY(6px); } to { transform: none; } }
+
+.pulse-dot { animation: pulse 2.2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.maplibregl-popup-content {
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 12px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4) !important;
+}
+.maplibregl-popup-tip { display: none !important; }
+.maplibregl-ctrl-group { background: var(--panel) !important; border: 1px solid var(--line) !important; }
+.maplibregl-ctrl-group button { filter: var(--map-btn, invert(0)); }
+html.light .maplibregl-ctrl-group button { filter: invert(0.5); }
