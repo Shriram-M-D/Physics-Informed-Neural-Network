@@ -1,0 +1,423 @@
+{
+  "min_stations_per_cell": 3,
+  "min_months_per_group": 10,
+  "note": "Aggregates average station-level dh_m anomalies; averaging removes local noise (colocated wells correlate only r=0.33), so scores are higher than station-level. Small cell counts are flagged in 'info'. The tree ensemble is refit here (cheap) because its predictions were not stored; all PINN/LSTM/XGBoost predictions are existing artifacts.",
+  "levels": {
+    "state": {
+      "info": {
+        "n_cells": 33,
+        "n_groups": 1,
+        "median_stations_per_cell": 207.0,
+        "n_station_rows_used": 6351
+      },
+      "scores": {
+        "R6 PDE+GRACE (ensemble)": {
+          "nse": 0.8536653588926618,
+          "kge": -3.2521199213729446,
+          "kge_abs": 0.8528061044395181,
+          "rmse": 0.4105912527365701,
+          "nse_median_over_groups": 0.8536653588926618,
+          "n_groups_scored": 1
+        },
+        "R6 PDE-only (ensemble)": {
+          "nse": 0.8544792618558372,
+          "kge": -2.8274790246988157,
+          "kge_abs": 0.8589921934737799,
+          "rmse": 0.4094478207888241,
+          "nse_median_over_groups": 0.8544792618558372,
+          "n_groups_scored": 1
+        },
+        "LSTM": {
+          "nse": 0.8649995397748468,
+          "kge": 0.3933072903856585,
+          "kge_abs": 0.9221343993683486,
+          "rmse": 0.39436988520389793,
+          "nse_median_over_groups": 0.8649995397748468,
+          "n_groups_scored": 1
+        },
+        "XGBoost-sim": {
+          "nse": 0.8063119712256032,
+          "kge": 0.30693918670369713,
+          "kge_abs": 0.8934862797945544,
+          "rmse": 0.4723756571720034,
+          "nse_median_over_groups": 0.8063119712256032,
+          "n_groups_scored": 1
+        },
+        "Climatology-regional": {
+          "nse": 0.637098939401657,
+          "kge": -0.03469329592212711,
+          "kge_abs": 0.8012420060019568,
+          "rmse": 0.6465918678814423,
+          "nse_median_over_groups": 0.637098939401657,
+          "n_groups_scored": 1
+        },
+        "Tree ensemble (HistGBDT x3)": {
+          "nse": 0.8138667340415886,
+          "kge": -2.368997045995518,
+          "kge_abs": 0.8361778973019365,
+          "rmse": 0.46307156977583236,
+          "nse_median_over_groups": 0.8138667340415886,
+          "n_groups_scored": 1
+        }
+      },
+      "per_seed_mean_std": {
+        "R6 PDE+GRACE": {
+          "nse": {
+            "mean": 0.850096858079222,
+            "std": 0.0188259601216848
+          },
+          "kge": {
+            "mean": -3.252178335823397,
+            "std": 0.13487647022493537
+          },
+          "kge_abs": {
+            "mean": 0.8513367343114077,
+            "std": 0.011409465057444824
+          },
+          "rmse": {
+            "mean": 0.4149168683481664,
+            "std": 0.02598723646697377
+          },
+          "nse_median_over_groups": {
+            "mean": 0.850096858079222,
+            "std": 0.0188259601216848
+          }
+        },
+        "R6 PDE-only": {
+          "nse": {
+            "mean": 0.8507173562335181,
+            "std": 0.015279023893430213
+          },
+          "kge": {
+            "mean": -2.8275429753228143,
+            "std": 0.16304141924648077
+          },
+          "kge_abs": {
+            "mean": 0.8575823110543956,
+            "std": 0.013483414796808528
+          },
+          "rmse": {
+            "mean": 0.4142858285367345,
+            "std": 0.020877101184338172
+          },
+          "nse_median_over_groups": {
+            "mean": 0.8507173562335181,
+            "std": 0.015279023893430213
+          }
+        }
+      }
+    },
+    "mascon_region": {
+      "info": {
+        "n_cells": 191,
+        "n_groups": 6,
+        "median_stations_per_cell": 28.0,
+        "n_station_rows_used": 6349
+      },
+      "scores": {
+        "R6 PDE+GRACE (ensemble)": {
+          "nse": 0.7765977002319246,
+          "kge": -3.2055582274435164,
+          "kge_abs": 0.834685572261513,
+          "rmse": 0.6879856742228523,
+          "nse_median_over_groups": 0.7617197137706717,
+          "n_groups_scored": 6
+        },
+        "R6 PDE-only (ensemble)": {
+          "nse": 0.7792046991714291,
+          "kge": -2.4167299507447795,
+          "kge_abs": 0.8443619414573863,
+          "rmse": 0.6839596609920027,
+          "nse_median_over_groups": 0.761629540347352,
+          "n_groups_scored": 6
+        },
+        "LSTM": {
+          "nse": 0.7301948110548943,
+          "kge": -0.11104349722752493,
+          "kge_abs": 0.8014573341822657,
+          "rmse": 0.75606776843729,
+          "nse_median_over_groups": 0.7518016097784777,
+          "n_groups_scored": 6
+        },
+        "XGBoost-sim": {
+          "nse": 0.7126256337999677,
+          "kge": -0.2648579178897439,
+          "kge_abs": 0.8408434469073401,
+          "rmse": 0.7802963736066633,
+          "nse_median_over_groups": 0.6769304454882172,
+          "n_groups_scored": 6
+        },
+        "Climatology-regional": {
+          "nse": 0.4137422515145457,
+          "kge": 0.3451434672548551,
+          "kge_abs": 0.5234541074223835,
+          "rmse": 1.114499487780377,
+          "nse_median_over_groups": 0.4774044704687091,
+          "n_groups_scored": 6
+        },
+        "Tree ensemble (HistGBDT x3)": {
+          "nse": 0.8146605981942009,
+          "kge": -1.3157225276662077,
+          "kge_abs": 0.8738860880506834,
+          "rmse": 0.6266419338888651,
+          "nse_median_over_groups": 0.8442331905087584,
+          "n_groups_scored": 6
+        }
+      },
+      "per_seed_mean_std": {
+        "R6 PDE+GRACE": {
+          "nse": {
+            "mean": 0.7689045463601041,
+            "std": 0.015244036242331796
+          },
+          "kge": {
+            "mean": -3.205630968082943,
+            "std": 0.2539487789145492
+          },
+          "kge_abs": {
+            "mean": 0.8332710125420639,
+            "std": 0.015214925323993315
+          },
+          "rmse": {
+            "mean": 0.6994300293982948,
+            "std": 0.022952947115275315
+          },
+          "nse_median_over_groups": {
+            "mean": 0.7449566960955325,
+            "std": 0.03484118625005141
+          }
+        },
+        "R6 PDE-only": {
+          "nse": {
+            "mean": 0.7710066285921051,
+            "std": 0.015765475769629125
+          },
+          "kge": {
+            "mean": -2.4168202196270667,
+            "std": 0.20899578108930214
+          },
+          "kge_abs": {
+            "mean": 0.842988966341788,
+            "std": 0.011696196259949186
+          },
+          "rmse": {
+            "mean": 0.6962194263107649,
+            "std": 0.023681421555444986
+          },
+          "nse_median_over_groups": {
+            "mean": 0.746713081721303,
+            "std": 0.039248862840701323
+          }
+        }
+      }
+    },
+    "basin": {
+      "info": {
+        "n_cells": 160,
+        "n_groups": 5,
+        "median_stations_per_cell": 30.0,
+        "n_station_rows_used": 6324
+      },
+      "scores": {
+        "R6 PDE+GRACE (ensemble)": {
+          "nse": 0.7009622273112732,
+          "kge": -139.886929714764,
+          "kge_abs": 0.8061181315157602,
+          "rmse": 0.8032578337181943,
+          "nse_median_over_groups": 0.5751552249711497,
+          "n_groups_scored": 5
+        },
+        "R6 PDE-only (ensemble)": {
+          "nse": 0.7115745015551369,
+          "kge": -116.41730374238055,
+          "kge_abs": 0.8158964583189013,
+          "rmse": 0.7888760494579994,
+          "nse_median_over_groups": 0.6060595618160222,
+          "n_groups_scored": 5
+        },
+        "LSTM": {
+          "nse": 0.6573389673243355,
+          "kge": -11.446912757297516,
+          "kge_abs": 0.7720803019980625,
+          "rmse": 0.8598531858456417,
+          "nse_median_over_groups": 0.5477089298075503,
+          "n_groups_scored": 5
+        },
+        "XGBoost-sim": {
+          "nse": 0.6428993401111323,
+          "kge": -15.409363243926745,
+          "kge_abs": 0.8219612859943559,
+          "rmse": 0.8777832137627354,
+          "nse_median_over_groups": 0.47207588475649576,
+          "n_groups_scored": 5
+        },
+        "Climatology-regional": {
+          "nse": 0.2847878337085419,
+          "kge": -71.03136935369372,
+          "kge_abs": 0.4492440821346271,
+          "rmse": 1.2422511051448177,
+          "nse_median_over_groups": 0.4598668202252181,
+          "n_groups_scored": 5
+        },
+        "Tree ensemble (HistGBDT x3)": {
+          "nse": 0.736031167898541,
+          "kge": -79.24365928919903,
+          "kge_abs": 0.8471552145853113,
+          "rmse": 0.7546894353501248,
+          "nse_median_over_groups": 0.6308741882185683,
+          "n_groups_scored": 5
+        }
+      },
+      "per_seed_mean_std": {
+        "R6 PDE+GRACE": {
+          "nse": {
+            "mean": 0.6942628224467919,
+            "std": 0.02114204383649704
+          },
+          "kge": {
+            "mean": -139.88693420337867,
+            "std": 8.559676595060266
+          },
+          "kge_abs": {
+            "mean": 0.8043624512301228,
+            "std": 0.01962360137402492
+          },
+          "rmse": {
+            "mean": 0.8118293247746688,
+            "std": 0.02764421372963541
+          },
+          "nse_median_over_groups": {
+            "mean": 0.5853533403525548,
+            "std": 0.01770755625936003
+          }
+        },
+        "R6 PDE-only": {
+          "nse": {
+            "mean": 0.7041697501642898,
+            "std": 0.020781735826485553
+          },
+          "kge": {
+            "mean": -116.41730832263156,
+            "std": 7.721496082347294
+          },
+          "kge_abs": {
+            "mean": 0.814300127273024,
+            "std": 0.014893820582225128
+          },
+          "rmse": {
+            "mean": 0.7985576348225518,
+            "std": 0.02757021763113106
+          },
+          "nse_median_over_groups": {
+            "mean": 0.6077568615368851,
+            "std": 0.020674780688190113
+          }
+        }
+      }
+    },
+    "district": {
+      "info": {
+        "n_cells": 464,
+        "n_groups": 15,
+        "median_stations_per_cell": 12.0,
+        "n_station_rows_used": 6227
+      },
+      "scores": {
+        "R6 PDE+GRACE (ensemble)": {
+          "nse": 0.5008925645487168,
+          "kge": -1.5570413920556017,
+          "kge_abs": 0.6482746600171523,
+          "rmse": 1.0954943424594965,
+          "nse_median_over_groups": 0.6740749219306048,
+          "n_groups_scored": 15
+        },
+        "R6 PDE-only (ensemble)": {
+          "nse": 0.5408270738008858,
+          "kge": -0.9784188483158178,
+          "kge_abs": 0.6721334598490529,
+          "rmse": 1.0507544930909247,
+          "nse_median_over_groups": 0.6857442702167548,
+          "n_groups_scored": 15
+        },
+        "LSTM": {
+          "nse": 0.4948370643241724,
+          "kge": 0.15324266259252373,
+          "kge_abs": 0.6518616549527131,
+          "rmse": 1.102119936075271,
+          "nse_median_over_groups": 0.5886709577070157,
+          "n_groups_scored": 15
+        },
+        "XGBoost-sim": {
+          "nse": 0.4553121547368678,
+          "kge": 0.48919869964063456,
+          "kge_abs": 0.6698493561803689,
+          "rmse": 1.1444240111980115,
+          "nse_median_over_groups": 0.560966726307787,
+          "n_groups_scored": 15
+        },
+        "Climatology-regional": {
+          "nse": 0.19397047379220822,
+          "kge": -0.6174613746775812,
+          "kge_abs": 0.3552165219037321,
+          "rmse": 1.3921582155880068,
+          "nse_median_over_groups": 0.19408426708375692,
+          "n_groups_scored": 15
+        },
+        "Tree ensemble (HistGBDT x3)": {
+          "nse": 0.6083290523010623,
+          "kge": -0.3484271627917548,
+          "kge_abs": 0.7311540331375432,
+          "rmse": 0.9704514171115188,
+          "nse_median_over_groups": 0.7047620045366961,
+          "n_groups_scored": 15
+        }
+      },
+      "per_seed_mean_std": {
+        "R6 PDE+GRACE": {
+          "nse": {
+            "mean": 0.49166045487062676,
+            "std": 0.01818402768428628
+          },
+          "kge": {
+            "mean": -1.5574042403633725,
+            "std": 0.14708700004961675
+          },
+          "kge_abs": {
+            "mean": 0.6469763818680616,
+            "std": 0.016961907777648964
+          },
+          "rmse": {
+            "mean": 1.1054387073897283,
+            "std": 0.019742110854092564
+          },
+          "nse_median_over_groups": {
+            "mean": 0.6586080829135966,
+            "std": 0.028554374280658143
+          }
+        },
+        "R6 PDE-only": {
+          "nse": {
+            "mean": 0.5318451885048794,
+            "std": 0.01655442555168512
+          },
+          "kge": {
+            "mean": -0.9787857434553562,
+            "std": 0.12791749142897893
+          },
+          "kge_abs": {
+            "mean": 0.6711386991589399,
+            "std": 0.016390820913793246
+          },
+          "rmse": {
+            "mean": 1.0608487319087356,
+            "std": 0.018774597227489784
+          },
+          "nse_median_over_groups": {
+            "mean": 0.6697175359216845,
+            "std": 0.03078917091117743
+          }
+        }
+      }
+    }
+  }
+}

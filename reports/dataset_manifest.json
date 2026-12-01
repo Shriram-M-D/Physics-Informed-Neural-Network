@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-01T04:39:04.545280",
+  "core_datasets": {
+    "backend/data/processed/wells/wells_monthly.csv": {
+      "exists": true,
+      "size_bytes": 7579670,
+      "sha256": "adcaa21514df70a75309e65c6f6ff2bdc9a24c94326e2bfbd45751da5d30c0b9"
+    },
+    "backend/data/processed/wells/stations.csv": {
+      "exists": true,
+      "size_bytes": 241845,
+      "sha256": "0672b12bfdb8a2e6928986bedb9794e424f1184c2b5f98bd6e002b7e123b9b29"
+    },
+    "backend/data/processed/grace/mascon_series_karnataka.csv": {
+      "exists": true,
+      "size_bytes": 196390,
+      "sha256": "1c2f936f2e0d91822bc2c50e97595d3838471aa11839b4a9c74f29e71fd1c0fc"
+    },
+    "backend/data/processed/grace/mascons_karnataka.csv": {
+      "exists": true,
+      "size_bytes": 536,
+      "sha256": "e731f4073a100d604ca7a4a40bd618d4c14430ff8a6993be7b74ed1847d89512"
+    },
+    "backend/data/processed/gws/mascon_gws_karnataka.csv": {
+      "exists": true,
+      "size_bytes": 313676,
+      "sha256": "26f3189cad60341179131aeb618ef0dddb9235e504154291ea47e7c1634efbf9"
+    },
+    "backend/data/processed/dem/dem_karnataka_005deg.nc": {
+      "exists": true,
+      "size_bytes": 101062,
+      "sha256": "1e991dbc11001bdd7aa6dd7ad82f4c12849c14d0b14438adc4b984ae4c2b2199"
+    }
+  },
+  "wells_summary": {
+    "n_rows": 39052,
+    "n_stations": 1542,
+    "n_unique_coords": 1510,
+    "splits": {
+      "test": 251,
+      "train": 1034,
+      "val": 257
+    },
+    "sources": {
+      "CGWB": 1542
+    }
+  },
+  "external_datasets": {
+    "A_karnataka_nwdp_telemetry": {
+      "metadata": {
+        "name": "Karnataka Ground Water Department Telemetry (6-hourly / Hourly)",
+        "url": "https://nwdp.nwic.gov.in/en/dataset/ground-water-level-telemetry-hourly-karnataka-ground-water-department",
+        "provider": "National Water Informatics Centre (NWIC) / Karnataka GWD",
+        "expected_local_glob": "nwdp_*.csv",
+        "units": "metres below ground level (m bgl)",
+        "temporal_coverage": "2021-2025 (expected)",
+        "notes": "Requires checking station overlap against 1,542 CGWB stations before claiming spatial independence."
+      },
+      "available_locally": false,
+      "files": [],
+      "status": "NOT_DOWNLOADED_INCONCLUSIVE"
+    },
+    "B_cgwb_yearbook_wris": {
+      "metadata": {
+        "name": "CGWB National Hydrograph Network / India-WRIS",
+        "url": "https://cgwb.gov.in/en/ground-water-level-monitoring",
+        "url_secondary": "https://indiawris.gov.in/",
+        "provider": "Central Ground Water Board / India-WRIS",
+        "expected_local_glob": "cgwb_*.csv",
+        "units": "m bgl (pre/post-monsoon, Jan/Aug/Nov)",
+        "notes": "Original 1,542 stations in wells_monthly.csv already have source='CGWB'. New stations must be deduplicated."
+      },
+      "available_locally": false,
+      "files": [],
+      "status": "NOT_DOWNLOADED_INCONCLUSIVE"
+    },
+    "C_grace_csr_rl063": {
+      "metadata": {
+        "name": "CSR GRACE / GRACE-FO RL06.3 Mascons",
+        "url": "https://www2.csr.utexas.edu/grace/RL0603_mascons.html",
+        "jpl_reference_url": "https://grace.jpl.nasa.gov/data/get-data/jpl_global_mascons/",
+        "provider": "University of Texas Center for Space Research (CSR)",
+        "expected_local_glob": "csr_grace*.*",
+        "units": "cm or mm equivalent water height (LWE)",
+        "notes": "Check reference baseline period (2004-2009 vs 2013-2019), GIA correction, and coastline leakage."
+      },
+      "available_locally": false,
+      "files": [],
+      "status": "NOT_DOWNLOADED_INCONCLUSIVE"
+    },
+    "D_usgs_nwis": {
+      "metadata": {
+        "name": "USGS National Water Information System Groundwater Levels",
+        "url": "https://waterservices.usgs.gov/docs/groundwater-levels/groundwater-levels-details/",
+        "provider": "U.S. Geological Survey",
+        "expected_local_glob": "usgs_*.csv",
+        "units": "ft below land surface -> convert 1 ft = 0.3048 m",
+        "notes": "Cross-region transfer test only; does NOT validate Karnataka accuracy."
+      },
+      "available_locally": false,
+      "files": [],
+      "status": "NOT_DOWNLOADED_INCONCLUSIVE"
+    },
+    "E_era5_land": {
+      "metadata": {
+        "name": "ERA5-Land Monthly / Hourly Reanalysis",
+        "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+        "provider": "Copernicus Climate Change Service (ECMWF)",
+        "expected_local_glob": "era5_*.nc",
+        "units": "m water equivalent (tp, e, sro, ssro), m3/m3 (swvl1-4), K (stl)",
+        "notes": "Requires CDS API key. P - E - Q_surf - Q_subsurf is a soil-column surplus proxy, NOT direct recharge."
+      },
+      "available_locally": false,
+      "files": [],
+      "status": "NOT_DOWNLOADED_INCONCLUSIVE"
+    }
+  }
+}

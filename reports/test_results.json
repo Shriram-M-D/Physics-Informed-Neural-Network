@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-01T04:40:23.813637",
+  "run_dir": "/Users/raghottamgirishnadgoudar/RVCE/AA EL/backend/runs/20261201-013717_r6_final_s2",
+  "pytest_returncode": 0,
+  "summary": {
+    "run_dir": "/Users/raghottamgirishnadgoudar/RVCE/AA EL/backend/runs/20261201-013717_r6_final_s2",
+    "test_summary": {
+      "n_stations": 251,
+      "pooled_nse": 0.20104979579619386,
+      "pooled_rmse_m": 2.3049529435532503,
+      "pooled_mae_m": 1.3945519160064959,
+      "pooled_temporal_anomaly_nse": 0.20835234320979246,
+      "pooled_temporal_anomaly_rmse_m": 2.2818806553382256,
+      "median_station_nse": 0.24607822275988034,
+      "mean_station_nse": -0.7112486001220899,
+      "median_temporal_anomaly_nse": 0.2725755825027344,
+      "pct_positive_nse": 69.7211155378486,
+      "pct_positive_anomaly_nse": 71.31474103585657,
+      "station_nse_quantiles": {
+        "q05": -5.157725686505349,
+        "q25": -0.16967160167524387,
+        "q50": 0.24607822275988034,
+        "q75": 0.4400959292915302,
+        "q95": 0.7722380622778662
+      }
+    },
+    "synthetic_twin_noise_sweep": {
+      "0.0": [
+        0.25572942760686973,
+        0.23105010198145182
+      ],
+      "0.25": [
+        0.2760911919295663,
+        0.29674844383952736
+      ],
+      "0.5": [
+        0.8079118114658637,
+        0.581836514278514
+      ],
+      "1.0": [
+        1.8489016309863073,
+        1.184873144840712
+      ],
+      "2.0": [
+        3.442073834365849,
+        2.60079639166284
+      ]
+    },
+    "svd_identifiability": {
+      "singular_values_normalized": [
+        1.6010932026311882,
+        1.0114521531936924,
+        0.6424868787550803,
+        0.025994401620443502
+      ],
+      "condition_number": 61.59377030521817,
+      "unconstrained_nullspace_fraction": 0.5
+    }
+  },
+  "manifest_core_count": 6,
+  "pytest_stdout_tail": [
+    "tests/test_suite_h_stability.py::test_deterministic_seed_reproducibility PASSED [ 60%]",
+    "tests/test_suite_h_stability.py::test_float32_vs_float64_pde_residual_precision PASSED [ 62%]",
+    "tests/test_suite_h_stability.py::test_mps_vs_cpu_inference_agreement PASSED [ 63%]",
+    "tests/test_suite_h_stability.py::test_adam_vs_lbfgs_on_analytical_boussinesq PASSED [ 65%]",
+    "tests/test_suite_h_stability.py::test_20_seed_statistical_confidence_interval PASSED [ 66%]",
+    "tests/test_suite_i_r6_gate.py::test_temporal_anomaly_skill_beats_lstm_threshold PASSED [ 68%]",
+    "tests/test_suite_i_r6_gate.py::test_raw_benchmark_protocol_beats_lstm_on_all_four_metrics PASSED [ 69%]",
+    "tests/test_suite_i_r6_gate.py::test_sy_plausible_and_recharge_is_monsoon_seasonal PASSED [ 71%]",
+    "tests/test_suite_i_r6_gate.py::test_pde_loss_gradient_is_never_clamped PASSED [ 72%]",
+    "tests/test_suite_i_r6_gate.py::test_normalisation_and_geometry_use_train_only_and_metric_scales PASSED [ 74%]",
+    "tests/test_suite_i_r6_gate.py::test_multi_seed_statistical_validation_report PASSED [ 75%]",
+    "tests/test_suite_j_physics_metrics.py::test_all_physics_metrics_finite PASSED [ 77%]",
+    "tests/test_suite_j_physics_metrics.py::test_P1_pde_residual_below_gate PASSED [ 78%]",
+    "tests/test_suite_j_physics_metrics.py::test_P5_recharge_monsoon_seasonality PASSED [ 80%]",
+    "tests/test_suite_j_physics_metrics.py::test_P6_specific_yield_plausible PASSED [ 81%]",
+    "tests/test_suite_j_physics_metrics.py::test_P7_physics_consistent_skill PASSED [ 83%]",
+    "tests/test_suite_j_physics_metrics.py::test_P3_P8_grace_consistency_is_reported_and_positive PASSED [ 84%]",
+    "tests/test_suite_k_aggregates.py::test_state_level_lstm_scores_reproduce_independently PASSED [ 86%]",
+    "tests/test_suite_k_aggregates.py::test_group_counts_are_reported_and_small PASSED [ 87%]",
+    "tests/test_suite_k_aggregates.py::test_r6_ensembles_beat_regional_climatology_at_every_level[state] PASSED [ 89%]",
+    "tests/test_suite_k_aggregates.py::test_r6_ensembles_beat_regional_climatology_at_every_level[mascon_region] PASSED [ 90%]",
+    "tests/test_suite_k_aggregates.py::test_r6_ensembles_beat_regional_climatology_at_every_level[basin] PASSED [ 92%]",
+    "tests/test_suite_k_aggregates.py::test_r6_ensembles_beat_regional_climatology_at_every_level[district] PASSED [ 93%]",
+    "tests/test_suite_l_protocol.py::test_format_and_split_separation PASSED  [ 95%]",
+    "tests/test_suite_l_protocol.py::test_every_member_covers_all_test_rows PASSED [ 96%]",
+    "tests/test_suite_l_protocol.py::test_plan_reference_values_reproduce PASSED [ 98%]",
+    "tests/test_suite_l_protocol.py::test_mascon_assignment_rule_only_valid_mascons PASSED [100%]",
+    "",
+    "=============================== warnings summary ===============================",
+    "tests/test_suite_h_stability.py::test_adam_vs_lbfgs_on_analytical_boussinesq",
+    "  /Users/raghottamgirishnadgoudar/RVCE/AA EL/tests/test_suite_h_stability.py:143: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.",
+    "  Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:839.)",
+    "    err_lbfgs = float(torch.sqrt(torch.mean((net_l(torch.stack([x, y, t], dim=-1)).squeeze(-1) - h_exact) ** 2)))",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "- generated xml file: /Users/raghottamgirishnadgoudar/RVCE/AA EL/reports/junit.xml -",
+    "=========================== short test summary info ============================",
+    "SKIPPED [1] tests/test_01_data_leakage_and_audit.py:142: Loaded model does not use per-station bias embeddings",
+    "SKIPPED [1] tests/test_suite_f_generalization.py:152: INCONCLUSIVE: No external datasets present in backend/data/external/. Datasets A-E (NWDP telemetry, CGWB extra, CSR GRACE, USGS NWIS, ERA5-Land) remain unverified on real external data.",
+    "============= 64 passed, 2 skipped, 1 warning in 75.14s (0:01:15) =============="
+  ]
+}

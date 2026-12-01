@@ -1,0 +1,1300 @@
+{
+  "scores": {
+    "gww005_ens": {
+      "pooled_nse": 0.21007373635606352,
+      "pooled_kge": -0.1211838873730624,
+      "pooled_kge_abs": 0.2482744423575609,
+      "rmse": 2.2918990483975925,
+      "per_well_median_nse": 0.274666741691344,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.20823136221859018,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5352921868122598,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.17140666776410318,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7079430045764332,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.17338700161301313,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.764809754082353,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.843516123919307,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.843516123919307,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.11355910593050078,
+      "read_May": 0.12611880458765046,
+      "read_Aug": 0.15137907105009663,
+      "read_Nov": 0.12629948513453004,
+      "read_other": -0.1646821180114204
+    },
+    "gww005_s0": {
+      "pooled_nse": 0.20624189791202496,
+      "pooled_kge": -0.12431983865001306,
+      "pooled_kge_abs": 0.24841993832071907,
+      "rmse": 2.2974511883280244,
+      "per_well_median_nse": 0.26112440296399564,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.20926829569271843,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5265675620713859,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.16757110209914317,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7010888960773868,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.17091684413032293,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7502249141620385,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8289036487319844,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8289036487319844,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10902294263427226,
+      "read_May": 0.11409201192562646,
+      "read_Aug": 0.14773552538576562,
+      "read_Nov": 0.12778677090694024,
+      "read_other": -0.1655288064722915
+    },
+    "gww005_s1": {
+      "pooled_nse": 0.20372649762552275,
+      "pooled_kge": -0.15319712135995922,
+      "pooled_kge_abs": 0.24495759078097334,
+      "rmse": 2.301088592605771,
+      "per_well_median_nse": 0.26969880720258055,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.20778064102538607,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5151373039457194,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.18227629868072992,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7011216120706707,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.18542169291521304,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7644034472299196,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8429509199036037,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8429509199036037,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10240054598128967,
+      "read_May": 0.11953304785687724,
+      "read_Aug": 0.1484680360420655,
+      "read_Nov": 0.11756600072079004,
+      "read_other": -0.15110475276989255
+    },
+    "gww005_s2": {
+      "pooled_nse": 0.2109243206904895,
+      "pooled_kge": -0.020992713978892574,
+      "pooled_kge_abs": 0.25247621342926363,
+      "rmse": 2.2906647695877242,
+      "per_well_median_nse": 0.26649916801480134,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.21212015047303745,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5393338145906417,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1681743909119514,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7093393383035294,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.16878700261867352,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7600577948838718,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8487977304290262,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8487977304290262,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.11630554717599173,
+      "read_May": 0.13863209760162887,
+      "read_Aug": 0.15050547083400767,
+      "read_Nov": 0.11933072901837727,
+      "read_other": -0.18691149501261628
+    },
+    "gww005_s3": {
+      "pooled_nse": 0.1983206597389081,
+      "pooled_kge": -0.17480117092320113,
+      "pooled_kge_abs": 0.2306701931542774,
+      "rmse": 2.308886334740504,
+      "per_well_median_nse": 0.24216766287959268,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.18183708735308834,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.49861750518395387,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.14361647713941816,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6616901398240478,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.1459747443373991,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7312300164065371,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8088369908061456,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8088369908061456,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10268913174633931,
+      "read_May": 0.11292474964077459,
+      "read_Aug": 0.14022170581557591,
+      "read_Nov": 0.11352726261962409,
+      "read_other": -0.25836325792287895
+    },
+    "gww005_s4": {
+      "pooled_nse": 0.21279045807360397,
+      "pooled_kge": -0.13780231307066293,
+      "pooled_kge_abs": 0.26444236633340024,
+      "rmse": 2.287954493728665,
+      "per_well_median_nse": 0.2597244683589559,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.2180892984102707,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5531876868138073,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1836568530080519,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7266622215072782,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.18743014319643214,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7780824371623012,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8695264391429574,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8695264391429574,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.11610052828888628,
+      "read_May": 0.1265975326522616,
+      "read_Aug": 0.1537754019876596,
+      "read_Nov": 0.1293311682779582,
+      "read_other": -0.1065109793793102
+    },
+    "gww02_ens": {
+      "pooled_nse": 0.20319216311297683,
+      "pooled_kge": -0.1561746549360663,
+      "pooled_kge_abs": 0.21423439311792036,
+      "rmse": 2.30186052891049,
+      "per_well_median_nse": 0.24684811930598993,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.18839526840026244,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5160940546175135,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.14977869894027585,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6756502566689291,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.1517446156468285,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.729023225914474,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8032403554939558,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8032403554939558,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10675999314035434,
+      "read_May": 0.11354276838489297,
+      "read_Aug": 0.15323005886568342,
+      "read_Nov": 0.1135888903971819,
+      "read_other": -0.2275656845772518
+    },
+    "gww02_s0": {
+      "pooled_nse": 0.19984628554513562,
+      "pooled_kge": -0.29997468266536265,
+      "pooled_kge_abs": 0.2148275206891075,
+      "rmse": 2.306688339946217,
+      "per_well_median_nse": 0.24812430406776065,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.18895440527529117,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5158920030680763,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.14733813199591828,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6782776488518579,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.14895393200491824,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7217675260844555,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7875503072936156,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7875503072936156,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10363598104599225,
+      "read_May": 0.10440443655917309,
+      "read_Aug": 0.15358614335339948,
+      "read_Nov": 0.11023213133350418,
+      "read_other": -0.2569544341078871
+    },
+    "gww02_s1": {
+      "pooled_nse": 0.19625473144263705,
+      "pooled_kge": -0.12009546479926847,
+      "pooled_kge_abs": 0.20499602187849308,
+      "rmse": 2.3118594215199484,
+      "per_well_median_nse": 0.2429954075101538,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.18345499885192362,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.49450222082822737,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1572709007592642,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6680530494344843,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.15957343230890952,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.721797909797586,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7957875435751617,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7957875435751617,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.09723370934742459,
+      "read_May": 0.10817533591472528,
+      "read_Aug": 0.1491385975485331,
+      "read_Nov": 0.1019604901637764,
+      "read_other": -0.23673369874071315
+    },
+    "gww02_s2": {
+      "pooled_nse": 0.20083639987469826,
+      "pooled_kge": -0.019159155032978825,
+      "pooled_kge_abs": 0.21510771471000967,
+      "rmse": 2.3052607441616617,
+      "per_well_median_nse": 0.26141317974542155,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.18842624362904647,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5081345259274506,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.14430935788379828,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6695394251515107,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.14489848118335336,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7091397751082155,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8029714513373443,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8029714513373443,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10659220345480791,
+      "read_May": 0.11644648685279435,
+      "read_Aug": 0.15019936141358636,
+      "read_Nov": 0.1043495955390994,
+      "read_other": -0.23333900896361426
+    },
+    "gww02_s3": {
+      "pooled_nse": 0.19513885636629413,
+      "pooled_kge": -0.15261757139639598,
+      "pooled_kge_abs": 0.2081184289894431,
+      "rmse": 2.313463693194342,
+      "per_well_median_nse": 0.24287164262964644,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.16981639379604585,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.4923547951492746,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.13424122497203572,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.632764826549268,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.13819331916474986,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.715161558034517,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7844655050999483,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7844655050999483,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.09720986520385455,
+      "read_May": 0.10295306478480526,
+      "read_Aug": 0.14783565980388758,
+      "read_Nov": 0.10491708779689912,
+      "read_other": -0.27638069913629226
+    },
+    "gww02_s4": {
+      "pooled_nse": 0.20509934894536308,
+      "pooled_kge": -0.20720745551850595,
+      "pooled_kge_abs": 0.22773800212958728,
+      "rmse": 2.2991040889748753,
+      "per_well_median_nse": 0.24812081020144827,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.19971471994753198,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5278531358941294,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1550683394503597,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6948041383304757,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.1585744592582209,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7355011291571316,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.828048768332984,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.828048768332984,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10776131319007287,
+      "read_May": 0.11468267645480168,
+      "read_Aug": 0.14936679269467634,
+      "read_Nov": 0.12155487115656738,
+      "read_other": -0.1675654386759189
+    },
+    "gww08_ens": {
+      "pooled_nse": 0.18530979134337977,
+      "pooled_kge": -0.12297360558652115,
+      "pooled_kge_abs": 0.175123886157163,
+      "rmse": 2.327546981038567,
+      "per_well_median_nse": 0.23080136352709923,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.16000788633449992,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.4662569890245307,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.12334026960875144,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6067117206021471,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.12560632861075605,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.6565321278661884,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7176519346834642,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7176519346834642,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.08685645057936286,
+      "read_May": 0.084845316758825,
+      "read_Aug": 0.15001178254599967,
+      "read_Nov": 0.0851464850825503,
+      "read_other": -0.3152650559348842
+    },
+    "gww08_s0": {
+      "pooled_nse": 0.17927696446963637,
+      "pooled_kge": -0.2587704249798435,
+      "pooled_kge_abs": 0.16949607269684475,
+      "rmse": 2.3361488942315987,
+      "per_well_median_nse": 0.20748339313936437,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.1576766874004456,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.44882102955410375,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1166483203689096,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6055525696935817,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.11830984857254478,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.6361527717309365,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.6922253303343897,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.6922253303343897,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.07787082644917309,
+      "read_May": 0.07838931078990174,
+      "read_Aug": 0.15245481136185668,
+      "read_Nov": 0.07257404280948432,
+      "read_other": -0.36547890825736085
+    },
+    "gww08_s1": {
+      "pooled_nse": 0.17804467829058657,
+      "pooled_kge": -0.006236539169093724,
+      "pooled_kge_abs": 0.16969907854615984,
+      "rmse": 2.3379020582560326,
+      "per_well_median_nse": 0.2175421221002264,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.15634757392133047,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.446078636323729,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.12311759502161901,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.5940112881903825,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.13077139009794614,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.6474455744157108,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7186114768091125,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7186114768091125,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.08408820119795324,
+      "read_May": 0.07778144393304409,
+      "read_Aug": 0.13860235128933351,
+      "read_Nov": 0.07304126087617269,
+      "read_other": -0.3041377300832693
+    },
+    "gww08_s2": {
+      "pooled_nse": 0.17601449413113124,
+      "pooled_kge": -0.05589374133857472,
+      "pooled_kge_abs": 0.17124288883216776,
+      "rmse": 2.3407875219757575,
+      "per_well_median_nse": 0.2141965703617149,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.15365854908680388,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.4403523954988845,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.11483310836112226,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.5750080485331013,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.11690349905684871,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.6148167757603107,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.6932402203090724,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.6932402203090724,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.07562779178105206,
+      "read_May": 0.08070081725466183,
+      "read_Aug": 0.1457131310814248,
+      "read_Nov": 0.06548780175569346,
+      "read_other": -0.3547323412446821
+    },
+    "gww08_s3": {
+      "pooled_nse": 0.17844403259334074,
+      "pooled_kge": -0.1502738113082791,
+      "pooled_kge_abs": 0.16734870205072372,
+      "rmse": 2.337334044000897,
+      "per_well_median_nse": 0.2141247625190812,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.14613918701456452,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.4547804128339522,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.11733125382622722,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.5667862215905178,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.11869319596854533,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.6502447744838253,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7055969001802311,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7055969001802311,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.07738577745833397,
+      "read_May": 0.07670455385318864,
+      "read_Aug": 0.14856495666672076,
+      "read_Nov": 0.07456096328017847,
+      "read_other": -0.3532252685773618
+    },
+    "gww08_s4": {
+      "pooled_nse": 0.18736770277225867,
+      "pooled_kge": -0.16777818658640298,
+      "pooled_kge_abs": 0.19689680048155644,
+      "rmse": 2.324605424771205,
+      "per_well_median_nse": 0.20775174908608696,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.17041914107812084,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.48666244566148287,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.13036862684011596,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6476801353246615,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.13197169392142405,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.6780146877595512,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.7554779153335601,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.7554779153335601,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.08947141916981127,
+      "read_May": 0.07917071677303233,
+      "read_Aug": 0.13881740383545094,
+      "read_Nov": 0.10510547340810517,
+      "read_other": -0.23495143080771852
+    },
+    "lstm_stored": {
+      "pooled_nse": 0.18530616977978576,
+      "pooled_kge": 0.23388548843817358,
+      "pooled_kge_abs": 0.23423620084350127,
+      "rmse": 2.3275521543854127,
+      "per_well_median_nse": 0.19452052026536626,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.1828845425997513,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.4948370643241724,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1725835638781842,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6573389673243355,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.17705252823584738,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7301948110548943,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8649995397748468,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8649995397748468,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.07158694823613654,
+      "read_May": 0.11260273118878072,
+      "read_Aug": 0.14122553055341203,
+      "read_Nov": 0.07197388526592052,
+      "read_other": 0.0061503356916382534
+    },
+    "pinn_pdeonly_ens": {
+      "pooled_nse": 0.21028699297100506,
+      "pooled_kge": -0.10123223740171206,
+      "pooled_kge_abs": 0.26993512779847173,
+      "rmse": 2.291589655199996,
+      "per_well_median_nse": 0.26599071091004134,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.22207192038377888,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5408270738008858,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1866490592565201,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7115745015551369,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.19218346032654898,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7792046991714291,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8544792618558372,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8544792618558372,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.11365700799400347,
+      "read_May": 0.1279314941657096,
+      "read_Aug": 0.14793430722485823,
+      "read_Nov": 0.12726189165745805,
+      "read_other": -0.12081804536850349
+    },
+    "pinn_pdeonly_s0": {
+      "pooled_nse": 0.20704025101857026,
+      "pooled_kge": -0.12804078936719354,
+      "pooled_kge_abs": 0.2714386113195443,
+      "rmse": 2.296295522187803,
+      "per_well_median_nse": 0.26475082848860565,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.22206949976660595,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5338209186758835,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.17996266828260543,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7099326215430486,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.18842777761636276,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7725601273414304,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8506466023228401,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8506466023228401,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10883293885512435,
+      "read_May": 0.11817599723330352,
+      "read_Aug": 0.1476276080217812,
+      "read_Nov": 0.1252640063262317,
+      "read_other": -0.1100045730519501
+    },
+    "pinn_pdeonly_s1": {
+      "pooled_nse": 0.2055021268202979,
+      "pooled_kge": -0.08777346009307863,
+      "pooled_kge_abs": 0.2682417105851509,
+      "rmse": 2.2985215346689754,
+      "per_well_median_nse": 0.25991142094099295,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.226662904792996,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5254219388665423,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.2031580042104415,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7106017261917108,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.20865043409443285,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7836674822021737,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8502831146299608,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8502831146299608,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10506242422083278,
+      "read_May": 0.12637499015162257,
+      "read_Aug": 0.14630489556315207,
+      "read_Nov": 0.11840058570812728,
+      "read_other": -0.12646420647544443
+    },
+    "pinn_pdeonly_s2": {
+      "pooled_nse": 0.2094013743532973,
+      "pooled_kge": -0.020922100528098175,
+      "pooled_kge_abs": 0.2739401058716976,
+      "rmse": 2.292874239459247,
+      "per_well_median_nse": 0.2634761151864855,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.22171254565552068,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5354638812292437,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.17964290335559796,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7091098504278837,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.18485236386729087,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7690818020209705,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8608608492230965,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8608608492230965,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.11467907226657015,
+      "read_May": 0.13477020910885262,
+      "read_Aug": 0.14478783399074935,
+      "read_Nov": 0.12001903393462876,
+      "read_other": -0.11852221172335109
+    },
+    "pinn_pdeonly_s3": {
+      "pooled_nse": 0.19995988039151436,
+      "pooled_kge": -0.1511745356027212,
+      "pooled_kge_abs": 0.2561032821531046,
+      "rmse": 2.306524598153029,
+      "per_well_median_nse": 0.23257072622744124,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.19841628325066474,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5094824646348024,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.16649684498076778,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.6683834100114922,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.17102983259128124,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.745467676451036,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8260958355827908,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8260958355827908,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.10448645956089941,
+      "read_May": 0.1114165214071251,
+      "read_Aug": 0.13831477169696194,
+      "read_Nov": 0.11990595821609029,
+      "read_other": -0.21231163245660856
+    },
+    "pinn_pdeonly_s4": {
+      "pooled_nse": 0.21135476399993858,
+      "pooled_kge": -0.12170850647418896,
+      "pooled_kge_abs": 0.2797748717463726,
+      "rmse": 2.2900399018763467,
+      "per_well_median_nse": 0.2689095022766842,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.22909362488652174,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.5550367391179248,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.1923602239065575,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7228211426473137,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.19945959308723848,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.7842560549449153,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.865700379408902,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.865700379408902,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.11421429709991826,
+      "read_May": 0.12878741687381412,
+      "read_Aug": 0.14689247879729594,
+      "read_Nov": 0.12983189889736102,
+      "read_other": -0.08123439190891335
+    },
+    "trees_ens": {
+      "pooled_nse": 0.2253739485494729,
+      "pooled_kge": -0.016593204729783206,
+      "pooled_kge_abs": 0.29721058285683066,
+      "rmse": 2.2695944293186114,
+      "per_well_median_nse": 0.2755482617661059,
+      "n_points": 6351,
+      "n_wells": 251,
+      "agg_district_min1": 0.2823645572859552,
+      "agg_district_min1_cells": 566,
+      "agg_district_min3": 0.6137601848938892,
+      "agg_district_min3_cells": 464,
+      "agg_basin_min1": 0.2911392417807096,
+      "agg_basin_min1_cells": 187,
+      "agg_basin_min3": 0.7443930819744454,
+      "agg_basin_min3_cells": 160,
+      "agg_mascon_min1": 0.29333681883526785,
+      "agg_mascon_min1_cells": 193,
+      "agg_mascon_min3": 0.8246732867276887,
+      "agg_mascon_min3_cells": 191,
+      "agg_state_min1": 0.8499434732490541,
+      "agg_state_min1_cells": 33,
+      "agg_state_min3": 0.8499434732490541,
+      "agg_state_min3_cells": 33,
+      "read_Jan": 0.14692406648027623,
+      "read_May": 0.14698111636713684,
+      "read_Aug": 0.16504476465528073,
+      "read_Nov": 0.11592346907362283,
+      "read_other": -0.001986426218003823
+    }
+  },
+  "seed_summary": {
+    "gww005": {
+      "n_seeds": 5,
+      "pooled_nse": {
+        "mean": 0.20640076680810987,
+        "std": 0.005782641685077116
+      },
+      "pooled_kge": {
+        "mean": -0.12222263159654578,
+        "std": 0.059620765650411946
+      },
+      "pooled_kge_abs": {
+        "mean": 0.24819326040372675,
+        "std": 0.012246999191098725
+      },
+      "rmse": {
+        "mean": 2.2972090757981376,
+        "std": 0.008365746807685065
+      },
+      "per_well_median_nse": {
+        "mean": 0.25984290188398523,
+        "std": 0.01067139978908207
+      },
+      "agg_district_min1": {
+        "mean": 0.2058190945909002,
+        "std": 0.013974463592644613
+      },
+      "agg_district_min3": {
+        "mean": 0.5265687745211016,
+        "std": 0.02111554355307576
+      },
+      "agg_basin_min1": {
+        "mean": 0.1690590243678589,
+        "std": 0.016109877713460518
+      },
+      "agg_basin_min3": {
+        "mean": 0.6999804415565827,
+        "std": 0.023812730198324736
+      },
+      "agg_mascon_min1": {
+        "mean": 0.17170608543960814,
+        "std": 0.016632872136546326
+      },
+      "agg_mascon_min3": {
+        "mean": 0.7567997219689337,
+        "std": 0.01745296237899795
+      },
+      "agg_state_min1": {
+        "mean": 0.8398031458027434,
+        "std": 0.022649431521820924
+      },
+      "agg_state_min3": {
+        "mean": 0.8398031458027434,
+        "std": 0.022649431521820924
+      },
+      "read_Jan": {
+        "mean": 0.10930373916535585,
+        "std": 0.006832049691411453
+      },
+      "read_May": {
+        "mean": 0.12235588793543375,
+        "std": 0.010584339768607403
+      },
+      "read_Aug": {
+        "mean": 0.14814122801301485,
+        "std": 0.005008088219034215
+      },
+      "read_Nov": {
+        "mean": 0.12150838630873798,
+        "std": 0.006793323222844547
+      },
+      "read_other": {
+        "mean": -0.1736838583113979,
+        "std": 0.05575412010075618
+      }
+    },
+    "gww02": {
+      "n_seeds": 5,
+      "pooled_nse": {
+        "mean": 0.19943512443482564,
+        "std": 0.0039619718740874586
+      },
+      "pooled_kge": {
+        "mean": -0.15981086588250237,
+        "std": 0.10404841730887465
+      },
+      "pooled_kge_abs": {
+        "mean": 0.21415753767932816,
+        "std": 0.008749070434122921
+      },
+      "rmse": {
+        "mean": 2.3072752575594087,
+        "std": 0.005711436495665206
+      },
+      "per_well_median_nse": {
+        "mean": 0.24870506883088614,
+        "std": 0.007563131337532616
+      },
+      "agg_district_min1": {
+        "mean": 0.18607335229996783,
+        "std": 0.010852049918404922
+      },
+      "agg_district_min3": {
+        "mean": 0.5077473361734317,
+        "std": 0.014858432764151733
+      },
+      "agg_basin_min1": {
+        "mean": 0.14764559101227523,
+        "std": 0.009201165599743037
+      },
+      "agg_basin_min3": {
+        "mean": 0.6686878176635194,
+        "std": 0.02272452707985855
+      },
+      "agg_mascon_min1": {
+        "mean": 0.15003872478403038,
+        "std": 0.00910606836856704
+      },
+      "agg_mascon_min3": {
+        "mean": 0.720673579636381,
+        "std": 0.009819980791303888
+      },
+      "agg_state_min1": {
+        "mean": 0.7997647151278107,
+        "std": 0.017387828376528948
+      },
+      "agg_state_min3": {
+        "mean": 0.7997647151278107,
+        "std": 0.017387828376528948
+      },
+      "read_Jan": {
+        "mean": 0.10248661444843044,
+        "std": 0.005035783108670093
+      },
+      "read_May": {
+        "mean": 0.10933240011325993,
+        "std": 0.006032313582931709
+      },
+      "read_Aug": {
+        "mean": 0.15002531096281657,
+        "std": 0.002163579213917378
+      },
+      "read_Nov": {
+        "mean": 0.10860283519796929,
+        "std": 0.007845466372747273
+      },
+      "read_other": {
+        "mean": -0.23419465592488514,
+        "std": 0.041061847273737705
+      }
+    },
+    "gww08": {
+      "n_seeds": 5,
+      "pooled_nse": {
+        "mean": 0.17982957445139072,
+        "std": 0.004381471635452499
+      },
+      "pooled_kge": {
+        "mean": -0.1277905406764388,
+        "std": 0.09900096516364786
+      },
+      "pooled_kge_abs": {
+        "mean": 0.1749367085214905,
+        "std": 0.012354159936303651
+      },
+      "rmse": {
+        "mean": 2.335355588647098,
+        "std": 0.006247000277176265
+      },
+      "per_well_median_nse": {
+        "mean": 0.21221971944129478,
+        "std": 0.004423252329648508
+      },
+      "agg_district_min1": {
+        "mean": 0.15684822770025306,
+        "std": 0.008802901391808424
+      },
+      "agg_district_min3": {
+        "mean": 0.45533898397443046,
+        "std": 0.018264082623772063
+      },
+      "agg_basin_min1": {
+        "mean": 0.12045978088359881,
+        "std": 0.006348692004286791
+      },
+      "agg_basin_min3": {
+        "mean": 0.597807652666449,
+        "std": 0.031795486252462514
+      },
+      "agg_mascon_min1": {
+        "mean": 0.12332992552346181,
+        "std": 0.007383341837316517
+      },
+      "agg_mascon_min3": {
+        "mean": 0.6453349168300669,
+        "std": 0.022979326190092034
+      },
+      "agg_state_min1": {
+        "mean": 0.7130303685932732,
+        "std": 0.026041788686156468
+      },
+      "agg_state_min3": {
+        "mean": 0.7130303685932732,
+        "std": 0.026041788686156468
+      },
+      "read_Jan": {
+        "mean": 0.08088880321126472,
+        "std": 0.005765306986626426
+      },
+      "read_May": {
+        "mean": 0.07854936852076573,
+        "std": 0.0015027868372229504
+      },
+      "read_Aug": {
+        "mean": 0.14483053084695735,
+        "std": 0.006078702365751729
+      },
+      "read_Nov": {
+        "mean": 0.07815390842592682,
+        "std": 0.015467711799553877
+      },
+      "read_other": {
+        "mean": -0.3225051357940785,
+        "std": 0.054387676220095944
+      }
+    },
+    "pinn_pdeonly": {
+      "n_seeds": 5,
+      "pooled_nse": {
+        "mean": 0.20665167931672368,
+        "std": 0.004356961673477161
+      },
+      "pooled_kge": {
+        "mean": -0.1019238784130561,
+        "std": 0.05064749287494899
+      },
+      "pooled_kge_abs": {
+        "mean": 0.269899716335174,
+        "std": 0.008793495024482251
+      },
+      "rmse": {
+        "mean": 2.29685115926908,
+        "std": 0.006302448429540448
+      },
+      "per_well_median_nse": {
+        "mean": 0.25792371862404184,
+        "std": 0.014533161761253344
+      },
+      "agg_district_min1": {
+        "mean": 0.21959097167046182,
+        "std": 0.012240550065328284
+      },
+      "agg_district_min3": {
+        "mean": 0.5318451885048794,
+        "std": 0.01655442555168512
+      },
+      "agg_basin_min1": {
+        "mean": 0.18432412894719402,
+        "std": 0.013946701629912697
+      },
+      "agg_basin_min3": {
+        "mean": 0.7041697501642898,
+        "std": 0.020781735826485553
+      },
+      "agg_mascon_min1": {
+        "mean": 0.19048400025132123,
+        "std": 0.014361307431460725
+      },
+      "agg_mascon_min3": {
+        "mean": 0.7710066285921051,
+        "std": 0.015765475769629125
+      },
+      "agg_state_min1": {
+        "mean": 0.8507173562335181,
+        "std": 0.015279023893430213
+      },
+      "agg_state_min3": {
+        "mean": 0.8507173562335181,
+        "std": 0.015279023893430213
+      },
+      "read_Jan": {
+        "mean": 0.10945503840066899,
+        "std": 0.004855664631719663
+      },
+      "read_May": {
+        "mean": 0.12390502695494358,
+        "std": 0.009175717752848943
+      },
+      "read_Aug": {
+        "mean": 0.1447855176139881,
+        "std": 0.0037648316946031395
+      },
+      "read_Nov": {
+        "mean": 0.1226842966164878,
+        "std": 0.004767496437568981
+      },
+      "read_other": {
+        "mean": -0.12970740312325352,
+        "std": 0.04923646987729352
+      }
+    }
+  },
+  "protocol": "251 test wells, target dh_m; see module docstring for definitions; aggregate rule min1 = plan reference, min3 = >=3 wells per cell",
+  "bootstrap_vs_trees_ens": {
+    "gww005_ens": {
+      "diff_mean": -0.01394009651817081,
+      "ci95": [
+        -0.03482180364097694,
+        0.012085585076066377
+      ],
+      "prob_a_better": 0.128
+    },
+    "gww005_s0": {
+      "diff_mean": -0.018156384234899264,
+      "ci95": [
+        -0.036818283000619845,
+        0.0041250966963624555
+      ],
+      "prob_a_better": 0.05
+    },
+    "gww005_s1": {
+      "diff_mean": -0.020156084066755446,
+      "ci95": [
+        -0.040998486932196106,
+        0.0058102856853439345
+      ],
+      "prob_a_better": 0.058
+    },
+    "gww005_s2": {
+      "diff_mean": -0.013161770328688191,
+      "ci95": [
+        -0.033369796664361726,
+        0.013629031041106824
+      ],
+      "prob_a_better": 0.136
+    },
+    "gww005_s3": {
+      "diff_mean": -0.025769613213914907,
+      "ci95": [
+        -0.048432968436227616,
+        0.0025139467734111897
+      ],
+      "prob_a_better": 0.037
+    },
+    "gww005_s4": {
+      "diff_mean": -0.011399713929580562,
+      "ci95": [
+        -0.030341175244431275,
+        0.012940947791085258
+      ],
+      "prob_a_better": 0.157
+    },
+    "gww02_ens": {
+      "diff_mean": -0.020808418896671007,
+      "ci95": [
+        -0.044627631282186504,
+        0.008593086108690081
+      ],
+      "prob_a_better": 0.063
+    },
+    "gww02_s0": {
+      "diff_mean": -0.02455780967069698,
+      "ci95": [
+        -0.04668083432916751,
+        0.0015217342899471532
+      ],
+      "prob_a_better": 0.033
+    },
+    "gww02_s1": {
+      "diff_mean": -0.027726299062470174,
+      "ci95": [
+        -0.05021391617879634,
+        7.882187274224186e-06
+      ],
+      "prob_a_better": 0.026
+    },
+    "gww02_s2": {
+      "diff_mean": -0.023237585766015093,
+      "ci95": [
+        -0.04693686555008257,
+        0.0058234604450577935
+      ],
+      "prob_a_better": 0.052
+    },
+    "gww02_s3": {
+      "diff_mean": -0.028867927678721643,
+      "ci95": [
+        -0.055495127155390546,
+        0.002791610895407211
+      ],
+      "prob_a_better": 0.033
+    },
+    "gww02_s4": {
+      "diff_mean": -0.01903848164245999,
+      "ci95": [
+        -0.041176297772177475,
+        0.00746961049537324
+      ],
+      "prob_a_better": 0.067
+    },
+    "gww08_ens": {
+      "diff_mean": -0.03894450884360621,
+      "ci95": [
+        -0.06471223048167593,
+        -0.008559444009573881
+      ],
+      "prob_a_better": 0.011
+    },
+    "gww08_s0": {
+      "diff_mean": -0.045321013450026384,
+      "ci95": [
+        -0.06917134799986367,
+        -0.017195942860244284
+      ],
+      "prob_a_better": 0.001
+    },
+    "gww08_s1": {
+      "diff_mean": -0.04630949241410851,
+      "ci95": [
+        -0.07134747434738993,
+        -0.015554271725040623
+      ],
+      "prob_a_better": 0.003
+    },
+    "gww08_s2": {
+      "diff_mean": -0.048337212556488623,
+      "ci95": [
+        -0.07363051165202403,
+        -0.016815293245924377
+      ],
+      "prob_a_better": 0.002
+    },
+    "gww08_s3": {
+      "diff_mean": -0.04594624474536519,
+      "ci95": [
+        -0.07358523937575158,
+        -0.014552780059096326
+      ],
+      "prob_a_better": 0.005
+    },
+    "gww08_s4": {
+      "diff_mean": -0.03709941342248972,
+      "ci95": [
+        -0.0605689953777426,
+        -0.00969273680973058
+      ],
+      "prob_a_better": 0.009
+    },
+    "lstm_stored": {
+      "diff_mean": -0.03891189855800431,
+      "ci95": [
+        -0.05954262788194237,
+        -0.014531965150613056
+      ],
+      "prob_a_better": 0.002
+    },
+    "pinn_pdeonly_ens": {
+      "diff_mean": -0.013949151993443576,
+      "ci95": [
+        -0.03200654477032109,
+        0.00837590640976556
+      ],
+      "prob_a_better": 0.112
+    },
+    "pinn_pdeonly_s0": {
+      "diff_mean": -0.017505927108973866,
+      "ci95": [
+        -0.03421428376444634,
+        0.0026835608003927774
+      ],
+      "prob_a_better": 0.046
+    },
+    "pinn_pdeonly_s1": {
+      "diff_mean": -0.018442855352407597,
+      "ci95": [
+        -0.03756879616017785,
+        0.004821762577731366
+      ],
+      "prob_a_better": 0.054
+    },
+    "pinn_pdeonly_s2": {
+      "diff_mean": -0.014817464508653533,
+      "ci95": [
+        -0.03252022458825489,
+        0.007483909760705822
+      ],
+      "prob_a_better": 0.096
+    },
+    "pinn_pdeonly_s3": {
+      "diff_mean": -0.02463084995728962,
+      "ci95": [
+        -0.044622206657496756,
+        -0.0013502146529167504
+      ],
+      "prob_a_better": 0.017
+    },
+    "pinn_pdeonly_s4": {
+      "diff_mean": -0.013095466374875969,
+      "ci95": [
+        -0.029409614421661817,
+        0.007065085327859779
+      ],
+      "prob_a_better": 0.096
+    }
+  },
+  "mascon_assignment": {
+    "rule": "0.5-degree GRACE cell containing the well -> mascon id from grace_karnataka.nc; only mascons 2,3,5,6,8,9 scored",
+    "wells_per_mascon": {
+      "M6": 98,
+      "M3": 40,
+      "M5": 36,
+      "M2": 35,
+      "M9": 26,
+      "M8": 16
+    }
+  }
+}

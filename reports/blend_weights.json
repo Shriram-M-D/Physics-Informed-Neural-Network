@@ -1,0 +1,302 @@
+{
+  "s0": {
+    "avg": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intercept": 0.0,
+      "alpha": null
+    },
+    "ridge": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.588809505593485,
+        0.46583747363895744,
+        0.03215667247948137,
+        -0.013743337274958231
+      ],
+      "intercept": -0.014653582514622121,
+      "alpha": 100
+    },
+    "nnls": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.6029383961203613,
+        0.4596838719430252,
+        0.010607866587162255,
+        0.0
+      ],
+      "intercept": -0.013003637823654046,
+      "alpha": 0.1
+    }
+  },
+  "s1": {
+    "avg": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intercept": 0.0,
+      "alpha": null
+    },
+    "ridge": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.46304492409450476,
+        0.5809867059466555,
+        0.036722414427115456,
+        -0.0164348296043745
+      ],
+      "intercept": 0.001245698415783536,
+      "alpha": 100
+    },
+    "nnls": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.4635971887373229,
+        0.5829610535127775,
+        0.016301081561333097,
+        0.0
+      ],
+      "intercept": 0.0012756086666868838,
+      "alpha": 0.1
+    }
+  },
+  "s2": {
+    "avg": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intercept": 0.0,
+      "alpha": null
+    },
+    "ridge": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.582187955788174,
+        0.44855163536371734,
+        0.006244772217997832,
+        0.03125910509290369
+      ],
+      "intercept": -0.006876152505798316,
+      "alpha": 100
+    },
+    "nnls": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.5969241901212644,
+        0.4538252632370434,
+        0.0,
+        0.021653551659686965
+      ],
+      "intercept": -0.007706764644691139,
+      "alpha": 0.1
+    }
+  },
+  "s3": {
+    "avg": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intercept": 0.0,
+      "alpha": null
+    },
+    "ridge": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.4676445750749802,
+        0.6030660522730136,
+        -0.1508104280311779,
+        0.0730404943368827
+      ],
+      "intercept": -0.0001175279425317255,
+      "alpha": 100
+    },
+    "nnls": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.4574334317018907,
+        0.5334898708869076,
+        0.0,
+        0.06353148059319705
+      ],
+      "intercept": -0.006313808666793375,
+      "alpha": 100
+    }
+  },
+  "s4": {
+    "avg": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intercept": 0.0,
+      "alpha": null
+    },
+    "ridge": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.46396885409350125,
+        0.5285184757835245,
+        0.07254178753572539,
+        -0.021796310898706525
+      ],
+      "intercept": 0.015697295427661795,
+      "alpha": 100
+    },
+    "nnls": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.4593730895834522,
+        0.5164856874011459,
+        0.06559676756057727,
+        0.0
+      ],
+      "intercept": 0.016028619815005085,
+      "alpha": 100
+    }
+  },
+  "ens": {
+    "avg": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intercept": 0.0,
+      "alpha": null
+    },
+    "ridge": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.5128420706369763,
+        0.5962895373868446,
+        -0.046911776623961544,
+        -0.014230274620288388
+      ],
+      "intercept": -0.0005659563473752183,
+      "alpha": 100
+    },
+    "nnls": {
+      "members": [
+        "pinn_pdeonly",
+        "trees",
+        "lstm",
+        "basin_month"
+      ],
+      "w": [
+        0.5024559944812947,
+        0.5622433881573115,
+        0.0,
+        0.0
+      ],
+      "intercept": -0.002626586141890791,
+      "alpha": 10
+    }
+  }
+}

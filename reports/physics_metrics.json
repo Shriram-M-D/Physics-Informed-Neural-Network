@@ -1,0 +1,26 @@
+{
+  "run": "20261201-013717_r6_final_s2",
+  "metrics": {
+    "P1_pde_rmse_nd": 0.7073487639427185,
+    "P2_storage_flux_rms_nd": 2.4576196670532227,
+    "P2_physical_RminusP_explains_frac": 0.38140881061553955,
+    "P2_discrepancy_E_rms_nd": 1.2302385568618774,
+    "P6_sy_min": 0.007625111378729343,
+    "P6_sy_mean": 0.014101766049861908,
+    "P6_sy_max": 0.021671198308467865,
+    "P6_sy_spatial_std": 0.003438309533521533,
+    "P3_eta_storage_amplification": 3.7640607357025146,
+    "P3_corr_storage_vs_gws": 0.6162096164377932,
+    "P3_amplitude_ratio_std_storage_over_std_gws": 0.7647454738616943,
+    "P3_rmse_gws_mm": 76.8458251953125,
+    "P3_rmse_over_gws_sigma": 2.0148966312408447,
+    "P8_dstorage_corr_vs_dgws": 0.39231186963797365,
+    "P8_dstorage_nse_vs_dgws": 0.1435742974281311,
+    "P4_annual_balance_rel_err_mean": 0.6010669735854295,
+    "P5_recharge_monsoon_mm_day": 0.24351741094142199,
+    "P5_recharge_dry_mm_day": 0.035559961397666484,
+    "P5_monsoon_over_dry_ratio": 6.848078607796298,
+    "P7_temporal_anomaly_nse_pooled": 0.20835234320979246,
+    "P7_temporal_anomaly_nse_median": 0.2725755825027344
+  }
+}
