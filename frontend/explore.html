@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Explore predictions: well, region, state</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#161614;--mute:#5d5d56;--rule:#d4d1c6;--soft:#f0eee6;--a:#1d5fa8}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Charter,'Iowan Old Style','Palatino Linotype',Georgia,serif;line-height:1.55}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+header{border-bottom:1px solid var(--rule);padding:2rem 0 1rem}
+header h1{font-size:1.9rem;line-height:1.2;margin:0 0 .4rem;font-weight:600}
+header p{margin:.2rem 0;color:var(--mute);font-size:.85rem}
+header a{color:var(--a)}
+nav.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5;font:.8rem -apple-system,'Helvetica Neue',Arial,sans-serif}
+nav.top .wrap{display:flex;gap:1.6rem;padding-top:.55rem;padding-bottom:.55rem}
+nav.top a{color:var(--mute);text-decoration:none}nav.top a:hover{color:var(--ink)}
+section{padding:1.6rem 0 1rem;border-bottom:1px solid var(--rule)}
+h2{font-size:1.45rem;margin:0 0 .3rem;font-weight:600}
+h2 .no{color:var(--mute);font-weight:400;margin-right:.5rem}
+p{margin:.5rem 0}.lede{max-width:46rem}
+.ui{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin:1rem 0;font:.8rem -apple-system,'Helvetica Neue',Arial,sans-serif}
+select,button{font:inherit;font-size:.8rem;padding:.35rem .6rem;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px}
+button{cursor:pointer}button:hover,button.on{background:var(--ink);color:var(--bg)}
+select{max-width:100%}
+label{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;font:.78rem -apple-system,'Helvetica Neue',Arial,sans-serif;margin:.4rem 0}
+.legend label{display:flex;align-items:center;gap:.4rem}
+.sw{display:inline-block;width:1.6rem;height:0;border-top:3px solid}
+svg{width:100%;height:auto;display:block;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}
+.grid{stroke:var(--rule);stroke-width:1}.zero{stroke:var(--ink);stroke-width:1}
+.tick{fill:var(--mute);font-size:15px}.axl{fill:var(--mute);font-size:15px}
+table{border-collapse:collapse;width:100%;font:.78rem/1.4 -apple-system,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;margin:.8rem 0}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:.35rem .6rem .35rem 0;font-weight:600}
+td{border-bottom:1px solid var(--rule);padding:.35rem .6rem .35rem 0}
+th.n,td.n{text-align:right;padding-right:0;padding-left:1rem}
+tr.em td{font-weight:600}
+.note{border-left:3px solid #9a4b2b;padding:.1rem 0 .1rem .9rem;margin:1rem 0;max-width:50rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem;align-items:start}
+.cap{font:.72rem/1.4 -apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--mute)}
+.kv{font:.8rem/1.5 -apple-system,'Helvetica Neue',Arial,sans-serif}.kv b{font-weight:600}
+code{font:.8em ui-monospace,Menlo,monospace;background:var(--soft);padding:.05em .3em}
+footer{padding:1.2rem 0 3rem;color:var(--mute);font-size:.7rem}
+section{scroll-margin-top:3rem}
+@media (max-width:1150px){.grid2{grid-template-columns:1fr}}
+@media (max-width:900px){html{font-size:17px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>Observed versus predicted groundwater change: well, region and state</h1>
+<p>All figures use the 251 wells held out from training (6,351 readings, 2013&ndash;2021). Target: groundwater level change in metres relative to each well's own 2013&ndash;2019 mean. Predictions are the saved outputs of each model, from the shared-protocol prediction file; nothing is refit here. The blend is the plain average of four members (R6 PDE-only, trees, LSTM, basin-month mean). <a href="index.html">Back to the report</a></p>
+</div></header>
+<nav class="top"><div class="wrap"><a href="#state">1 State</a><a href="#region">2 Region</a><a href="#well">3 Single well</a></div></nav>
+<div class="wrap">
+
+<section id="state">
+<h2><span class="no">1</span>State level</h2>
+<p class="lede" id="state-text"></p>
+<div class="legend" id="state-leg"></div>
+<div id="state-chart"></div>
+<div id="state-table"></div>
+<div class="note"><p><b>How to read this.</b> Averaging over many wells cancels most of the local noise, so every model, even the climatology, follows the statewide average well. The scores on single wells (section 3) are far lower. That gap is the main finding of the data analysis: the regional signal is predictable, the well-by-well signal is mostly not.</p></div>
+</section>
+
+<section id="region">
+<h2><span class="no">2</span>Regional level</h2>
+<p class="lede">Average of the test wells inside one river basin or district, month by month. Only wells in the held-out set are included, so some regions have few wells.</p>
+<div class="controls">
+<span><label><input type="radio" name="rtype" value="basin" checked> River basin</label> &nbsp; <label><input type="radio" name="rtype" value="district"> District</label></span>
+<select id="region-sel" aria-label="Region"></select>
+</div>
+<p id="region-text"></p>
+<div class="legend" id="region-leg"></div>
+<div id="region-chart"></div>
+<div id="region-table"></div>
+</section>
+
+<section id="well">
+<h2><span class="no">3</span>Single well</h2>
+<p class="lede">Pick any held-out well, or click a dot on the map. The map shows each well's skill (NSE of that well's own readings) for the chosen model. Skill varies a lot between wells; the best and worst cases are shown on purpose.</p>
+<div class="controls">
+<select id="well-sel" aria-label="Well" style="min-width:22rem"></select>
+<button id="b-best">Best well</button><button id="b-med">Median well</button><button id="b-worst">Worst well</button><button id="b-rand">Random well</button>
+</div>
+<div class="grid2">
+<div>
+<p class="kv" id="well-info"></p>
+<div class="legend" id="well-leg"></div>
+<div id="well-chart"></div>
+<div id="well-table"></div>
+</div>
+<div>
+<div class="controls" style="margin-top:0"><span>Colour map by:</span><select id="map-model"></select></div>
+<div id="map"></div>
+<div class="legend" id="map-leg"></div>
+<p class="cap">Each dot is one test well. Outline: Karnataka boundary. No basemap. Colour is the well's NSE for the chosen model.</p>
+</div>
+</div>
+<div class="note"><p><b>How to read NSE.</b> 1 is a perfect match; 0 means no better than predicting that well's own average; below 0 is worse. Median well NSE for R6 is 0.27, and 73 of the 251 wells are below zero for R6. The wells below zero have a median spread of 0.78 m in their own readings, against 2.01 m for the rest; the 25 worst all move less than 0.75 m, so any error looks huge against so little variation.</p></div>
+</section>
+
+<footer>Data: <code>frontend/data/explore_data.js</code>, built by <code>frontend/build_explore.py</code> from <code>backend/results/predictions_wells_v2.csv</code>. R6, tree, LSTM and blend curves are 5-seed ensembles. Scores match <code>reports/protocol_exp1_blend.json</code>; <code>backend/results/predictions_wells_v2.csv</code> is the source of every curve.</footer>
+</div>
+<script src="data/explore_data.js"></script>
+<script>
+(function(){
+const D=window.DATA, M=D.months, KEYS=Object.keys(D.models);
+const COL={obs:'#161614',r6:'#1d5fa8',r6g:'#7aa6d6',lstm:'#c2571a',xgboost_sim:'#3f7d3a',trees:'#7b4ea3',blend:'#a67c00',climatology_regional:'#8d8d85'};
+const DASH={r6g:'6 4',xgboost_sim:'2 4',trees:'7 3 2 3',climatology_regional:'8 4'};
+const LAB=Object.assign({obs:'Observed'},D.models);
+const DEFAULT_ON={obs:1,r6:1,lstm:1,blend:1,xgboost_sim:0,trees:0,r6g:0,climatology_regional:0};
+const $=id=>document.getElementById(id);
+const f2=x=>(x<0?'−':'')+Math.abs(x).toFixed(2), f3=x=>(x<0?'−':'')+Math.abs(x).toFixed(3);
+const tm=m=>{const [y,mo]=m.split('-').map(Number);return y+(mo-1)/12};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function chart(series,opts){
+  // series: [{k,vals}] over M; opts.ymin,ymax,step,yLabel
+  const W=920,H=430,L=64,R=20,T=14,B=48;
+  const x0=tm(M[0]),x1=tm(M[M.length-1]);
+  const X=v=>L+(tm(v)-x0)/(x1-x0)*(W-L-R);
+  let lo=Infinity,hi=-Infinity;
+  series.forEach(s=>s.vals.forEach(v=>{if(v!==null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));
+  const step=opts.step||1;
+  const ymin=Math.floor((lo-1e-9)/step)*step, ymax=Math.ceil((hi+1e-9)/step)*step;
+  const Y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label||'chart')}">`;
+  for(let t=ymin;t<=ymax+1e-9;t+=step){o+=`<line x1="${L}" x2="${W-R}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="${Math.abs(t)<1e-9?'zero':'grid'}"/><text x="${L-8}" y="${(Y(t)+5).toFixed(1)}" text-anchor="end" class="tick">${(+t.toFixed(2))}</text>`}
+  for(let y=Math.ceil(x0);y<=x1;y++){const xx=L+(y-x0)/(x1-x0)*(W-L-R);o+=`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${T}" y2="${H-B}" class="grid" stroke-dasharray="2 4"/><text x="${xx.toFixed(1)}" y="${H-B+22}" text-anchor="middle" class="tick">${y}</text>`}
+  o+=`<text x="16" y="${(T+H-B)/2}" class="axl" transform="rotate(-90 16 ${(T+H-B)/2})" text-anchor="middle">${esc(opts.yLabel||'')}</text>`;
+  // draw non-obs first, obs last
+  const order=series.filter(s=>s.k!=='obs').concat(series.filter(s=>s.k==='obs'));
+  order.forEach(s=>{
+    let d='',pen=false;
+    s.vals.forEach((v,i)=>{if(v===null){pen=false;return}d+=(pen?'L':'M')+X(M[i]).toFixed(1)+','+Y(v).toFixed(1);pen=true});
+    const w=s.k==='obs'?3.2:2.4;
+    o+=`<path d="${d}" fill="none" stroke="${COL[s.k]}" stroke-width="${w}" stroke-linejoin="round" ${DASH[s.k]?`stroke-dasharray="${DASH[s.k]}"`:''}/>`;
+    if(s.k==='obs'){s.vals.forEach((v,i)=>{if(v!==null)o+=`<circle cx="${X(M[i]).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" fill="${COL.obs}"><title>${M[i]}: observed ${v} m</title></circle>`})}
+  });
+  return o+'</svg>';
+}
+function legend(el,state,redraw){
+  el.innerHTML='';
+  ['obs'].concat(KEYS).forEach(k=>{
+    const l=document.createElement('label');
+    l.innerHTML=`<input type="checkbox" ${state[k]?'checked':''} ${k==='obs'?'disabled':''}><span class="sw" style="border-color:${COL[k]};${DASH[k]?'border-top-style:dashed':''}"></span>${esc(LAB[k])}`;
+    l.querySelector('input').onchange=e=>{state[k]=e.target.checked?1:0;redraw()};
+    el.appendChild(l);
+  });
+}
+function mkSeries(src,state){
+  return ['obs'].concat(KEYS).filter(k=>state[k]).map(k=>({k,vals:src[k==='obs'?'obs':k]}));
+}
+
+// ---------- state
+const sState=Object.assign({},DEFAULT_ON);
+function drawState(){
+  const s=D.state;
+  $('state-chart').innerHTML=chart(mkSeries(s,sState),{yLabel:'Monthly mean over all test wells (m)',step:0.5,label:'State-level monthly mean, observed and predicted'});
+}
+legend($('state-leg'),sState,drawState);drawState();
+function scoreTable(src,withWell){
+  let h='<table><thead><tr><th>Model</th>';
+  if(!withWell)h+='<th class="n">NSE of the monthly average</th><th class="n">Median NSE over wells</th><th class="n">Pooled NSE over readings</th>';
+  else h+='<th class="n">NSE for this well</th><th class="n">Rank among 251 wells</th>';
+  h+='</tr></thead><tbody>';
+  KEYS.forEach(k=>{
+    h+=`<tr${(k==='r6'||k==='blend')?' class="em"':''}><td>${esc(LAB[k])}</td>`;
+    if(!withWell)h+=`<td class="n">${f3(src['agg_nse_'+k])}</td><td class="n">${f3(src['med_nse_'+k])}</td><td class="n">${f3(src['pooled_nse_'+k])}</td>`;
+    else h+=`<td class="n">${f3(src['nse_'+k])}</td><td class="n">${src.rank[k]}</td>`;
+    h+='</tr>';
+  });
+  return h+'</tbody></table>';
+}
+$('state-text').innerHTML=`Mean over the ${D.state.n_wells} test wells for each month with data (${M.length} months, 2013&ndash;2021; ${Math.min(...D.state.nobs)} to ${Math.max(...D.state.nobs)} wells per month). The seasonal swing shows up in both the observations and the predictions. A few months have far fewer wells (2020-08 has 41), so those points are noisier.`;
+$('state-table').innerHTML=scoreTable(D.state,false)+'<p class="cap">The NSE of the monthly average is high for every model, including the climatology, because it is dominated by the seasonal cycle. The median and pooled columns are the per-well and per-reading scores quoted in the report.</p>';
+
+// ---------- region
+const sReg=Object.assign({},DEFAULT_ON);
+function regions(){return $('region-sel').dataset.type==='basin'?D.basin:D.district}
+function fillRegions(type){
+  const sel=$('region-sel');sel.dataset.type=type;sel.innerHTML='';
+  const src=type==='basin'?D.basin:D.district;
+  Object.entries(src).sort((a,b)=>b[1].n_wells-a[1].n_wells).forEach(([name,v])=>{
+    const o=document.createElement('option');o.value=name;o.textContent=`${name} (${v.n_wells} wells)`;sel.appendChild(o);
+  });
+  drawRegion();
+}
+function drawRegion(){
+  const name=$('region-sel').value, r=regions()[name];
+  if(!r)return;
+  $('region-text').innerHTML=`<b>${esc(name)}</b>: ${r.n_wells} test wells, ${r.n_rows} readings. ${r.n_wells<5?'Very few wells here, so treat this curve as anecdotal.':''}`;
+  $('region-chart').innerHTML=chart(mkSeries(r,sReg),{yLabel:'Monthly mean over region wells (m)',step:0.5,label:'Regional monthly mean'});
+  $('region-table').innerHTML=scoreTable(r,false);
+}
+legend($('region-leg'),sReg,drawRegion);
+document.querySelectorAll('input[name=rtype]').forEach(i=>i.onchange=e=>fillRegions(e.target.value));
+$('region-sel').onchange=drawRegion;
+fillRegions('basin');
+
+// ---------- single well
+const W=D.wells; // sorted by r6 nse desc
+const rank={};KEYS.forEach(k=>{const o=W.map((w,i)=>[w['nse_'+k],i]).sort((a,b)=>b[0]-a[0]);o.forEach((p,r)=>{(W[p[1]].rank=W[p[1]].rank||{})[k]=r+1})});
+const sW=Object.assign({},DEFAULT_ON);let cur=0;
+const sel=$('well-sel');
+W.forEach((w,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${w.name}, ${w.district}: R6 NSE ${f2(w.nse_r6)}`;sel.appendChild(o)});
+function drawWell(){
+  const w=W[cur];sel.value=cur;
+  $('well-info').innerHTML=`<b>${esc(w.name)}</b> &middot; ${esc(w.district)} district &middot; ${esc(w.basin)} basin &middot; ${w.lat.toFixed(3)}&deg;N, ${w.lon.toFixed(3)}&deg;E<br>${w.n} readings; spread of this well's own readings (standard deviation) ${w.std} m`;
+  $('well-chart').innerHTML=chart(mkSeries(w,sW),{yLabel:'Groundwater change vs well mean (m)',step:Math.max(0.5,Math.round(w.std*2)/4),label:'Observed and predicted series for one well'});
+  $('well-table').innerHTML=scoreTable(w,true);
+  drawMap();
+}
+legend($('well-leg'),sW,drawWell);
+sel.onchange=()=>{cur=+sel.value;drawWell()};
+const sorted=W.length;
+$('b-best').onclick=()=>{cur=0;drawWell()};
+$('b-med').onclick=()=>{cur=Math.floor(sorted/2);drawWell()};
+$('b-worst').onclick=()=>{cur=sorted-1;drawWell()};
+$('b-rand').onclick=()=>{cur=Math.floor(Math.random()*sorted);drawWell()};
+
+// ---------- map
+const mm=$('map-model');KEYS.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=LAB[k];mm.appendChild(o)});
+mm.onchange=drawMap;
+const BINS=[[-Infinity,0,'#b2182b','below 0'],[0,0.25,'#ef8a62','0 to 0.25'],[0.25,0.5,'#92c5de','0.25 to 0.5'],[0.5,Infinity,'#1f5fa6','above 0.5']];
+const binOf=v=>BINS.find(b=>v>=b[0]&&v<b[1]);
+function drawMap(){
+  const k=mm.value, cosl=Math.cos(15*Math.PI/180);
+  const lon0=73.5,lon1=78.7,lat0=11.4,lat1=18.6, Wd=420, Hd=Wd*((lat1-lat0)/((lon1-lon0)*cosl));
+  const X=lo=>(lo-lon0)/(lon1-lon0)*Wd, Y=la=>(lat1-la)/(lat1-lat0)*Hd;
+  let o=`<svg viewBox="0 0 ${Wd} ${Hd.toFixed(0)}" role="img" aria-label="Map of test wells coloured by skill">`;
+  D.outline.forEach(r=>{o+=`<path d="${r.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}Z" fill="#f0eee6" stroke="#8d8d85" stroke-width="1.2"/>`});
+  W.forEach((w,i)=>{
+    const v=w['nse_'+k],b=binOf(v);
+    o+=`<circle data-i="${i}" cx="${X(w.lon).toFixed(1)}" cy="${Y(w.lat).toFixed(1)}" r="${i===cur?8:5}" fill="${b[2]}" stroke="${i===cur?'#161614':'#fbfaf7'}" stroke-width="${i===cur?2.5:.8}" style="cursor:pointer"><title>${esc(w.name)}: NSE ${f2(v)}</title></circle>`;
+  });
+  o+='</svg>';
+  $('map').innerHTML=o;
+  $('map').querySelectorAll('circle').forEach(c=>c.onclick=()=>{cur=+c.dataset.i;drawWell()});
+  const cnt=BINS.map(b=>W.filter(w=>{const v=w['nse_'+k];return v>=b[0]&&v<b[1]}).length);
+  $('map-leg').innerHTML=BINS.map((b,i)=>`<span><span style="display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:${b[2]};vertical-align:middle;margin-right:.35rem"></span>${b[3]} (${cnt[i]})</span>`).join('');
+}
+drawWell();
+})();
+</script>
+</body></html>
