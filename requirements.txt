@@ -1,0 +1,25 @@
+# Python dependencies for the project root: dashboard API, validation tests and research scripts.
+# Install with:  python -m pip install -r requirements.txt
+# Note: torch is a large download (~1-2 GB). It is needed for the PINN models and the pytest suites.
+
+# Core data stack
+numpy
+pandas
+scipy
+pyarrow            # required by pandas.read_parquet (dashboard API)
+xarray
+netCDF4
+scikit-learn
+matplotlib
+pyyaml
+python-dotenv
+
+# Dashboard API
+fastapi
+uvicorn[standard]
+
+# Models and training
+torch>=2.3
+
+# Validation
+pytest
